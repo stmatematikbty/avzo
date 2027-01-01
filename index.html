@@ -41,6 +41,7 @@
     color: var(--text);
     min-height: 100vh;
     line-height: 1.45;
+    overflow-x: hidden;
   }
 
   .topbar {
@@ -78,22 +79,9 @@
     font-size: 1.35rem;
     box-shadow: var(--shadow-sm);
   }
-  .brand h1 {
-    font-size: 1.18rem;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-  .brand p {
-    font-size: 0.76rem;
-    color: var(--text-light);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .brand p { font-size: 0.76rem; color: var(--text-light); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
   button, select {
     font: inherit;
@@ -107,11 +95,9 @@
     cursor: pointer;
     box-shadow: var(--shadow-sm);
     transition: transform 0.12s ease, background 0.15s ease;
+    min-height: 36px;
   }
-  button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    background: #fffdf9;
-  }
+  button:hover:not(:disabled) { transform: translateY(-1px); background: #fffdf9; }
   button:active:not(:disabled) { transform: translateY(0); }
   button:disabled { opacity: 0.42; cursor: not-allowed; }
 
@@ -133,28 +119,20 @@
   .nav-pill {
     font-size: 0.78rem;
     padding: 5px 12px;
+    min-height: 30px;
     border-radius: 999px;
     background: var(--surface-2);
     border: 1px solid var(--border);
   }
-  .nav-pill.active {
-    background: var(--sage);
-    border-color: var(--sage-dark);
-    color: var(--sage-deep);
-  }
+  .nav-pill.active { background: var(--sage); border-color: var(--sage-dark); color: var(--sage-deep); }
 
-  .container {
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 20px 16px 44px;
-  }
-
+  .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 44px; }
   .view { display: none; }
   .view.active { display: block; }
 
   .hub-intro { text-align: center; margin-bottom: 22px; }
   .hub-intro h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-  .hub-intro p { color: var(--text-light); font-size: 0.94rem; max-width: 660px; margin: 0 auto; }
+  .hub-intro p { color: var(--text-light); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
 
   .hub-grid {
     display: grid;
@@ -234,7 +212,7 @@
     .mangala-board { grid-template-columns: 60px 1fr 60px; padding: 10px; gap: 6px; }
   }
   .m-store {
-    border-radius: 22px; background: rgba(255, 255, 255, 0.6);
+    border-radius: 22px; background: rgba(255, 255, 255, 0.65);
     border: 2px solid #d4bfa2; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 6px; padding: 8px;
     transition: background 0.2s, transform 0.2s;
@@ -246,7 +224,7 @@
   .m-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
   .m-pit {
     aspect-ratio: 1 / 1; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.72); border: 2px solid #d4bfa2;
+    background: rgba(255, 255, 255, 0.76); border: 2px solid #d4bfa2;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     cursor: pointer; transition: transform 0.15s, background 0.2s, border-color 0.2s; padding: 4px;
   }
@@ -257,7 +235,7 @@
   .m-pit .p-dots { font-size: 0.6rem; line-height: 1; color: var(--sage-deep); text-align: center; max-width: 90%; word-break: break-all; }
 
   /* GRID BOARDS */
-  .grid-wrap { display: flex; justify-content: center; }
+  .grid-wrap { display: flex; justify-content: center; width: 100%; }
   .grid-board {
     display: grid; gap: 5px; background: var(--surface); padding: 10px;
     border-radius: 18px; border: 2px solid var(--border); box-shadow: var(--shadow);
@@ -280,15 +258,20 @@
   .cell.row-bot { background: #efe6f6; }
 
   .piece {
-    width: 74%; height: 74%; border-radius: 50%;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), inset 0 -3px 6px rgba(0, 0, 0, 0.14), inset 0 3px 5px rgba(255, 255, 255, 0.55);
+    width: 74%; height: 74%; border-radius: 50%; position: relative;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), inset 0 -3px 6px rgba(0, 0, 0, 0.14), inset 0 3px 5px rgba(255, 255, 255, 0.58);
+  }
+  .piece::after, .p-blocker::after {
+    content: ""; position: absolute; inset: 10% 18% auto; height: 32%; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
+    pointer-events: none;
   }
   .p-orange { background: radial-gradient(circle at 32% 28%, #ffe0b2, #f2a65a 65%, #cc7a31); }
   .p-purple { background: radial-gradient(circle at 32% 28%, #e1d0f2, #9b72bf 65%, #6e4891); }
   .p-black { background: radial-gradient(circle at 32% 28%, #8f949e, #4a4d55 65%, #2f3138); }
   .p-white { background: radial-gradient(circle at 32% 28%, #ffffff, #f2efe9 70%, #d8d3c9); border: 1px solid #d2ccc0; }
   .p-blocker {
-    width: 78%; height: 78%; border-radius: 9px;
+    width: 78%; height: 78%; border-radius: 9px; position: relative;
     background: linear-gradient(135deg, #f29ca3, #d97780);
     box-shadow: 0 2px 6px rgba(217, 119, 128, 0.35);
   }
@@ -335,9 +318,7 @@
   .pt-win-ring { outline: 3px solid #fde047; outline-offset: 1px; box-shadow: 0 0 12px rgba(253, 224, 71, 0.85); }
 
   /* MOTIF & EQUILIBRIO */
-  .split-layout {
-    display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start;
-  }
+  .split-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
   .split-layout.vertical { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; width: 100%; }
   @media (max-width: 820px) { .split-layout { grid-template-columns: 1fr; } }
 
@@ -357,26 +338,26 @@
     gap: 4px; background: #fdfaf5; border: 2px solid #e0d4c0;
     border-radius: 16px; padding: 10px; width: 100%; max-width: 560px; aspect-ratio: 8 / 6; margin: 0 auto;
   }
-  .eq-cell {
-    background: #f5efe4; border: 1px dashed #dfd4c2; border-radius: 6px; cursor: pointer;
-  }
+  .eq-cell { background: #f5efe4; border: 1px dashed #dfd4c2; border-radius: 6px; cursor: pointer; }
   .eq-cell.target-fill { background: rgba(109, 143, 123, 0.24); border-color: rgba(109, 143, 123, 0.55); }
   .eq-cell.filled { border-style: solid; border-color: rgba(77, 76, 82, 0.22); }
+  .eq-swatch {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
+    border-radius: 11px; border: 2px solid var(--border); background: var(--surface);
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .eq-swatch.active { border-color: var(--sage-dark); background: var(--sage); }
+  .eq-dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); }
 
   /* CHESS */
-  .chess-layout {
-    display: grid; grid-template-columns: 1fr 290px; gap: 16px; align-items: start;
-  }
+  .chess-layout { display: grid; grid-template-columns: 1fr 290px; gap: 16px; align-items: start; }
   @media (max-width: 900px) { .chess-layout { grid-template-columns: 1fr; } }
   .chess-board {
     display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
     width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto;
     border: 3px solid #cbbda8; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow);
   }
-  .sq {
-    display: grid; place-items: center; position: relative; cursor: pointer;
-    transition: background 0.14s ease;
-  }
+  .sq { display: grid; place-items: center; position: relative; cursor: pointer; transition: background 0.14s ease; }
   .sq.light { background: #fbf6ee; }
   .sq.dark { background: #d6e2d8; }
   .sq.theme-ottoman.light { background: #f5ead6; }
@@ -396,26 +377,10 @@
     content: ""; position: absolute; inset: 7%; border-radius: 50%;
     border: 3px solid rgba(196, 126, 137, 0.85); pointer-events: none;
   }
-  .chess-svg { width: 82%; height: 82%; display: block; pointer-events: none; }
   .chess-svg {
-    width: 88%;
-    height: 88%;
-    display: block;
-    pointer-events: none;
+    width: 88%; height: 88%; display: block; pointer-events: none;
     filter: drop-shadow(0 5px 4px rgba(25, 22, 28, 0.34)) drop-shadow(0 1px 1px rgba(255, 255, 255, 0.25));
     overflow: visible;
-  }
-  .piece, .pt-hole .piece, .p-blocker {
-    position: relative;
-  }
-  .piece::after, .p-blocker::after {
-    content: "";
-    position: absolute;
-    inset: 10% 18% auto;
-    height: 32%;
-    border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
-    pointer-events: none;
   }
   .move-log {
     max-height: 300px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr);
@@ -427,6 +392,40 @@
   }
   .promo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
   .promo-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; }
+
+  /* 5-LEVEL DIFFICULTY & TUTORIAL SIMULATION */
+  .sim-highlight {
+    outline: 3px solid #6d8f7b !important;
+    outline-offset: -2px;
+    background: #e4efe4 !important;
+    box-shadow: 0 0 0 3px rgba(109, 143, 123, 0.32), inset 0 0 0 2px #ffffff !important;
+    z-index: 3;
+  }
+  .sim-panel {
+    background: linear-gradient(135deg, #f4f8f4, #eef3fa);
+    border: 1.5px solid #c5d6cb;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .sim-badge {
+    font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--sage); color: var(--sage-deep); border: 1px solid #bfd2c3;
+  }
+  .sim-step-text {
+    font-size: 0.9rem; font-weight: 700; color: var(--text);
+    background: rgba(255, 255, 255, 0.82); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 12px;
+  }
+  .sim-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .diff-badge {
+    font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--peach); color: #7c4f24; border: 1px solid #e6c9a5;
+  }
 
   /* MODAL */
   .modal-backdrop {
@@ -457,6 +456,14 @@
       </div>
     </div>
     <div class="actions">
+      <select id="globalDiffSelect" title="Zorluk Seviyesi" onchange="App.setDifficulty(this.value)">
+        <option value="very_easy">Zorluk: Çok Kolay</option>
+        <option value="easy">Zorluk: Kolay</option>
+        <option value="medium">Zorluk: Orta</option>
+        <option value="hard">Zorluk: Zor</option>
+        <option value="pro">Zorluk: Pro</option>
+      </select>
+      <button id="simBtn" class="btn-blue" style="display:none;" onclick="Sim.toggle()">🎓 Öğretici Simülasyon</button>
       <button id="rulesBtn" class="btn-lav" style="display:none;" onclick="App.openRules()">Kurallar</button>
       <button id="newBtn" class="btn-sage" style="display:none;" onclick="App.restart()">Yeni Oyun</button>
       <button id="soundBtn" class="btn-peach" onclick="App.toggleSound()">🔔 Ses: Açık</button>
@@ -582,6 +589,44 @@ const App = {
   audioCtx: null,
   intervals: [],
   timeouts: [],
+  DIFF_KEY: "pastel_hub_difficulty_v1",
+  difficulty: "medium",
+  DIFF_LABELS: {
+    very_easy: "Çok Kolay",
+    easy: "Kolay",
+    medium: "Orta",
+    hard: "Zor",
+    pro: "Pro"
+  },
+
+  loadDifficulty() {
+    try {
+      const saved = localStorage.getItem(this.DIFF_KEY);
+      if (saved && this.DIFF_LABELS[saved]) this.difficulty = saved;
+    } catch (e) {}
+    const sel = document.getElementById("globalDiffSelect");
+    if (sel) sel.value = this.difficulty;
+  },
+
+  setDifficulty(level) {
+    if (!this.DIFF_LABELS[level]) return;
+    this.difficulty = level;
+    try { localStorage.setItem(this.DIFF_KEY, level); } catch (e) {}
+    const sel = document.getElementById("globalDiffSelect");
+    if (sel) sel.value = level;
+    this.chime(560, 0.07);
+    if (this.current !== "home") {
+      Sim.stop();
+      this.restart();
+    }
+  },
+
+  diffSelectHTML(onchangeExpr) {
+    const opts = ["very_easy", "easy", "medium", "hard", "pro"]
+      .map(k => `<option value="${k}"${this.difficulty === k ? " selected" : ""}>Zorluk: ${this.DIFF_LABELS[k]}</option>`)
+      .join("");
+    return `<select title="Zorluk Seviyesi" onchange="${onchangeExpr}">${opts}</select>`;
+  },
 
   regInterval(id) { this.intervals.push(id); return id; },
   regTimeout(id) { this.timeouts.push(id); return id; },
@@ -633,42 +678,29 @@ const App = {
     abluka: "<p><em>Bu oyunda TAZOF Abluka turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar. İlk 2 seti alan maçı kazanır.</li><li><strong>2 Adım:</strong> (1) Piyonu 8 yönden birine 1 adım taşı. (2) Herhangi bir boş kareye engel koy.</li><li><strong>Bitiş:</strong> Hareket edemeyen seti kaybeder. İki oyuncu da kilitlenirse engeli koyan kazanır.</li></ul>",
     kulami: "<p><em>Bu oyunda TAZOF Kulami turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Kural:</strong> Siyah başlar. Sonraki her hamle son bilyeyle aynı satır/sütunda olmalı ve aynı levha üzerinde olmamalıdır.</li><li><strong>Puanlama:</strong> Sıra Bonusu (5+ ardışık), En Büyük Alan Bonusu (en büyük yatay/dikey grup), Levha Bonusu (çoğunluk olan levhanın kare sayısı).</li></ul>",
     pentago: "<p><em>Bu oyunda TAZOF Pentago turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar.</li><li><strong>Erken Kazanma:</strong> Taş konulduğu anda 5’li veya 6’lı dizilim oluşursa tabla çevrilmeden set biter.</li><li><strong>Zorunlu Çevirme:</strong> Erken kazanma yoksa tamamen boş bile olsa 4 tabladan birini 90° döndürmek zorunludur.</li><li><strong>Beraberlik:</strong> Çevirme sonrası iki oyuncuda da 5+ (biri 6’lı olsa bile) oluşursa berabere biter.</li></ul>",
-    motif: "<p><em>Bu oyunda TAZOF Motif turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> 9 parçanın tamamını (36 kare) kullanarak 6×6 hedef şeklini doldurun.</li><li><strong>Kontrol:</strong> Parça seçin, Döndür/Çevir ile yön verin, tablaya tıklayarak yerleştirin.</li></ul>",
+    motif: "<p><em>Bu oyunda TAZOF Motif turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> 9 parçanın tamamını (36 kare) kullanarak 6×6 hedef şeklini doldurun.</li><li><strong>Kontrol:</strong> Parça seçin, Döndür/Çevir ile yön verin, tablaya tıklayarak veya sürükleyerek yerleştirin.</li></ul>",
     equilibrio: "<p><em>Bu oyunda TAZOF Equilibrio turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Krem altlık üzerinde geometrik bloklarla hedef silüeti birebir oluşturun.</li><li><strong>Uyarı:</strong> Hatalı veya eksik Bitirdim bildiriminde 1 uyarı verilir (2 uyarıda tur biter).</li></ul>",
     chess: "<p><em>Standart FIDE satranç kuralları uygulanır.</em></p><ul><li><strong>Tam Kurallar:</strong> Rok, geçerken alma (en passant), piyon terfisi, şah, mat ve pat algılama desteklenir.</li><li><strong>Taş Temaları:</strong> Klasik, Osmanlı Askeri (Sultan, Vezir, Sipahi, Kale, Akıncı, Yeniçeri), Sihirbaz Akademisi ve Pastel Rozet arasında anında geçiş yapabilirsiniz.</li></ul>"
   },
 
   setNav(view) {
-    document.querySelectorAll(".nav-pill").forEach(b => {
-      b.classList.toggle("active", b.dataset.view === view);
-    });
-    document.querySelectorAll(".view").forEach(v => {
-      v.classList.toggle("active", v.id === "view-" + view);
-    });
+    document.querySelectorAll(".nav-pill").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + view));
     const t = this.titles[view] || this.titles.home;
     document.getElementById("headerTitle").textContent = t[0];
     document.getElementById("headerSub").textContent = t[1];
-    document.getElementById("rulesBtn").style.display = view === "home" ? "none" : "inline-flex";
-    document.getElementById("newBtn").style.display = view === "home" ? "none" : "inline-flex";
+    const isGame = view !== "home";
+    document.getElementById("simBtn").style.display = isGame ? "inline-flex" : "none";
+    document.getElementById("rulesBtn").style.display = isGame ? "inline-flex" : "none";
+    document.getElementById("newBtn").style.display = isGame ? "inline-flex" : "none";
+    if (!isGame) Sim.stop();
+    Sim.syncButton();
   },
 
-  goHome() {
-    this.clearTimers();
-    this.current = "home";
-    this.setNav("home");
-    this.chime(440, 0.07);
-  },
-
-  open(name) {
-    this.clearTimers();
-    this.current = name;
-    this.setNav(name);
-    this.chime(520, 0.08);
-    this.restart();
-  },
-
+  goHome() { this.clearTimers(); Sim.stop(); this.current = "home"; this.setNav("home"); this.chime(440, 0.07); },
+  open(name) { this.clearTimers(); Sim.stop(); this.current = name; this.setNav(name); this.chime(520, 0.08); this.restart(); },
   restart() {
-    this.clearTimers();
+    this.clearTimers(); Sim.stop();
     if (this.current === "mangala") Mangala.init(false);
     if (this.current === "kure") Kure.init();
     if (this.current === "abluka") Abluka.init(false);
@@ -678,15 +710,150 @@ const App = {
     if (this.current === "equilibrio") Equilibrio.init();
     if (this.current === "chess") Chess.init();
   },
-
   openRules() {
     if (this.current === "home") return;
     document.getElementById("rulesTitle").textContent = this.titles[this.current][0] + " — Kurallar";
     document.getElementById("rulesBody").innerHTML = this.rules[this.current] || "";
     document.getElementById("rulesModal").classList.add("open");
   },
-  closeRules() {
-    document.getElementById("rulesModal").classList.remove("open");
+  closeRules() { document.getElementById("rulesModal").classList.remove("open"); }
+};
+
+/* İNTERAKTİF ÖĞRETİCİ SİMÜLASYON (8 OYUN) */
+const Sim = {
+  active: false, game: null, stepIdx: 0, playing: false, playTimer: null,
+  LESSONS: {
+    mangala: [
+      { title: "Kuyu Seçimi", text: "Alt sıradaki kendi kuyularınızdan birini seçin. Sağdaki kuyu (6) sizin hazinenizdir.", targets: [".m-pit:nth-child(4)"] },
+      { title: "Hazine Bonusu", text: "Son taş kendi hazinenize düşerse ekstra hamle hakkı kazanırsınız.", targets: [".m-store:last-child"] },
+      { title: "Çiftleme Kuralı", text: "Rakip kuyudaki taş sayısını 2, 4, 6 gibi çift sayı yaparsanız o taşları alırsınız.", targets: [".m-row:first-child .m-pit:nth-child(2)"] }
+    ],
+    kure: [
+      { title: "Mor Başlangıç", text: "Oyuna Mor taşlar başlar. Başlangıç sırasındaki taşlar ileri veya ileri çapraz hareket eder.", targets: [".grid-board.g-7 .cell:nth-child(45)"] },
+      { title: "Sıkıştırma (Kıstırma)", text: "Rakip taşı iki kendi taşınız arasına alırsanız o taşı kazanırsınız.", targets: [".grid-board.g-7 .cell:nth-child(25)"] },
+      { title: "4’lü Dizilim Yasağı", text: "Yatay, dikey veya çapraz 4’lü dizilim oluşturmak yasaktır; hamle öncesi kontrol edin.", targets: [".grid-board.g-7 .cell:nth-child(18)"] }
+    ],
+    abluka: [
+      { title: "1. Adım: Piyonu Taşı", text: "Siyah piyonu (alt orta) komşu 8 kareden boş olan birine taşıyın.", targets: [".grid-board.g-7 .cell:nth-child(39)"] },
+      { title: "2. Adım: Engel Koy", text: "Rakibin kaçış yolunu daraltmak için boş bir kareye engel yerleştirin.", targets: [".grid-board.g-7 .cell:nth-child(11)"] },
+      { title: "3 Setlik Hedef", text: "Rakibin yasal hamlesi kalmadığında seti kazanırsınız; 2 set alan maçı alır.", targets: [".grid-board.g-7 .cell:nth-child(4)"] }
+    ],
+    kulami: [
+      { title: "İlk Bilye", text: "Siyah ilk bilyeyi istediği boş kareye koyar; sonraki hamleler aynı satır veya sütunda olmalıdır.", targets: [".grid-board.g-8 .cell:nth-child(28)"] },
+      { title: "Levha Kuralı", text: "Üzerinde pirinç nokta bulunan son levha kilitlidir; başka bir levhaya geçin.", targets: [".grid-board.g-8 .cell:nth-child(31)"] },
+      { title: "3 Kalem Puan", text: "Levha çoğunluğu, en büyük bağlı alan ve 5+ sıralı taşlar toplam puanı belirler.", targets: [".grid-board.g-8 .cell:nth-child(36)"] }
+    ],
+    pentago: [
+      { title: "1. Adım: Taş Koy", text: "4 adet 3×3 döner tabladan birindeki boş yuvaya taşınızı yerleştirin.", targets: [".pt-quad .pt-hole:nth-child(5)"] },
+      { title: "2. Adım: Tabla Çevir", text: "Erken 5’li/6’lı yoksa, boş bile olsa bir tablayı ↻ veya ↺ ile 90° döndürün.", targets: [".pt-rot-bar button:last-child"] },
+      { title: "Beraberlik Kuralı", text: "Çevirme sonrası iki oyuncuda da 5+ (biri 6’lı olsa bile) oluşursa set berabere biter.", targets: [".pentago-board"] }
+    ],
+    motif: [
+      { title: "Parça Seçimi", text: "Sol tepsiden bir parça seçin; R ile döndürüp F ile ayna görüntüsünü alın.", targets: [".tray-item:first-child"] },
+      { title: "Tablaya Yerleştirme", text: "6×6 tablada boş karelere tıklayarak veya sürükleyerek yerleştirin.", targets: [".grid-board.g-6 .cell:nth-child(1)"] },
+      { title: "36 Kare Tamamlama", text: "9 parçanın tamamını taşmayacak şekilde yerleştirip Kontrol Et butonuna basın.", targets: [".btn-rose"] }
+    ],
+    equilibrio: [
+      { title: "Blok Seç & Döndür", text: "Paletten blok seçin, 90° Döndür ile yönünü hedef silüete uydurun.", targets: [".eq-swatch:first-child"] },
+      { title: "Eva Altlık", text: "8×6 krem altlıkta hedef gölgeli karelere tıklayarak blokları dizin.", targets: [".eq-mat .eq-cell:nth-child(35)"] },
+      { title: "Bitirdim Kontrolü", text: "Eksik veya hatalı bildirim 1 uyarı verir; 2 uyarıda tur sona erer.", targets: [".btn-rose"] }
+    ],
+    chess: [
+      { title: "Merkez Kontrolü", text: "Açılışta e2-e4 veya d2-d4 ile merkezi kontrol edin.", targets: [".chess-board .sq:nth-child(53)", ".chess-board .sq:nth-child(37)"] },
+      { title: "Gelişim & Rok", text: "Atları ve filleri oyuna sokun; şahı güvene almak için rok yapın.", targets: [".chess-board .sq:nth-child(63)"] },
+      { title: "Tema Seçimi", text: "Üstteki tema seçiciden Klasik, Osmanlı Askeri, Sihirbaz Akademisi veya Pastel Rozet seçin.", targets: [".status-bar select:nth-child(2)"] }
+    ]
+  },
+  syncButton() {
+    const btn = document.getElementById("simBtn");
+    if (!btn) return;
+    btn.classList.toggle("btn-active", this.active);
+    btn.textContent = this.active ? "🎓 Simülasyonu Kapat" : "🎓 Öğretici Simülasyon";
+  },
+  toggle() { if (this.active) this.stop(); else this.start(App.current); },
+  start(gameName) {
+    if (!gameName || gameName === "home" || !this.LESSONS[gameName]) return;
+    this.stop(); this.active = true; this.game = gameName; this.stepIdx = 0;
+    this.syncButton(); this.renderPanel(); this.applyHighlight(); App.chime(600, 0.08);
+  },
+  stop() {
+    this.playing = false;
+    if (this.playTimer) { clearInterval(this.playTimer); this.playTimer = null; }
+    this.clearHighlights();
+    const panel = document.getElementById("simPanel");
+    if (panel) panel.remove();
+    this.active = false; this.game = null; this.syncButton();
+  },
+  clearHighlights() { document.querySelectorAll(".sim-highlight").forEach(el => el.classList.remove("sim-highlight")); },
+  applyHighlight() {
+    this.clearHighlights();
+    const steps = this.LESSONS[this.game] || [];
+    const step = steps[this.stepIdx];
+    if (!step) return;
+    const view = document.getElementById("view-" + this.game);
+    if (!view) return;
+    (step.targets || []).forEach(sel => { const target = view.querySelector(sel); if (target) target.classList.add("sim-highlight"); });
+  },
+  step(delta) {
+    const steps = this.LESSONS[this.game] || [];
+    if (!steps.length) return;
+    this.stepIdx = (this.stepIdx + delta + steps.length) % steps.length;
+    App.chime(500 + this.stepIdx * 50, 0.06);
+    this.renderPanel(); this.applyHighlight();
+  },
+  togglePlay() {
+    this.playing = !this.playing;
+    if (this.playing) {
+      this.playTimer = App.regInterval(setInterval(() => { if (this.active && this.playing) this.step(1); }, 2200));
+    } else if (this.playTimer) { clearInterval(this.playTimer); this.playTimer = null; }
+    this.renderPanel();
+  },
+  tryOnBoard() {
+    const g = this.game;
+    this.stop();
+    if (g === "mangala" && !Mangala.over && Mangala.turn === 0) {
+      const idx = [3,2,1,0,4,5].find(i => Mangala.pits[i] > 0);
+      if (idx !== undefined) Mangala.move(idx);
+    } else if (g === "kure" && !Kure.over && Kure.turn === "P") { Kure.click(5, 3); }
+    else if (g === "abluka" && !Abluka.over && Abluka.turn === "B" && Abluka.phase === "move") {
+      const m = Abluka.adjMoves("B")[0]; if (m) Abluka.click(m[0], m[1]);
+    } else if (g === "kulami" && Kulami.turn === "B") {
+      const m = Kulami.validMoves()[0]; if (m) Kulami.place(m[0], m[1]);
+    } else if (g === "pentago" && !Pentago.over && !Pentago.matchOver && Pentago.turn === "B" && Pentago.phase === "place") { Pentago.placeAt(2, 2); }
+    else if (g === "motif") { Motif.hint(); }
+    else if (g === "equilibrio") { Equilibrio.placeAt(2, 5); }
+    else if (g === "chess" && Chess.status === "playing" && Chess.turn === "w") { Chess.clickSq(6, 4); Chess.clickSq(4, 4); }
+  },
+  renderPanel() {
+    if (!this.active || !this.game) return;
+    const view = document.getElementById("view-" + this.game);
+    const shell = view ? view.querySelector(".game-shell") : null;
+    if (!shell) return;
+    const steps = this.LESSONS[this.game] || [];
+    const cur = steps[this.stepIdx] || { title: "", text: "" };
+    let panel = document.getElementById("simPanel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "simPanel";
+      panel.className = "sim-panel";
+      shell.insertBefore(panel, shell.firstChild);
+    }
+    panel.innerHTML = `
+      <div class="sim-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="sim-badge">Öğretici Simülasyon • Adım ${this.stepIdx + 1}/${steps.length}</span>
+          <strong>${cur.title}</strong>
+        </div>
+        <span class="diff-badge">Seviye: ${App.DIFF_LABELS[App.difficulty]}</span>
+      </div>
+      <div class="sim-step-text">${cur.text}</div>
+      <div class="sim-controls">
+        <button class="btn-peach" onclick="Sim.step(-1)">◀ Önceki Adım</button>
+        <button class="btn-peach" onclick="Sim.step(1)">Sonraki Adım ▶</button>
+        <button class="btn-blue" onclick="Sim.togglePlay()">${this.playing ? "⏸ Duraklat" : "▶ Simülasyonda Oynat"}</button>
+        <button class="btn-sage" onclick="Sim.tryOnBoard()">✨ Kendi Üzerinde Dene</button>
+        <button onclick="Sim.stop()">Kapat</button>
+      </div>`;
   }
 };
 
@@ -694,10 +861,11 @@ const App = {
 const Mangala = {
   pits: [], turn: 0, mode: "ai", speed: 220, busy: false, over: false, hl: -1, sets: [0, 0], setNo: 1, msg: "",
   init(keep) {
-    this.pits = [4,4,4,4,4,4, 0, 4,4,4,4,4,4, 0];
+    const s = App.difficulty === "very_easy" ? 3 : 4;
+    this.pits = [s,s,s,s,s,s, 0, s,s,s,s,s,s, 0];
     this.turn = 0; this.busy = false; this.over = false; this.hl = -1;
     if (!keep) { this.sets = [0, 0]; this.setNo = 1; }
-    this.msg = "Set " + this.setNo + "/3 — Sıra: Oyuncu 1 (Alt Sıra)";
+    this.msg = "Set " + this.setNo + "/3 (" + App.DIFF_LABELS[App.difficulty] + ") — Sıra: Oyuncu 1 (Alt Sıra)";
     this.render();
   },
   setMode(m) { this.mode = m; this.init(false); },
@@ -710,64 +878,30 @@ const Mangala = {
     if (stones === 0) return;
 
     this.busy = true;
-    const p = this.turn;
-    const ownStore = p === 0 ? 6 : 13;
-    const oppStore = p === 0 ? 13 : 6;
+    const p = this.turn, ownStore = p === 0 ? 6 : 13, oppStore = p === 0 ? 13 : 6;
     let cur = idx;
     const sleep = ms => new Promise(r => App.regTimeout(setTimeout(r, ms)));
 
     if (stones === 1) {
-      this.pits[idx] = 0;
-      cur = (idx + 1) % 14;
-      if (cur === oppStore) cur = (cur + 1) % 14;
-      this.pits[cur]++;
-      this.hl = cur;
-      App.chime(520, 0.05);
-      this.render();
-      await sleep(this.speed);
+      this.pits[idx] = 0; cur = (idx + 1) % 14; if (cur === oppStore) cur = (cur + 1) % 14;
+      this.pits[cur]++; this.hl = cur; App.chime(520, 0.05); this.render(); await sleep(this.speed);
     } else {
-      this.pits[idx] = 1;
-      let hand = stones - 1;
-      this.hl = idx;
-      App.chime(440, 0.05);
-      this.render();
-      await sleep(this.speed);
+      this.pits[idx] = 1; let hand = stones - 1; this.hl = idx; App.chime(440, 0.05); this.render(); await sleep(this.speed);
       while (hand > 0) {
-        cur = (cur + 1) % 14;
-        if (cur === oppStore) continue;
-        this.pits[cur]++;
-        hand--;
-        this.hl = cur;
-        App.chime(480 + (stones - hand) * 14, 0.04);
-        this.render();
-        await sleep(this.speed);
+        cur = (cur + 1) % 14; if (cur === oppStore) continue;
+        this.pits[cur]++; hand--; this.hl = cur; App.chime(480 + (stones - hand) * 14, 0.04); this.render(); await sleep(this.speed);
       }
     }
 
     let extra = false;
-    if (cur === ownStore) {
-      extra = true;
-      this.msg = "Oyuncu " + (p + 1) + " hazineye ulaştı: Tekrar oynar!";
-      App.chime(660, 0.14);
-    } else if ((p === 0 && cur >= 7 && cur <= 12) || (p === 1 && cur >= 0 && cur <= 5)) {
-      if (this.pits[cur] % 2 === 0) {
-        const cap = this.pits[cur];
-        this.pits[cur] = 0; this.pits[ownStore] += cap;
-        this.msg = "Çiftleme! " + cap + " taş alındı.";
-        App.chime(720, 0.15);
-      } else {
-        this.msg = "Sıra: " + (p === 0 ? (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") : "Oyuncu 1");
-      }
+    if (cur === ownStore) { extra = true; this.msg = "Oyuncu " + (p + 1) + " hazineye ulaştı: Tekrar oynar!"; App.chime(660, 0.14); }
+    else if ((p === 0 && cur >= 7 && cur <= 12) || (p === 1 && cur >= 0 && cur <= 5)) {
+      if (this.pits[cur] % 2 === 0) { const cap = this.pits[cur]; this.pits[cur] = 0; this.pits[ownStore] += cap; this.msg = "Çiftleme! " + cap + " taş alındı."; App.chime(720, 0.15); }
+      else this.msg = "Sıra: " + (p === 0 ? (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") : "Oyuncu 1");
     } else if ((p === 0 && cur >= 0 && cur <= 5) || (p === 1 && cur >= 7 && cur <= 12)) {
       const opp = 12 - cur;
-      if (this.pits[cur] === 1 && this.pits[opp] > 0) {
-        const cap = this.pits[cur] + this.pits[opp];
-        this.pits[cur] = 0; this.pits[opp] = 0; this.pits[ownStore] += cap;
-        this.msg = "Boş kuyu alışı! " + cap + " taş kazanıldı.";
-        App.chime(740, 0.16);
-      } else {
-        this.msg = "Sıra: " + (p === 0 ? (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") : "Oyuncu 1");
-      }
+      if (this.pits[cur] === 1 && this.pits[opp] > 0) { const cap = this.pits[cur] + this.pits[opp]; this.pits[cur] = 0; this.pits[opp] = 0; this.pits[ownStore] += cap; this.msg = "Boş kuyu alışı! " + cap + " taş kazanıldı."; App.chime(740, 0.16); }
+      else this.msg = "Sıra: " + (p === 0 ? (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") : "Oyuncu 1");
     }
 
     const s0 = this.pits.slice(0, 6).reduce((a, b) => a + b, 0);
@@ -781,62 +915,49 @@ const Mangala = {
       else if (p1 > p0) { this.sets[1] += 1; this.msg = "Set bitti! " + (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") + " kazandı (" + p1 + "-" + p0 + ")."; }
       else { this.sets[0] += 0.5; this.sets[1] += 0.5; this.msg = "Set berabere (" + p0 + "-" + p1 + ")."; }
       App.chime(800, 0.22);
-    } else if (!extra) {
-      this.turn = 1 - p;
-    }
+    } else if (!extra) this.turn = 1 - p;
 
-    this.hl = -1;
-    this.busy = false;
-    this.render();
-    if (!this.over && this.mode === "ai" && this.turn === 1) {
-      App.regTimeout(setTimeout(() => this.aiMove(), 420));
-    }
+    this.hl = -1; this.busy = false; this.render();
+    if (!this.over && this.mode === "ai" && this.turn === 1) App.regTimeout(setTimeout(() => this.aiMove(), App.difficulty === "pro" ? 260 : 420));
   },
   aiMove() {
     if (this.over || this.busy || this.turn !== 1) return;
-    const legal = [];
-    for (let i = 7; i <= 12; i++) if (this.pits[i] > 0) legal.push(i);
+    const legal = []; for (let i = 7; i <= 12; i++) if (this.pits[i] > 0) legal.push(i);
     if (!legal.length) return;
-    this.move(legal[Math.floor(Math.random() * legal.length)]);
+    const d = App.difficulty;
+    if (d === "very_easy" || (d === "easy" && Math.random() < 0.65)) { this.move(legal[Math.floor(Math.random() * legal.length)]); return; }
+    let best = legal[0], bestScore = -1e9;
+    for (const idx of legal) {
+      const s = this.pits[idx];
+      let score = idx + s === 13 ? 12 : 0;
+      if (d === "pro" || d === "hard") {
+        const land = (idx + s) % 14;
+        if (land >= 0 && land <= 5 && this.pits[land] % 2 === 1) score += 7;
+        if (idx === 12) score += 3;
+      }
+      score += (d === "medium" ? Math.random() * 8 : Math.random() * 1.5);
+      if (score > bestScore) { bestScore = score; best = idx; }
+    }
+    this.move(best);
   },
   nextSet() { this.setNo = this.setNo >= 3 ? 1 : this.setNo + 1; this.init(this.setNo !== 1); },
   render() {
     const el = document.getElementById("view-mangala");
     const dots = n => "•".repeat(Math.min(n, 12)) + (n > 12 ? "+" : "");
-    let topHtml = "";
-    [12,11,10,9,8,7].forEach(i => {
+    const topHtml = [12,11,10,9,8,7].map(i => {
       const dis = this.turn !== 1 || this.pits[i] === 0 || this.mode === "ai" || this.busy || this.over;
-      topHtml += '<button class="m-pit ' + (this.hl === i ? "highlight" : "") + " " + (dis ? "disabled" : "") + '" onclick="Mangala.move(' + i + ')">' +
-        '<span class="p-count">' + this.pits[i] + '</span><span class="p-dots">' + dots(this.pits[i]) + "</span></button>";
-    });
-    let botHtml = "";
-    [0,1,2,3,4,5].forEach(i => {
+      return `<button class="m-pit ${this.hl===i?"highlight":""} ${dis?"disabled":""}" onclick="Mangala.move(${i})"><span class="p-count">${this.pits[i]}</span><span class="p-dots">${dots(this.pits[i])}</span></button>`;
+    }).join("");
+    const botHtml = [0,1,2,3,4,5].map(i => {
       const dis = this.turn !== 0 || this.pits[i] === 0 || this.busy || this.over;
-      botHtml += '<button class="m-pit ' + (this.hl === i ? "highlight" : "") + " " + (dis ? "disabled" : "") + '" onclick="Mangala.move(' + i + ')">' +
-        '<span class="p-count">' + this.pits[i] + '</span><span class="p-dots">' + dots(this.pits[i]) + "</span></button>";
-    });
-    el.innerHTML = '<div class="game-shell">' +
-      '<div class="status-bar">' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
-          '<select onchange="Mangala.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' +
-          '<select onchange="Mangala.setSpeed(this.value)"><option value="420"' + (this.speed===420?" selected":"") + '>Yavaş</option><option value="220"' + (this.speed===220?" selected":"") + '>Normal</option><option value="90"' + (this.speed===90?" selected":"") + '>Hızlı</option></select>' +
-          (this.over ? '<button class="btn-sage" onclick="Mangala.nextSet()">Sonraki Set →</button>' : '') +
-        '</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<span class="pill">Set ' + this.setNo + '/3</span>' +
-          '<span class="pill">Maç: ' + this.sets[0] + ' - ' + this.sets[1] + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="msg-banner ' + (this.over ? "win" : "") + '">' + this.msg + '</div>' +
-      '<div class="mangala-board">' +
-        '<div class="m-store ' + (this.hl===13?"highlight":"") + '"><span class="label">' + (this.mode==="ai"?"AI":"O2") + '<br>Hazine</span><span class="count">' + this.pits[13] + '</span></div>' +
-        '<div class="m-rows"><div class="m-row">' + topHtml + '</div><div class="m-row">' + botHtml + '</div></div>' +
-        '<div class="m-store ' + (this.hl===6?"highlight":"") + '"><span class="label">O1<br>Hazine</span><span class="count">' + this.pits[6] + '</span></div>' +
-      '</div></div>';
+      return `<button class="m-pit ${this.hl===i?"highlight":""} ${dis?"disabled":""}" onclick="Mangala.move(${i})"><span class="p-count">${this.pits[i]}</span><span class="p-dots">${dots(this.pits[i])}</span></button>`;
+    }).join("");
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Mangala.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select><select onchange="Mangala.setSpeed(this.value)"><option value="420"${this.speed===420?" selected":""}>Yavaş</option><option value="220"${this.speed===220?" selected":""}>Normal</option><option value="90"${this.speed===90?" selected":""}>Hızlı</option></select>${this.over?'<button class="btn-sage" onclick="Mangala.nextSet()">Sonraki Set →</button>':""}</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">Maç: ${this.sets[0]} - ${this.sets[1]}</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="mangala-board"><div class="m-store ${this.hl===13?"highlight":""}"><span class="label">${this.mode==="ai"?"AI":"O2"}<br>Hazine</span><span class="count">${this.pits[13]}</span></div><div class="m-rows"><div class="m-row">${topHtml}</div><div class="m-row">${botHtml}</div></div><div class="m-store ${this.hl===6?"highlight":""}"><span class="label">O1<br>Hazine</span><span class="count">${this.pits[6]}</span></div></div></div>`;
+    if (Sim.active && Sim.game === "mangala") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
-/* 2. KÜRE (7x7) */
+/* 2. KÜRE (7x7, 03.10.2026) */
 const Kure = {
   board: [], moved: [], turn: "P", mode: "ai", sel: null, valid: [], cap: { P: 0, O: 0 }, over: false, msg: "",
   init() {
@@ -845,37 +966,27 @@ const Kure = {
     this.board[0] = ["O","O","O","O","O","O","P"];
     this.board[6] = ["O","P","P","P","P","P","P"];
     this.turn = "P"; this.sel = null; this.valid = []; this.cap = { P: 0, O: 0 }; this.over = false;
-    this.msg = "Sıra: Mor (Mor taşlar başlar)";
-    this.render();
+    this.msg = "Sıra: Mor (Mor taşlar başlar)"; this.render();
   },
   setMode(m) { this.mode = m; this.init(); },
   hasFour(grid, p) {
-    const dirs = [[0,1],[1,0],[1,1],[1,-1]];
-    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-      for (const [dr, dc] of dirs) {
-        let cnt = 0;
-        for (let k = 0; k < 7; k++) {
-          const nr = r + dr*k, nc = c + dc*k;
-          if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) break;
-          if (grid[nr][nc] === p) cnt++;
-        }
-        if (cnt >= 4) return true;
-      }
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) for (const [dr, dc] of [[0,1],[1,0],[1,1],[1,-1]]) {
+      let cnt = 0;
+      for (let k = 0; k < 7; k++) { const nr = r+dr*k, nc = c+dc*k; if (nr<0||nr>=7||nc<0||nc>=7) break; if (grid[nr][nc] === p) cnt++; }
+      if (cnt >= 4) return true;
     }
     return false;
   },
   getMoves(r, c, p) {
     const sr = p === "P" ? 6 : 0, or = p === "P" ? 0 : 6, fwd = p === "P" ? -1 : 1;
     const dirs = (r === sr && !this.moved[r][c]) ? [[fwd,0],[fwd,-1],[fwd,1]] : [[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
-    const oppCnt = this.board[or].filter(x => x === p).length;
-    const res = [];
+    const oppCnt = this.board[or].filter(x => x === p).length, res = [];
     for (const [dr, dc] of dirs) {
-      const nr = r + dr, nc = c + dc;
-      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7 || this.board[nr][nc] !== null) continue;
+      const nr = r+dr, nc = c+dc;
+      if (nr<0||nr>=7||nc<0||nc>=7||this.board[nr][nc]!==null) continue;
       if (nr === sr && r !== sr) continue;
       if (nr === or && r !== or && oppCnt >= 1) continue;
-      const sim = this.board.map(row => row.slice());
-      sim[r][c] = null; sim[nr][nc] = p;
+      const sim = this.board.map(row => row.slice()); sim[r][c] = null; sim[nr][nc] = p;
       if (this.hasFour(sim, p)) continue;
       res.push([nr, nc]);
     }
@@ -883,24 +994,18 @@ const Kure = {
   },
   click(r, c) {
     if (this.over || (this.mode === "ai" && this.turn === "O")) return;
-    if (this.board[r][c] === this.turn) {
-      this.sel = [r, c]; this.valid = this.getMoves(r, c, this.turn);
-      App.chime(440, 0.05); this.render(); return;
-    }
+    if (this.board[r][c] === this.turn) { this.sel = [r, c]; this.valid = this.getMoves(r, c, this.turn); App.chime(440, 0.05); this.render(); return; }
     if (this.sel && this.valid.some(([vr, vc]) => vr === r && vc === c)) this.exec(this.sel[0], this.sel[1], r, c);
   },
   exec(r, c, nr, nc) {
     const p = this.turn, opp = p === "P" ? "O" : "P";
-    this.board[nr][nc] = p; this.board[r][c] = null;
-    this.moved[nr][nc] = true; this.moved[r][c] = false;
-    App.chime(540, 0.08);
+    this.board[nr][nc] = p; this.board[r][c] = null; this.moved[nr][nc] = true; this.moved[r][c] = false; App.chime(540, 0.08);
     let got = 0;
     for (const [dr, dc] of [[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]) {
-      const line = []; let cr = nr + dr, cc = nc + dc;
-      while (cr >= 0 && cr < 7 && cc >= 0 && cc < 7 && this.board[cr][cc] === opp) { line.push([cr, cc]); cr += dr; cc += dc; }
-      if (line.length > 0 && cr >= 0 && cr < 7 && cc >= 0 && cc < 7 && this.board[cr][cc] === p) {
-        line.forEach(([tr, tc]) => { this.board[tr][tc] = null; this.moved[tr][tc] = false; });
-        got += line.length;
+      const line = []; let cr = nr+dr, cc = nc+dc;
+      while (cr>=0&&cr<7&&cc>=0&&cc<7&&this.board[cr][cc]===opp) { line.push([cr, cc]); cr+=dr; cc+=dc; }
+      if (line.length > 0 && cr>=0&&cr<7&&cc>=0&&cc<7&&this.board[cr][cc]===p) {
+        line.forEach(([tr, tc]) => { this.board[tr][tc] = null; this.moved[tr][tc] = false; }); got += line.length;
       }
     }
     if (got > 0) { this.cap[p] += got; App.chime(760, 0.16); }
@@ -915,7 +1020,16 @@ const Kure = {
     const moves = [];
     for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (this.board[r][c] === "O") this.getMoves(r, c, "O").forEach(([nr, nc]) => moves.push([r, c, nr, nc]));
     if (!moves.length) { this.turn = "P"; this.render(); return; }
-    const pick = moves[Math.floor(Math.random() * moves.length)];
+    const d = App.difficulty;
+    let pick = moves[Math.floor(Math.random() * moves.length)];
+    if (d === "medium" || d === "hard" || d === "pro") {
+      let best = -1e9;
+      for (const m of moves) {
+        const [r, c, nr, nc] = m;
+        let sc = (3 - Math.abs(3 - nc)) * (d === "pro" ? 3 : 1.5) + (6 - nr) * 1.2 + Math.random() * (d === "pro" ? 0.5 : 4);
+        if (sc > best) { best = sc; pick = m; }
+      }
+    }
     this.exec(pick[0], pick[1], pick[2], pick[3]);
   },
   render() {
@@ -924,10 +1038,11 @@ const Kure = {
     let cells = "";
     for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
       const v = this.board[r][c];
-      const cls = "cell " + (r===0?"row-top":r===6?"row-bot":"") + " " + (this.sel && this.sel[0]===r && this.sel[1]===c ? "selected" : "") + " " + (vSet.has(r+","+c) ? "valid" : "");
-      cells += '<div class="' + cls + '" onclick="Kure.click(' + r + ',' + c + ')">' + (v ? '<div class="piece ' + (v==="P"?"p-purple":"p-orange") + '"></div>' : "") + "</div>";
+      const cls = `cell ${r===0?"row-top":r===6?"row-bot":""} ${this.sel&&this.sel[0]===r&&this.sel[1]===c?"selected":""} ${vSet.has(r+","+c)?"valid":""}`;
+      cells += `<div class="${cls}" onclick="Kure.click(${r},${c})">${v?`<div class="piece ${v==="P"?"p-purple":"p-orange"}"></div>`:""}</div>`;
     }
-    el.innerHTML = '<div class="game-shell"><div class="status-bar"><select onchange="Kure.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select><div style="display:flex;gap:8px;"><span class="pill">🟣 Mor: ' + this.cap.P + '/4</span><span class="pill">🟠 Turuncu: ' + this.cap.O + '/4</span></div></div><div class="msg-banner ' + (this.over?"win":"") + '">' + this.msg + '</div><div class="grid-wrap"><div class="grid-board g-7 g-turq">' + cells + '</div></div></div>';
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Kure.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select></div><div style="display:flex;gap:8px;"><span class="pill">🟣 Mor: ${this.cap.P}/4</span><span class="pill">🟠 Turuncu: ${this.cap.O}/4</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-7 g-turq">${cells}</div></div></div>`;
+    if (Sim.active && Sim.game === "kure") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
@@ -937,10 +1052,13 @@ const Abluka = {
   init(keep) {
     this.board = Array.from({ length: 7 }, () => Array(7).fill(0));
     this.pos = { B: [6, 3], W: [0, 3] };
+    if (App.difficulty === "hard" || App.difficulty === "pro") {
+      this.board[3][0] = 1; this.board[3][6] = 1;
+      if (App.difficulty === "pro") { this.board[2][3] = 1; this.board[4][3] = 1; }
+    }
     if (!keep) { this.sets = { B: 0, W: 0 }; this.setNo = 1; }
-    this.turn = this.setNo === 2 ? "W" : "B";
-    this.phase = "move"; this.over = false;
-    this.msg = "Set " + this.setNo + "/3 — Sıra: " + (this.turn === "B" ? "Siyah" : "Beyaz") + " (1. Adım: Piyonu Taşı)";
+    this.turn = this.setNo === 2 ? "W" : "B"; this.phase = "move"; this.over = false;
+    this.msg = "Set " + this.setNo + "/3 (" + App.DIFF_LABELS[App.difficulty] + ") — Sıra: " + (this.turn === "B" ? "Siyah" : "Beyaz") + " (1. Adım: Piyonu Taşı)";
     this.render();
     if (this.mode === "ai" && this.turn === "W") App.regTimeout(setTimeout(() => this.aiTurn(), 400));
   },
@@ -949,8 +1067,8 @@ const Abluka = {
     const [r, c] = this.pos[p], opp = this.pos[p === "B" ? "W" : "B"], res = [];
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
       if (!dr && !dc) continue;
-      const nr = r + dr, nc = c + dc;
-      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7 || this.board[nr][nc] === 1 || (opp[0]===nr && opp[1]===nc)) continue;
+      const nr = r+dr, nc = c+dc;
+      if (nr<0||nr>=7||nc<0||nc>=7||this.board[nr][nc]===1||(opp[0]===nr&&opp[1]===nc)) continue;
       res.push([nr, nc]);
     }
     return res;
@@ -962,9 +1080,7 @@ const Abluka = {
         this.pos[this.turn] = [r, c]; this.phase = "block"; App.chime(500, 0.06);
         this.msg = (this.turn === "B" ? "Siyah" : "Beyaz") + " (2. Adım: Engel Yerleştir)"; this.render();
       }
-    } else if (this.board[r][c] === 0 && !(this.pos.B[0]===r && this.pos.B[1]===c) && !(this.pos.W[0]===r && this.pos.W[1]===c)) {
-      this.placeBlock(r, c);
-    }
+    } else if (this.board[r][c] === 0 && !(this.pos.B[0]===r&&this.pos.B[1]===c) && !(this.pos.W[0]===r&&this.pos.W[1]===c)) this.placeBlock(r, c);
   },
   placeBlock(r, c) {
     this.board[r][c] = 1; App.chime(360, 0.08);
@@ -985,11 +1101,20 @@ const Abluka = {
     if (!mv.length) { this.sets.B++; this.over = true; this.msg = "Beyaz hareket edemedi; Siyah kazandı!"; this.render(); return; }
     this.pos.W = mv[Math.floor(Math.random() * mv.length)];
     const [br, bc] = this.pos.B;
-    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-      if (this.board[r][c] === 0 && !(r===this.pos.B[0]&&c===this.pos.B[1]) && !(r===this.pos.W[0]&&c===this.pos.W[1]) && Math.abs(r-br)<=1 && Math.abs(c-bc)<=1) return this.placeBlock(r, c);
+    if (App.difficulty === "hard" || App.difficulty === "pro") {
+      let bestSpot = null, bestDist = 999;
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+        if (this.board[r][c] !== 0 || (r===this.pos.B[0]&&c===this.pos.B[1]) || (r===this.pos.W[0]&&c===this.pos.W[1])) continue;
+        const dist = Math.hypot(r - br, c - bc);
+        if (dist < bestDist) { bestDist = dist; bestSpot = [r, c]; }
+      }
+      if (bestSpot) return this.placeBlock(bestSpot[0], bestSpot[1]);
     }
     for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-      if (this.board[r][c] === 0 && !(r===this.pos.B[0]&&c===this.pos.B[1]) && !(r===this.pos.W[0]&&c===this.pos.W[1])) return this.placeBlock(r, c);
+      if (this.board[r][c]===0 && !(r===this.pos.B[0]&&c===this.pos.B[1]) && !(r===this.pos.W[0]&&c===this.pos.W[1]) && Math.abs(r-br)<=1 && Math.abs(c-bc)<=1) return this.placeBlock(r, c);
+    }
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      if (this.board[r][c]===0 && !(r===this.pos.B[0]&&c===this.pos.B[1]) && !(r===this.pos.W[0]&&c===this.pos.W[1])) return this.placeBlock(r, c);
     }
   },
   nextSet() { if (this.sets.B >= 2 || this.sets.W >= 2) this.init(false); else { this.setNo++; this.init(true); } },
@@ -999,12 +1124,13 @@ const Abluka = {
     let cells = "";
     for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
       let inner = "";
-      if (this.pos.B[0]===r && this.pos.B[1]===c) inner = '<div class="piece p-black"></div>';
-      else if (this.pos.W[0]===r && this.pos.W[1]===c) inner = '<div class="piece p-white"></div>';
+      if (this.pos.B[0]===r&&this.pos.B[1]===c) inner = '<div class="piece p-black"></div>';
+      else if (this.pos.W[0]===r&&this.pos.W[1]===c) inner = '<div class="piece p-white"></div>';
       else if (this.board[r][c]===1) inner = '<div class="p-blocker"></div>';
-      cells += '<div class="cell ' + (valid.has(r+","+c)?"valid":"") + '" onclick="Abluka.click(' + r + ',' + c + ')">' + inner + "</div>";
+      cells += `<div class="cell ${valid.has(r+","+c)?"valid":""}" onclick="Abluka.click(${r},${c})">${inner}</div>`;
     }
-    el.innerHTML = '<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;"><select onchange="Abluka.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' + (this.over?'<button class="btn-sage" onclick="Abluka.nextSet()">Yeni Set →</button>':'') + '</div><div style="display:flex;gap:8px;"><span class="pill">Set ' + this.setNo + '/3</span><span class="pill">⚫ ' + this.sets.B + ' - ' + this.sets.W + ' ⚪</span></div></div><div class="msg-banner ' + (this.over?"win":"") + '">' + this.msg + '</div><div class="grid-wrap"><div class="grid-board g-7">' + cells + '</div></div></div>';
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Abluka.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select>${this.over?'<button class="btn-sage" onclick="Abluka.nextSet()">Yeni Set →</button>':""}</div><div style="display:flex;gap:8px;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">⚫ ${this.sets.B} - ${this.sets.W} ⚪</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-7">${cells}</div></div></div>`;
+    if (Sim.active && Sim.game === "abluka") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
@@ -1015,11 +1141,7 @@ const KULAMI_TILES = [
 ];
 const Kulami = {
   board: [], turn: "B", last: null, mode: "ai", scores: { B: 0, W: 0 }, msg: "",
-  init() {
-    this.board = Array.from({ length: 8 }, () => Array(8).fill(null));
-    this.turn = "B"; this.last = null; this.msg = "Sıra: Siyah (İlk hamle serbest)";
-    this.calc(); this.render();
-  },
+  init() { this.board = Array.from({ length: 8 }, () => Array(8).fill(null)); this.turn = "B"; this.last = null; this.msg = "Sıra: Siyah (İlk hamle serbest)"; this.calc(); this.render(); },
   setMode(m) { this.mode = m; this.init(); },
   isValid(r, c) {
     if (this.board[r][c] !== null) return false;
@@ -1027,11 +1149,7 @@ const Kulami = {
     const [lr, lc] = this.last;
     return KULAMI_TILES[r][c] !== KULAMI_TILES[lr][lc] && (r === lr || c === lc);
   },
-  validMoves() {
-    const res = [];
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (this.isValid(r, c)) res.push([r, c]);
-    return res;
-  },
+  validMoves() { const res = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (this.isValid(r, c)) res.push([r, c]); return res; },
   click(r, c) { if (this.mode === "ai" && this.turn === "W") return; if (this.isValid(r, c)) this.place(r, c); },
   place(r, c) {
     this.board[r][c] = this.turn; this.last = [r, c]; App.chime(this.turn === "B" ? 460 : 560, 0.07);
@@ -1043,7 +1161,12 @@ const Kulami = {
     } else this.msg = "Sıra: " + (this.turn === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz"));
     this.render();
     if (vm.length && this.mode === "ai" && this.turn === "W") {
-      App.regTimeout(setTimeout(() => { const p = vm[Math.floor(Math.random() * vm.length)]; this.place(p[0], p[1]); }, 360));
+      App.regTimeout(setTimeout(() => {
+        const d = App.difficulty;
+        let pick = vm[Math.floor(Math.random() * vm.length)];
+        if (d === "hard" || d === "pro") pick = vm.slice().sort((a, b) => (Math.abs(3.5-a[0])+Math.abs(3.5-a[1])) - (Math.abs(3.5-b[0])+Math.abs(3.5-b[1])))[0];
+        this.place(pick[0], pick[1]);
+      }, 360));
     }
   },
   calc() {
@@ -1089,9 +1212,10 @@ const Kulami = {
     let cells = "";
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
       const t = KULAMI_TILES[r][c], v = this.isValid(r, c), val = this.board[r][c], isLast = this.last && this.last[0]===r && this.last[1]===c;
-      cells += '<div class="cell t-' + (t%6) + " " + (v?"valid":"") + " " + (t===locked&&!val?"locked":"") + '" onclick="Kulami.click(' + r + ',' + c + ')">' + (t===locked&&!val?'<span class="brass-dot"></span>':'') + (val?'<div class="piece ' + (val==="B"?"p-black":"p-white") + " " + (isLast?"p-last":"") + '"></div>':'') + '</div>';
+      cells += `<div class="cell t-${t%6} ${v?"valid":""} ${t===locked&&!val?"locked":""}" onclick="Kulami.click(${r},${c})">${t===locked&&!val?'<span class="brass-dot"></span>':""}${val?`<div class="piece ${val==="B"?"p-black":"p-white"} ${isLast?"p-last":""}"></div>`:""}</div>`;
     }
-    el.innerHTML = '<div class="game-shell"><div class="status-bar"><select onchange="Kulami.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select><div style="display:flex;gap:8px;"><span class="pill">⚫ Siyah: ' + this.scores.B + '</span><span class="pill">⚪ Beyaz: ' + this.scores.W + '</span></div></div><div class="msg-banner">' + this.msg + '</div><div class="grid-wrap"><div class="grid-board g-8">' + cells + '</div></div></div>';
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Kulami.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select></div><div style="display:flex;gap:8px;"><span class="pill">⚫ Siyah: ${this.scores.B}</span><span class="pill">⚪ Beyaz: ${this.scores.W}</span></div></div><div class="msg-banner">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-8">${cells}</div></div></div>`;
+    if (Sim.active && Sim.game === "kulami") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
@@ -1103,8 +1227,7 @@ const Pentago = {
     this.angles = [0,0,0,0]; this.winCells = []; this.busy = false; this.over = false;
     if (!keep) { this.sets = { B: 0, W: 0 }; this.setNo = 1; this.matchOver = false; }
     this.turn = this.setNo === 2 ? "W" : "B"; this.phase = "place";
-    this.msg = "Set " + this.setNo + "/3 — Sıra: " + this.nameOf(this.turn) + " (1. Adım: Taş Yerleştir)";
-    this.render();
+    this.msg = "Set " + this.setNo + "/3 — Sıra: " + this.nameOf(this.turn) + " (1. Adım: Taş Yerleştir)"; this.render();
     if (this.mode === "ai" && this.turn === "W") App.regTimeout(setTimeout(() => this.aiTurn(), 400));
   },
   nameOf(p) { return p === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz"); },
@@ -1141,8 +1264,7 @@ const Pentago = {
     const lines = this.findLines(this.board, p);
     if (lines.count > 0) { this.winCells = lines.cells; this.finishSet(p, this.nameOf(p) + " 5+ dizilimle kazandı (tabla çevrilmedi)."); return; }
     if (this.board.every(row => row.every(v => v !== null))) { this.finishSet(0, "Tüm 36 yuva doldu: Beraberlik!"); return; }
-    this.phase = "rotate"; this.msg = "Set " + this.setNo + "/3 — " + this.nameOf(p) + " (2. Adım: Boş bile olsa bir tablayı 90° çevirin)";
-    this.render();
+    this.phase = "rotate"; this.msg = "Set " + this.setNo + "/3 — " + this.nameOf(p) + " (2. Adım: Boş bile olsa bir tablayı 90° çevirin)"; this.render();
   },
   rotate(q, dir) {
     if (this.busy || this.over || this.matchOver || this.phase !== "rotate" || (this.mode === "ai" && this.turn === "W")) return;
@@ -1205,15 +1327,16 @@ const Pentago = {
       let holes = "";
       for (let r = r0; r < r0 + 3; r++) for (let c = c0; c < c0 + 3; c++) {
         const v = this.board[r][c];
-        holes += '<div class="pt-hole" onclick="Pentago.placeAt(' + r + ',' + c + ')">' + (v ? '<div class="piece ' + (v==="B"?"p-black":"p-white") + " " + (winSet.has(r+","+c)?"pt-win-ring":"") + '"></div>' : '') + '</div>';
+        holes += `<div class="pt-hole" onclick="Pentago.placeAt(${r},${c})">${v?`<div class="piece ${v==="B"?"p-black":"p-white"} ${winSet.has(r+","+c)?"pt-win-ring":""}"></div>`:""}</div>`;
       }
-      quads += '<div class="pt-quad-wrap"><div id="pt-quad-' + q + '" class="pt-quad ' + (canRot?"rotate-ready":"") + '" style="transform:rotate(' + this.angles[q] + 'deg)">' + holes + '</div><div class="pt-rot-bar"><button class="btn-lav" ' + (canRot?"":"disabled") + ' onclick="Pentago.rotate(' + q + ',-1)">↺</button><button class="btn-peach" ' + (canRot?"":"disabled") + ' onclick="Pentago.rotate(' + q + ',1)">↻</button></div></div>';
+      quads += `<div class="pt-quad-wrap"><div id="pt-quad-${q}" class="pt-quad ${canRot?"rotate-ready":""}" style="transform:rotate(${this.angles[q]}deg)">${holes}</div><div class="pt-rot-bar"><button class="btn-lav" ${canRot?"":"disabled"} onclick="Pentago.rotate(${q},-1)">↺</button><button class="btn-peach" ${canRot?"":"disabled"} onclick="Pentago.rotate(${q},1)">↻</button></div></div>`;
     }
-    el.innerHTML = '<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;"><select onchange="Pentago.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' + (this.over?'<button class="btn-sage" onclick="Pentago.nextSet()">' + (this.matchOver?"Yeni Maç":"Yeni Set →") + '</button>':'') + '</div><div style="display:flex;gap:8px;"><span class="pill">Set ' + this.setNo + '/3</span><span class="pill">⚫ ' + this.sets.B + ' - ' + this.sets.W + ' ⚪</span></div></div><div class="msg-banner ' + (this.over?"win":"") + '">' + this.msg + '</div><div class="pentago-wrap"><div class="pentago-board">' + quads + '</div></div></div>';
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Pentago.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select>${this.over?`<button class="btn-sage" onclick="Pentago.nextSet()">${this.matchOver?"Yeni Maç":"Yeni Set →"}</button>`:""}</div><div style="display:flex;gap:8px;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">⚫ ${this.sets.B} - ${this.sets.W} ⚪</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="pentago-wrap"><div class="pentago-board">${quads}</div></div></div>`;
+    if (Sim.active && Sim.game === "pentago") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
-/* 6. MOTİF (6x6) */
+/* 6. MOTİF (6x6, Drag & Click) */
 const MOTIF_PIECES = [
   { id: "P1", name: "T-4", coords: [[0,0],[0,1],[0,2],[1,1]] },
   { id: "P2", name: "L-4", coords: [[0,0],[1,0],[2,0],[2,1]] },
@@ -1236,8 +1359,7 @@ const Motif = {
     this.board = Array.from({ length: 6 }, () => Array(6).fill(null));
     this.placed = {}; this.sel = "P1"; this.warns = 0;
     MOTIF_PIECES.forEach(p => this.tr[p.id] = { rot: 0, flip: false });
-    this.msg = MOTIF_CARDS[this.card].name + " — 9 parçayı yerleştirip Kontrol Et butonuna basın.";
-    this.render();
+    this.msg = MOTIF_CARDS[this.card].name + " — 9 parçayı yerleştirip Kontrol Et butonuna basın."; this.render();
   },
   coords(id, rot, flip) {
     let pts = MOTIF_PIECES.find(p => p.id === id).coords.map(([r, c]) => [flip ? -c : c, r]);
@@ -1248,6 +1370,8 @@ const Motif = {
   rotate() { this.tr[this.sel].rot = (this.tr[this.sel].rot + 1) % 4; App.chime(450, 0.05); this.render(); },
   flip() { this.tr[this.sel].flip = !this.tr[this.sel].flip; App.chime(480, 0.05); this.render(); },
   toggleLayout() { this.layout = this.layout === "landscape" ? "vertical" : "landscape"; this.render(); },
+  onDragStart(e, pid) { this.sel = pid; e.dataTransfer.setData("text/plain", pid); },
+  onDrop(e, r, c) { e.preventDefault(); const pid = e.dataTransfer.getData("text/plain") || this.sel; this.sel = pid; this.placeAt(r, c); },
   placeAt(r, c) {
     if (this.board[r][c]) {
       const pid = this.board[r][c]; this.placed[pid].forEach(([pr, pc]) => this.board[pr][pc] = null);
@@ -1279,22 +1403,20 @@ const Motif = {
     let grid = "";
     for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
       const pid = this.board[r][c];
-      grid += '<div class="cell ' + (pid ? "t-" + (Number(pid.slice(1)) % 6) : "") + '" onclick="Motif.placeAt(' + r + ',' + c + ')">' + (pid ? "<strong>" + pid + "</strong>" : "") + "</div>";
+      grid += `<div class="cell ${pid?"t-"+(Number(pid.slice(1))%6):""}" ondragover="event.preventDefault()" ondrop="Motif.onDrop(event,${r},${c})" onclick="Motif.placeAt(${r},${c})">${pid?`<strong>${pid}</strong>`:""}</div>`;
     }
-    let tray = "";
-    MOTIF_PIECES.forEach(p => {
+    const tray = MOTIF_PIECES.map(p => {
       const pts = this.coords(p.id, this.tr[p.id].rot, this.tr[p.id].flip);
-      const mr = Math.max(...pts.map(x => x[0])) + 1, mc = Math.max(...pts.map(x => x[1])) + 1;
-      const set = new Set(pts.map(([r, c]) => r + "," + c));
-      let spans = "";
-      for (let r = 0; r < mr; r++) for (let c = 0; c < mc; c++) spans += '<span class="' + (set.has(r+","+c)?"on":"") + '"></span>';
-      tray += '<div class="tray-item ' + (this.sel===p.id?"selected":"") + " " + (this.placed[p.id]?"placed":"") + '" onclick="Motif.sel=\'' + p.id + '\';Motif.render();"><div class="mini-piece" style="grid-template-columns:repeat(' + mc + ',12px)">' + spans + '</div><small>' + p.id + ' (' + p.name + ')</small></div>';
-    });
-    el.innerHTML = '<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-peach" onclick="Motif.nextCard()">Kart Değiştir (' + (this.card+1) + '/3)</button><button class="btn-blue" onclick="Motif.toggleLayout()">Düzen: ' + (this.layout==="landscape"?"Yatay":"Dikey") + '</button><button class="btn-lav" onclick="Motif.rotate()">↻ Döndür (R)</button><button class="btn-lav" onclick="Motif.flip()">⇄ Çevir (F)</button><button class="btn-sage" onclick="Motif.hint()">İpucu</button></div><button class="btn-rose" onclick="Motif.check()">Kontrol Et</button></div><div class="msg-banner">' + this.msg + '</div><div class="split-layout ' + (this.layout==="vertical"?"vertical":"") + '"><div class="panel"><h4 style="margin-bottom:8px;">Parçalar (' + Object.keys(this.placed).length + '/9)</h4><div class="piece-tray">' + tray + '</div></div><div class="panel grid-wrap"><div class="grid-board g-6">' + grid + '</div></div></div></div>';
+      const mr = Math.max(...pts.map(x => x[0])) + 1, mc = Math.max(...pts.map(x => x[1])) + 1, set = new Set(pts.map(([r, c]) => r + "," + c));
+      let spans = ""; for (let r = 0; r < mr; r++) for (let c = 0; c < mc; c++) spans += `<span class="${set.has(r+","+c)?"on":""}"></span>`;
+      return `<div class="tray-item ${this.sel===p.id?"selected":""} ${this.placed[p.id]?"placed":""}" draggable="true" ondragstart="Motif.onDragStart(event,'${p.id}')" onclick="Motif.sel='${p.id}';Motif.render();"><div class="mini-piece" style="grid-template-columns:repeat(${mc},12px)">${spans}</div><small>${p.id} (${p.name})</small></div>`;
+    }).join("");
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<button class="btn-peach" onclick="Motif.nextCard()">Kart Değiştir (${this.card+1}/3)</button><button class="btn-blue" onclick="Motif.toggleLayout()">Düzen: ${this.layout==="landscape"?"Yatay":"Dikey"}</button><button class="btn-lav" onclick="Motif.rotate()">↻ Döndür (R)</button><button class="btn-lav" onclick="Motif.flip()">⇄ Çevir (F)</button>${(App.difficulty==="very_easy"||App.difficulty==="easy")?'<button class="btn-sage" onclick="Motif.hint()">İpucu</button>':""}</div><button class="btn-rose" onclick="Motif.check()">Kontrol Et</button></div><div class="msg-banner">${this.msg}</div><div class="split-layout ${this.layout==="vertical"?"vertical":""}"><div class="panel"><h4 style="margin-bottom:8px;">Parçalar (${Object.keys(this.placed).length}/9)</h4><div class="piece-tray">${tray}</div></div><div class="panel grid-wrap"><div class="grid-board g-6">${grid}</div></div></div></div>`;
+    if (Sim.active && Sim.game === "motif") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
-/* 7. EQUILIBRIO (8x6) */
+/* 7. EQUILIBRIO (8x6, 5 Kart) */
 const EQ_BLOCKS = [
   { id: "B1", name: "Dikdörtgen", w: 4, h: 1, color: "#7a94b8" },
   { id: "B2", name: "Sütun", w: 1, h: 3, color: "#c99f77" },
@@ -1305,14 +1427,17 @@ const EQ_BLOCKS = [
 const EQ_CARDS = [
   { name: "Kart 1 — İkiz Kule", req: [{id:"B2",x:1,y:3,rot:0},{id:"B2",x:6,y:3,rot:0},{id:"B1",x:2,y:5,rot:0},{id:"B5",x:3,y:4,rot:0}] },
   { name: "Kart 2 — Kemer Kapı", req: [{id:"B3",x:1,y:4,rot:0},{id:"B3",x:5,y:4,rot:0},{id:"B1",x:2,y:3,rot:0},{id:"B4",x:2,y:2,rot:0},{id:"B4",x:5,y:2,rot:0}] },
-  { name: "Kart 3 — Köprü", req: [{id:"B2",x:2,y:3,rot:0},{id:"B2",x:5,y:3,rot:0},{id:"B1",x:2,y:2,rot:0},{id:"B5",x:3,y:5,rot:0}] }
+  { name: "Kart 3 — Köprü", req: [{id:"B2",x:2,y:3,rot:0},{id:"B2",x:5,y:3,rot:0},{id:"B1",x:2,y:2,rot:0},{id:"B5",x:3,y:5,rot:0}] },
+  { name: "Kart 4 — Tapınak", req: [{id:"B4",x:0,y:5,rot:0},{id:"B2",x:1,y:3,rot:0},{id:"B3",x:3,y:4,rot:0},{id:"B2",x:6,y:3,rot:0},{id:"B4",x:7,y:5,rot:0}] },
+  { name: "Kart 5 — Denge Kemeri", req: [{id:"B1",x:2,y:5,rot:0},{id:"B3",x:2,y:3,rot:0},{id:"B3",x:4,y:3,rot:0},{id:"B5",x:3,y:2,rot:0}] }
 ];
 const Equilibrio = {
   card: 0, sel: "B1", rot: 0, placed: [], warns: 0, score: 0, secs: 180, msg: "",
   init() {
-    this.placed = []; this.warns = 0; this.secs = 180;
-    this.msg = EQ_CARDS[this.card].name + " — Blokları hedef alana yerleştirin.";
-    this.render();
+    this.placed = []; this.warns = 0;
+    const durMap = { very_easy: 420, easy: 300, medium: 180, hard: 135, pro: 90 };
+    this.secs = durMap[App.difficulty] || 180;
+    this.msg = EQ_CARDS[this.card].name + " (" + App.DIFF_LABELS[App.difficulty] + ") — Blokları hedef alana yerleştirin."; this.render();
     App.regInterval(setInterval(() => {
       if (App.current !== "equilibrio") return;
       if (this.secs > 0) {
@@ -1323,7 +1448,7 @@ const Equilibrio = {
     }, 1000));
   },
   dims(id, rot) { const b = EQ_BLOCKS.find(x => x.id === id); return rot % 2 === 1 ? { w: b.h, h: b.w, color: b.color } : { w: b.w, h: b.h, color: b.color }; },
-  placeAt(x, y) { const d = this.dims(this.sel, this.rot); this.placed.push({ id: this.sel, x: Math.max(0, Math.min(8 - d.w, x)), y: Math.max(0, Math.min(6 - d.h, y)), rot: this.rot }); App.chime(520, 0.06); this.render(); },
+  placeAt(x, y) { const d = this.dims(this.sel, this.rot); this.placed.push({ id: this.sel, x: Math.max(0, Math.min(8-d.w, x)), y: Math.max(0, Math.min(6-d.h, y)), rot: this.rot }); App.chime(520, 0.06); this.render(); },
   undo() { this.placed.pop(); App.chime(340, 0.05); this.render(); },
   targetSet() { const s = new Set(); EQ_CARDS[this.card].req.forEach(r => { const d = this.dims(r.id, r.rot); for (let i=0;i<d.w;i++) for (let j=0;j<d.h;j++) s.add((r.x+i)+","+(r.y+j)); }); return s; },
   filledSet() { const s = new Set(); this.placed.forEach(p => { const d = this.dims(p.id, p.rot); for (let i=0;i<d.w;i++) for (let j=0;j<d.h;j++) s.add((p.x+i)+","+(p.y+j)); }); return s; },
@@ -1346,184 +1471,74 @@ const Equilibrio = {
       const k = x + "," + y;
       const p = this.placed.find(item => { const d = this.dims(item.id, item.rot); return x>=item.x&&x<item.x+d.w&&y>=item.y&&y<item.y+d.h; });
       const color = p ? this.dims(p.id, p.rot).color : "";
-      cells += '<div class="eq-cell ' + (tSet.has(k)?"target-fill":"") + " " + (fSet.has(k)?"filled":"") + '" style="' + (color?"background:"+color+";":"") + '" onclick="Equilibrio.placeAt(' + x + ',' + y + ')"></div>';
+      cells += `<div class="eq-cell ${tSet.has(k)?"target-fill":""} ${fSet.has(k)?"filled":""}" style="${color?"background:"+color+";":""}" onclick="Equilibrio.placeAt(${x},${y})"></div>`;
     }
-    let palette = "";
-    EQ_BLOCKS.forEach(b => { palette += '<button class="' + (this.sel===b.id?"btn-active":"") + '" style="border-left:6px solid ' + b.color + ';" onclick="Equilibrio.sel=\'' + b.id + '\';Equilibrio.render();">' + b.name + ' (' + b.w + '×' + b.h + ')</button>'; });
-    el.innerHTML = '<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button class="btn-lav" onclick="Equilibrio.rot=(Equilibrio.rot+1)%4;Equilibrio.render();">↻ 90° Döndür</button><button class="btn-peach" onclick="Equilibrio.undo()">Geri Al</button><span class="pill" id="eqTimer">⏱ ' + String(Math.floor(this.secs/60)).padStart(2,"0") + ':' + String(this.secs%60).padStart(2,"0") + '</span></div><div style="display:flex;gap:8px;"><span class="pill">Puan: ' + this.score + '</span><span class="pill">Uyarı: ' + this.warns + '/2</span><button class="btn-rose" onclick="Equilibrio.check()">Bitirdim!</button></div></div><div class="msg-banner">' + this.msg + '</div><div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">' + palette + '</div><div class="panel"><div class="eq-mat">' + cells + '</div></div></div>';
+    const palette = EQ_BLOCKS.map(b => `<button class="eq-swatch ${this.sel===b.id?"active":""}" onclick="Equilibrio.sel='${b.id}';Equilibrio.render();"><span class="eq-dot" style="background:${b.color}"></span>${b.name}</button>`).join("");
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<button class="btn-peach" onclick="Equilibrio.card=(Equilibrio.card+1)%EQ_CARDS.length;Equilibrio.placed=[];Equilibrio.render();">Kart (${this.card+1}/5)</button><button class="btn-lav" onclick="Equilibrio.rot=(Equilibrio.rot+1)%4;Equilibrio.render();">↻ 90° Döndür</button><button class="btn-peach" onclick="Equilibrio.undo()">Geri Al</button><span class="pill" id="eqTimer">⏱ ${String(Math.floor(this.secs/60)).padStart(2,"0")}:${String(this.secs%60).padStart(2,"0")}</span></div><div style="display:flex;gap:8px;"><span class="pill">Puan: ${this.score}</span><span class="pill">Uyarı: ${this.warns}/2</span><button class="btn-rose" onclick="Equilibrio.check()">Bitirdim!</button></div></div><div class="msg-banner">${this.msg}</div><div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">${palette}</div><div class="panel"><div class="eq-mat">${cells}</div></div></div>`;
+    if (Sim.active && Sim.game === "equilibrio") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
 /* 8. SATRANÇ (Tam Kurallı + 4 Taş Teması) */
 const Chess = {
   THEME_KEY: "pastel_hub_chess_theme_v1",
-  theme: "ottoman", // classic | ottoman | wizard | pastel
-  mode: "ai", // pvp | ai
-  board: [], turn: "w", sel: null, legal: [], castling: {}, ep: null,
-  lastMove: null, history: [], status: "over_none", pendingPromo: null,
-
+  theme: "ottoman", mode: "ai", board: [], turn: "w", sel: null, legal: [], castling: {}, ep: null, lastMove: null, history: [], status: "playing", pendingPromo: null,
   init() {
-    try {
-      const saved = localStorage.getItem(this.THEME_KEY);
-      if (saved && ["classic","ottoman","wizard","pastel"].includes(saved)) this.theme = saved;
-    } catch (e) {}
-    this.board = this.startPos();
-    this.turn = "w"; this.sel = null; this.legal = []; this.lastMove = null;
+    try { const saved = localStorage.getItem(this.THEME_KEY); if (saved && ["classic","ottoman","wizard","pastel"].includes(saved)) this.theme = saved; } catch (e) {}
+    this.board = this.startPos(); this.turn = "w"; this.sel = null; this.legal = []; this.lastMove = null;
     this.history = []; this.status = "playing"; this.pendingPromo = null;
-    this.castling = { wK: true, wQ: true, bK: true, bQ: true };
-    this.ep = null;
-    this.render();
+    this.castling = { wK: true, wQ: true, bK: true, bQ: true }; this.ep = null; this.render();
   },
   startPos() {
     const back = ["r","n","b","q","k","b","n","r"];
     const b = Array.from({ length: 8 }, () => Array(8).fill(null));
-    for (let c = 0; c < 8; c++) {
-      b[0][c] = { color: "b", type: back[c] };
-      b[1][c] = { color: "b", type: "p" };
-      b[6][c] = { color: "w", type: "p" };
-      b[7][c] = { color: "w", type: back[c] };
-    }
+    for (let c = 0; c < 8; c++) { b[0][c] = { color: "b", type: back[c] }; b[1][c] = { color: "b", type: "p" }; b[6][c] = { color: "w", type: "p" }; b[7][c] = { color: "w", type: back[c] }; }
     return b;
   },
-  setTheme(t) {
-    this.theme = t;
-    try { localStorage.setItem(this.THEME_KEY, t); } catch (e) {}
-    this.render();
-  },
+  setTheme(t) { this.theme = t; try { localStorage.setItem(this.THEME_KEY, t); } catch (e) {} this.render(); },
   setMode(m) { this.mode = m; this.init(); },
-
   pieceSVG(piece) {
     if (!piece) return "";
-    const isW = piece.color === "w";
-    const t = piece.type;
-    const uid = `${this.theme}-${piece.color}-${t}`;
+    const isW = piece.color === "w", t = piece.type, uid = `${this.theme}-${piece.color}-${t}`;
     const labels = { k: "Şah", q: "Vezir", r: "Kale", b: "Fil", n: "At", p: "Piyon" };
     const baseShadow = `<ellipse cx="32" cy="57.5" rx="18" ry="3.6" fill="rgba(20,18,24,0.34)"/>`;
-
     if (this.theme === "ottoman") {
-      const bodyGrad = isW
-        ? `<linearGradient id="${uid}-b" x1="0.15" y1="0.1" x2="0.9" y2="0.95"><stop offset="0%" stop-color="#fffdf8"/><stop offset="48%" stop-color="#efe2c8"/><stop offset="85%" stop-color="#d4be98"/><stop offset="100%" stop-color="#b49a70"/></linearGradient>`
-        : `<linearGradient id="${uid}-b" x1="0.15" y1="0.1" x2="0.9" y2="0.95"><stop offset="0%" stop-color="#5d6e8c"/><stop offset="45%" stop-color="#34425c"/><stop offset="88%" stop-color="#1d2638"/><stop offset="100%" stop-color="#101622"/></linearGradient>`;
-      const accGrad = isW
-        ? `<linearGradient id="${uid}-a" x1="0.2" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#e07377"/><stop offset="55%" stop-color="#b84247"/><stop offset="100%" stop-color="#7c2327"/></linearGradient>`
-        : `<linearGradient id="${uid}-a" x1="0.2" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#fff0bd"/><stop offset="50%" stop-color="#dfb056"/><stop offset="100%" stop-color="#9e6d1c"/></linearGradient>`;
-      const stroke = isW ? "#4c3222" : "#0e131d";
-      const rim = isW ? "rgba(255,255,255,0.75)" : "rgba(227,184,102,0.42)";
+      const bodyGrad = isW ? `<linearGradient id="${uid}-b" x1="0.15" y1="0.1" x2="0.9" y2="0.95"><stop offset="0%" stop-color="#fffdf8"/><stop offset="48%" stop-color="#efe2c8"/><stop offset="85%" stop-color="#d4be98"/><stop offset="100%" stop-color="#b49a70"/></linearGradient>` : `<linearGradient id="${uid}-b" x1="0.15" y1="0.1" x2="0.9" y2="0.95"><stop offset="0%" stop-color="#5d6e8c"/><stop offset="45%" stop-color="#34425c"/><stop offset="88%" stop-color="#1d2638"/><stop offset="100%" stop-color="#101622"/></linearGradient>`;
+      const accGrad = isW ? `<linearGradient id="${uid}-a" x1="0.2" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#e07377"/><stop offset="55%" stop-color="#b84247"/><stop offset="100%" stop-color="#7c2327"/></linearGradient>` : `<linearGradient id="${uid}-a" x1="0.2" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#fff0bd"/><stop offset="50%" stop-color="#dfb056"/><stop offset="100%" stop-color="#9e6d1c"/></linearGradient>`;
+      const stroke = isW ? "#4c3222" : "#0e131d", rim = isW ? "rgba(255,255,255,0.75)" : "rgba(227,184,102,0.42)";
       const plinth = `<path d="M12 55 Q32 51 52 55 L50 58 Q32 60 14 58 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.8"/>`;
-
       const shapes = {
-        p: `
-          ${plinth}
-          <path d="M19 54 L23 35 Q32 30 41 35 L45 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M22 42 Q32 39 42 42" fill="none" stroke="url(#${uid}-a)" stroke-width="2.4"/>
-          <path d="M20 33 Q32 16 44 33 Q32 36 20 33 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M32 9 L35 19 L29 19 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.5"/>
-        `,
-        r: `
-          ${plinth}
-          <path d="M18 54 L20 23 L44 23 L46 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M21 38 L43 38" stroke="url(#${uid}-a)" stroke-width="2.2" stroke-dasharray="4 3"/>
-          <path d="M16 23 L16 13 L23 13 L23 18 L28 18 L28 13 L36 13 L36 18 L41 18 L41 13 L48 13 L48 23 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.8"/>
-          <rect x="28" y="42" width="8" height="12" rx="4" fill="${stroke}" opacity="0.55"/>
-        `,
-        n: `
-          ${plinth}
-          <path d="M19 54 L22 39 Q20 23 33 15 L37 9 L41 16 Q50 20 49 31 Q48 37 41 39 L45 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M34 16 Q26 26 28 42" fill="none" stroke="url(#${uid}-a)" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="41" cy="24" r="2.2" fill="url(#${uid}-a)"/>
-          <path d="M44 45 Q55 37 53 26" fill="none" stroke="url(#${uid}-a)" stroke-width="2.6" stroke-linecap="round"/>
-        `,
-        b: `
-          ${plinth}
-          <path d="M21 54 L25 34 L39 34 L43 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M23 34 Q21 20 32 11 Q43 20 41 34 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M32 14 L32 28 M26 22 L38 22" stroke="url(#${uid}-a)" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="32" cy="9.5" r="3" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.4"/>
-        `,
-        q: `
-          ${plinth}
-          <path d="M17 54 L21 30 L43 30 L47 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M15 30 L18 17 L27 25 L32 13 L37 25 L46 17 L49 30 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.8"/>
-          <circle cx="32" cy="11" r="3.4" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.5"/>
-          <circle cx="24" cy="39" r="2.1" fill="url(#${uid}-a)"/><circle cx="32" cy="39" r="2.6" fill="url(#${uid}-a)"/><circle cx="40" cy="39" r="2.1" fill="url(#${uid}-a)"/>
-        `,
-        k: `
-          ${plinth}
-          <path d="M18 54 L21 32 L43 32 L46 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M19 32 Q32 14 45 32 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M32 6 L32 18 M27 11 L37 11" stroke="url(#${uid}-a)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M36 14 Q47 9 52 17" fill="none" stroke="${rim}" stroke-width="2.4" stroke-linecap="round"/>
-        `
+        p: `${plinth}<path d="M19 54 L23 35 Q32 30 41 35 L45 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M22 42 Q32 39 42 42" fill="none" stroke="url(#${uid}-a)" stroke-width="2.4"/><path d="M20 33 Q32 16 44 33 Q32 36 20 33 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.9"/><path d="M32 9 L35 19 L29 19 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.5"/>`,
+        r: `${plinth}<path d="M18 54 L20 23 L44 23 L46 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M21 38 L43 38" stroke="url(#${uid}-a)" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M16 23 L16 13 L23 13 L23 18 L28 18 L28 13 L36 13 L36 18 L41 18 L41 13 L48 13 L48 23 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.8"/><rect x="28" y="42" width="8" height="12" rx="4" fill="${stroke}" opacity="0.55"/>`,
+        n: `${plinth}<path d="M19 54 L22 39 Q20 23 33 15 L37 9 L41 16 Q50 20 49 31 Q48 37 41 39 L45 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M34 16 Q26 26 28 42" fill="none" stroke="url(#${uid}-a)" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="24" r="2.2" fill="url(#${uid}-a)"/><path d="M44 45 Q55 37 53 26" fill="none" stroke="url(#${uid}-a)" stroke-width="2.6" stroke-linecap="round"/>`,
+        b: `${plinth}<path d="M21 54 L25 34 L39 34 L43 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M23 34 Q21 20 32 11 Q43 20 41 34 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M32 14 L32 28 M26 22 L38 22" stroke="url(#${uid}-a)" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="9.5" r="3" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.4"/>`,
+        q: `${plinth}<path d="M17 54 L21 30 L43 30 L47 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M15 30 L18 17 L27 25 L32 13 L37 25 L46 17 L49 30 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.8"/><circle cx="32" cy="11" r="3.4" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.5"/><circle cx="24" cy="39" r="2.1" fill="url(#${uid}-a)"/><circle cx="32" cy="39" r="2.6" fill="url(#${uid}-a)"/><circle cx="40" cy="39" r="2.1" fill="url(#${uid}-a)"/>`,
+        k: `${plinth}<path d="M18 54 L21 32 L43 32 L46 54 Z" fill="url(#${uid}-b)" stroke="${stroke}" stroke-width="1.9"/><path d="M19 32 Q32 14 45 32 Z" fill="url(#${uid}-a)" stroke="${stroke}" stroke-width="1.9"/><path d="M32 6 L32 18 M27 11 L37 11" stroke="url(#${uid}-a)" stroke-width="3" stroke-linecap="round"/><path d="M36 14 Q47 9 52 17" fill="none" stroke="${rim}" stroke-width="2.4" stroke-linecap="round"/>`
       };
       return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${bodyGrad}${accGrad}</defs>${baseShadow}<g stroke-linejoin="round">${shapes[t]}</g></svg>`;
     }
-
     if (this.theme === "wizard") {
-      const robeGrad = isW
-        ? `<linearGradient id="${uid}-r" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#fffdf6"/><stop offset="55%" stop-color="#ebe1fa"/><stop offset="100%" stop-color="#c3b0e3"/></linearGradient>`
-        : `<linearGradient id="${uid}-r" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#69538c"/><stop offset="52%" stop-color="#3c2c59"/><stop offset="100%" stop-color="#1d1430"/></linearGradient>`;
+      const robeGrad = isW ? `<linearGradient id="${uid}-r" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#fffdf6"/><stop offset="55%" stop-color="#ebe1fa"/><stop offset="100%" stop-color="#c3b0e3"/></linearGradient>` : `<linearGradient id="${uid}-r" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#69538c"/><stop offset="52%" stop-color="#3c2c59"/><stop offset="100%" stop-color="#1d1430"/></linearGradient>`;
       const goldGrad = `<linearGradient id="${uid}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0b3"/><stop offset="55%" stop-color="#e3ad4b"/><stop offset="100%" stop-color="#9b6617"/></linearGradient>`;
-      const stroke = isW ? "#4a3361" : "#150e24";
-      const plinth = `<ellipse cx="32" cy="56" rx="17" ry="3.5" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.8"/>`;
-
+      const stroke = isW ? "#4a3361" : "#150e24", plinth = `<ellipse cx="32" cy="56" rx="17" ry="3.5" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.8"/>`;
       const shapes = {
-        p: `
-          ${plinth}
-          <path d="M21 55 L26 34 L38 34 L43 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <circle cx="32" cy="27" r="7.2" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.8"/>
-          <path d="M22 24 L32 9 L42 24 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.8"/>
-        `,
-        r: `
-          ${plinth}
-          <path d="M20 55 L23 24 L41 24 L44 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M18 24 L32 9 L46 24 Z" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.8"/>
-          <circle cx="32" cy="38" r="4.2" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.4"/>
-        `,
-        n: `
-          ${plinth}
-          <path d="M19 55 L24 37 Q28 24 39 18 L51 22 L43 32 L47 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M27 32 Q36 27 42 36" fill="none" stroke="url(#${uid}-g)" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="41" cy="23" r="2.2" fill="url(#${uid}-g)"/>
-        `,
-        b: `
-          ${plinth}
-          <path d="M21 55 L26 32 L38 32 L43 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M17 34 L32 7 L47 34 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <circle cx="32" cy="25" r="4.5" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.5"/>
-        `,
-        q: `
-          ${plinth}
-          <path d="M17 55 L22 30 L42 30 L47 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M14 31 L32 7 L50 31 Q32 36 14 31 Z" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.8"/>
-          <circle cx="32" cy="7" r="3.6" fill="#7dd3fc" stroke="${stroke}" stroke-width="1.5"/>
-        `,
-        k: `
-          ${plinth}
-          <path d="M18 55 L22 31 L42 31 L46 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/>
-          <path d="M32 6 L35.5 16 L46 16 L37.5 22.5 L40.8 33 L32 26.8 L23.2 33 L26.5 22.5 L18 16 L28.5 16 Z" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.7"/>
-          <path d="M49 14 L49 52" stroke="url(#${uid}-g)" stroke-width="3.2" stroke-linecap="round"/><circle cx="49" cy="12" r="4.2" fill="#fde047" stroke="${stroke}" stroke-width="1.4"/>
-        `
+        p: `${plinth}<path d="M21 55 L26 34 L38 34 L43 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><circle cx="32" cy="27" r="7.2" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.8"/><path d="M22 24 L32 9 L42 24 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.8"/>`,
+        r: `${plinth}<path d="M20 55 L23 24 L41 24 L44 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><path d="M18 24 L32 9 L46 24 Z" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.8"/><circle cx="32" cy="38" r="4.2" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.4"/>`,
+        n: `${plinth}<path d="M19 55 L24 37 Q28 24 39 18 L51 22 L43 32 L47 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><path d="M27 32 Q36 27 42 36" fill="none" stroke="url(#${uid}-g)" stroke-width="2.6" stroke-linecap="round"/><circle cx="41" cy="23" r="2.2" fill="url(#${uid}-g)"/>`,
+        b: `${plinth}<path d="M21 55 L26 32 L38 32 L43 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><path d="M17 34 L32 7 L47 34 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><circle cx="32" cy="25" r="4.5" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.5"/>`,
+        q: `${plinth}<path d="M17 55 L22 30 L42 30 L47 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><path d="M14 31 L32 7 L50 31 Q32 36 14 31 Z" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.8"/><circle cx="32" cy="7" r="3.6" fill="#7dd3fc" stroke="${stroke}" stroke-width="1.5"/>`,
+        k: `${plinth}<path d="M18 55 L22 31 L42 31 L46 55 Z" fill="url(#${uid}-r)" stroke="${stroke}" stroke-width="1.9"/><path d="M32 6 L35.5 16 L46 16 L37.5 22.5 L40.8 33 L32 26.8 L23.2 33 L26.5 22.5 L18 16 L28.5 16 Z" fill="url(#${uid}-g)" stroke="${stroke}" stroke-width="1.7"/><path d="M49 14 L49 52" stroke="url(#${uid}-g)" stroke-width="3.2" stroke-linecap="round"/><circle cx="49" cy="12" r="4.2" fill="#fde047" stroke="${stroke}" stroke-width="1.4"/>`
       };
       return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${robeGrad}${goldGrad}</defs>${baseShadow}<g stroke-linejoin="round">${shapes[t]}</g></svg>`;
     }
-
     if (this.theme === "pastel") {
-      const grad = isW
-        ? `<radialGradient id="${uid}-p" cx="0.32" cy="0.25" r="0.75"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fde8ec"/><stop offset="100%" stop-color="#e3b6c0"/></radialGradient>`
-        : `<radialGradient id="${uid}-p" cx="0.32" cy="0.25" r="0.75"><stop offset="0%" stop-color="#f4f8fd"/><stop offset="55%" stop-color="#c8daf0"/><stop offset="100%" stop-color="#8aa8cc"/></radialGradient>`;
-      const stroke = isW ? "#9e5c69" : "#436082";
-      const glyphs = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
+      const grad = isW ? `<radialGradient id="${uid}-p" cx="0.32" cy="0.25" r="0.75"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fde8ec"/><stop offset="100%" stop-color="#e3b6c0"/></radialGradient>` : `<radialGradient id="${uid}-p" cx="0.32" cy="0.25" r="0.75"><stop offset="0%" stop-color="#f4f8fd"/><stop offset="55%" stop-color="#c8daf0"/><stop offset="100%" stop-color="#8aa8cc"/></radialGradient>`;
+      const stroke = isW ? "#9e5c69" : "#436082", glyphs = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
       return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${grad}</defs>${baseShadow}<circle cx="32" cy="32" r="24.5" fill="url(#${uid}-p)" stroke="${stroke}" stroke-width="2.4"/><circle cx="32" cy="32" r="20.5" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/><text x="32" y="42.5" text-anchor="middle" font-size="27.5" fill="${stroke}" font-weight="800">${glyphs[t]}</text></svg>`;
     }
-
-    // Klasik Staunton (Fildişi / Abanoz tornalı form)
-    const grad = isW
-      ? `<linearGradient id="${uid}-s" x1="0.15" y1="0.05" x2="0.9" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#f3ede2"/><stop offset="100%" stop-color="#cfc3ae"/></linearGradient>`
-      : `<linearGradient id="${uid}-s" x1="0.15" y1="0.05" x2="0.9" y2="1"><stop offset="0%" stop-color="#6b707d"/><stop offset="48%" stop-color="#3a3e47"/><stop offset="100%" stop-color="#181a20"/></linearGradient>`;
-    const stroke = isW ? "#4a4339" : "#121418";
-    const hi = isW ? "#ffffff" : "#9aa2b2";
+    const grad = isW ? `<linearGradient id="${uid}-s" x1="0.15" y1="0.05" x2="0.9" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#f3ede2"/><stop offset="100%" stop-color="#cfc3ae"/></linearGradient>` : `<linearGradient id="${uid}-s" x1="0.15" y1="0.05" x2="0.9" y2="1"><stop offset="0%" stop-color="#6b707d"/><stop offset="48%" stop-color="#3a3e47"/><stop offset="100%" stop-color="#181a20"/></linearGradient>`;
+    const stroke = isW ? "#4a4339" : "#121418", hi = isW ? "#ffffff" : "#9aa2b2";
     const base = `<path d="M13 55 Q32 51 51 55 L49 58.5 Q32 60.5 15 58.5 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><rect x="18" y="49" width="28" height="4.5" rx="2.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.6"/>`;
-
     const shapes = {
       p: `${base}<path d="M23 49 L27.5 34 L36.5 34 L41 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><rect x="24" y="31" width="16" height="4" rx="2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.5"/><circle cx="32" cy="22" r="8.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><circle cx="29.2" cy="19" r="2.2" fill="${hi}" opacity="0.7"/>`,
       r: `${base}<path d="M21 49 L23.5 23 L40.5 23 L43 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M19 23 L19 13 L25 13 L25 17.5 L29.5 17.5 L29.5 13 L34.5 13 L34.5 17.5 L39 17.5 L39 13 L45 13 L45 23 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/>`,
@@ -1532,275 +1547,4 @@ const Chess = {
       q: `${base}<path d="M20 49 L24 28 L40 28 L44 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M18 28 L16 15 L25 23 L32 11 L39 23 L48 15 L46 28 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><circle cx="16" cy="13.5" r="2.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.3"/><circle cx="32" cy="9.5" r="2.6" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.3"/><circle cx="48" cy="13.5" r="2.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.3"/>`,
       k: `${base}<path d="M20 49 L23.5 27 L40.5 27 L44 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M21 27 Q32 17 43 27 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M32 6 L32 19 M26.5 11.5 L37.5 11.5" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>`
     };
-    return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${grad}</defs>${baseShadow}<g stroke-linejoin="round">${shapes[t]}</g></svg>`;
-  },
-
-  inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; },
-
-  findKing(board, color) {
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
-      if (p && p.color === color && p.type === "k") return [r, c];
-    }
-    return null;
-  },
-
-  isAttacked(board, tr, tc, byColor) {
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
-      if (!p || p.color !== byColor) continue;
-      if (p.type === "p") {
-        const dir = byColor === "w" ? -1 : 1;
-        if (r + dir === tr && (c - 1 === tc || c + 1 === tc)) return true;
-      } else if (p.type === "n") {
-        for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) if (r+dr===tr && c+dc===tc) return true;
-      } else if (p.type === "k") {
-        if (Math.abs(r-tr) <= 1 && Math.abs(c-tc) <= 1) return true;
-      } else {
-        const dirs = p.type === "r" ? [[1,0],[-1,0],[0,1],[0,-1]] : p.type === "b" ? [[1,1],[1,-1],[-1,1],[-1,-1]] : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-        for (const [dr, dc] of dirs) {
-          let nr = r + dr, nc = c + dc;
-          while (this.inBounds(nr, nc)) {
-            if (nr === tr && nc === tc) return true;
-            if (board[nr][nc]) break;
-            nr += dr; nc += dc;
-          }
-        }
-      }
-    }
-    return false;
-  },
-
-  rawMoves(board, r, c, castling, ep) {
-    const p = board[r][c];
-    if (!p) return [];
-    const opp = p.color === "w" ? "b" : "w";
-    const res = [];
-    if (p.type === "p") {
-      const dir = p.color === "w" ? -1 : 1, start = p.color === "w" ? 6 : 1;
-      if (this.inBounds(r+dir, c) && !board[r+dir][c]) {
-        res.push({ r: r+dir, c, promo: (r+dir===0 || r+dir===7) });
-        if (r === start && !board[r+2*dir][c]) res.push({ r: r+2*dir, c, epSet: [r+dir, c] });
-      }
-      for (const dc of [-1, 1]) {
-        const nr = r + dir, nc = c + dc;
-        if (!this.inBounds(nr, nc)) continue;
-        if (board[nr][nc] && board[nr][nc].color === opp) res.push({ r: nr, c: nc, promo: (nr===0 || nr===7) });
-        if (ep && ep[0] === nr && ep[1] === nc) res.push({ r: nr, c: nc, epCap: [r, nc] });
-      }
-    } else if (p.type === "n") {
-      for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
-        const nr = r+dr, nc = c+dc;
-        if (this.inBounds(nr, nc) && (!board[nr][nc] || board[nr][nc].color === opp)) res.push({ r: nr, c: nc });
-      }
-    } else if (p.type === "k") {
-      for (const [dr, dc] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) {
-        const nr = r+dr, nc = c+dc;
-        if (this.inBounds(nr, nc) && (!board[nr][nc] || board[nr][nc].color === opp)) res.push({ r: nr, c: nc });
-      }
-      const row = p.color === "w" ? 7 : 0;
-      if (r === row && c === 4 && !this.isAttacked(board, row, 4, opp)) {
-        if ((p.color==="w"?castling.wK:castling.bK) && !board[row][5] && !board[row][6] && board[row][7]?.type==="r" && !this.isAttacked(board, row, 5, opp) && !this.isAttacked(board, row, 6, opp)) {
-          res.push({ r: row, c: 6, castle: "K" });
-        }
-        if ((p.color==="w"?castling.wQ:castling.bQ) && !board[row][3] && !board[row][2] && !board[row][1] && board[row][0]?.type==="r" && !this.isAttacked(board, row, 3, opp) && !this.isAttacked(board, row, 2, opp)) {
-          res.push({ r: row, c: 2, castle: "Q" });
-        }
-      }
-    } else {
-      const dirs = p.type === "r" ? [[1,0],[-1,0],[0,1],[0,-1]] : p.type === "b" ? [[1,1],[1,-1],[-1,1],[-1,-1]] : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-      for (const [dr, dc] of dirs) {
-        let nr = r+dr, nc = c+dc;
-        while (this.inBounds(nr, nc)) {
-          if (!board[nr][nc]) res.push({ r: nr, c: nc });
-          else { if (board[nr][nc].color === opp) res.push({ r: nr, c: nc }); break; }
-          nr += dr; nc += dc;
-        }
-      }
-    }
-    return res;
-  },
-
-  applyMove(board, fr, fc, mv, castling, promoType) {
-    const next = board.map(row => row.map(cell => cell ? { ...cell } : null));
-    const nc = { ...castling };
-    const piece = next[fr][fc];
-    next[fr][fc] = null;
-    if (mv.epCap) next[mv.epCap[0]][mv.epCap[1]] = null;
-    next[mv.r][mv.c] = { color: piece.color, type: mv.promo ? (promoType || "q") : piece.type };
-    if (mv.castle === "K") { const row = piece.color === "w" ? 7 : 0; next[row][5] = next[row][7]; next[row][7] = null; }
-    if (mv.castle === "Q") { const row = piece.color === "w" ? 7 : 0; next[row][3] = next[row][0]; next[row][0] = null; }
-    if (piece.type === "k") { if (piece.color === "w") { nc.wK = false; nc.wQ = false; } else { nc.bK = false; nc.bQ = false; } }
-    if (fr === 7 && fc === 7 || mv.r === 7 && mv.c === 7) nc.wK = false;
-    if (fr === 7 && fc === 0 || mv.r === 7 && mv.c === 0) nc.wQ = false;
-    if (fr === 0 && fc === 7 || mv.r === 0 && mv.c === 7) nc.bK = false;
-    if (fr === 0 && fc === 0 || mv.r === 0 && mv.c === 0) nc.bQ = false;
-    return { board: next, castling: nc, ep: mv.epSet || null };
-  },
-
-  legalMoves(r, c) {
-    const p = this.board[r][c];
-    if (!p || p.color !== this.turn) return [];
-    const opp = p.color === "w" ? "b" : "w";
-    return this.rawMoves(this.board, r, c, this.castling, this.ep).filter(mv => {
-      const sim = this.applyMove(this.board, r, c, mv, this.castling, "q").board;
-      const kPos = this.findKing(sim, p.color);
-      return kPos && !this.isAttacked(sim, kPos[0], kPos[1], opp);
-    });
-  },
-
-  hasAnyLegal(color) {
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      if (this.board[r][c]?.color === color && this.legalMoves(r, c).length > 0) return true;
-    }
-    return false;
-  },
-
-  clickSq(r, c) {
-    if (this.status !== "playing" || this.pendingPromo || (this.mode === "ai" && this.turn === "b")) return;
-    const hit = this.legal.find(m => m.r === r && m.c === c);
-    if (this.sel && hit) {
-      if (hit.promo) {
-        this.pendingPromo = { fr: this.sel[0], fc: this.sel[1], mv: hit };
-        this.openPromoModal();
-        return;
-      }
-      this.commitMove(this.sel[0], this.sel[1], hit, "q");
-      return;
-    }
-    if (this.board[r][c]?.color === this.turn) {
-      this.sel = [r, c]; this.legal = this.legalMoves(r, c);
-      App.chime(440, 0.05); this.render();
-    } else {
-      this.sel = null; this.legal = []; this.render();
-    }
-  },
-
-  openPromoModal() {
-    const box = document.getElementById("promoChoices");
-    const names = { q: "Vezir", r: "Kale", b: "Fil", n: "At" };
-    box.innerHTML = ["q","r","b","n"].map(t => `<button class="promo-btn btn-sage" onclick="Chess.choosePromo('${t}')">${this.pieceSVG({ color: this.turn, type: t })}<span>${names[t]}</span></button>`).join("");
-    document.getElementById("promoModal").classList.add("open");
-  },
-
-  choosePromo(t) {
-    document.getElementById("promoModal").classList.remove("open");
-    if (!this.pendingPromo) return;
-    const { fr, fc, mv } = this.pendingPromo;
-    this.pendingPromo = null;
-    this.commitMove(fr, fc, mv, t);
-  },
-
-  commitMove(fr, fc, mv, promoType) {
-    const files = "abcdefgh";
-    const note = (this.turn === "w" ? "B: " : "S: ") + files[fc] + (8 - fr) + "→" + files[mv.c] + (8 - mv.r) + (mv.promo ? "=" + promoType.toUpperCase() : "");
-    const res = this.applyMove(this.board, fr, fc, mv, this.castling, promoType);
-    this.board = res.board; this.castling = res.castling; this.ep = res.ep;
-    this.lastMove = { fr, fc, r: mv.r, c: mv.c };
-    this.history.push(note);
-    this.sel = null; this.legal = [];
-    this.turn = this.turn === "w" ? "b" : "w";
-    App.chime(560, 0.07);
-
-    const kPos = this.findKing(this.board, this.turn);
-    const inCheck = kPos && this.isAttacked(this.board, kPos[0], kPos[1], this.turn === "w" ? "b" : "w");
-    const canMove = this.hasAnyLegal(this.turn);
-    if (!canMove) {
-      this.status = inCheck ? "checkmate" : "stalemate";
-      App.chime(800, 0.25);
-    } else {
-      this.status = "playing";
-    }
-    this.render();
-    if (this.status === "playing" && this.mode === "ai" && this.turn === "b") {
-      App.regTimeout(setTimeout(() => this.aiMove(), 420));
-    }
-  },
-
-  aiMove() {
-    if (this.status !== "playing" || this.turn !== "b") return;
-    const val = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-    const candidates = [];
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      if (this.board[r][c]?.color !== "b") continue;
-      for (const mv of this.legalMoves(r, c)) {
-        const cap = this.board[mv.r][mv.c];
-        const score = (cap ? val[cap.type] * 10 : 0) + (mv.promo ? 80 : 0) + Math.random() * 2;
-        candidates.push({ fr: r, fc: c, mv, score });
-      }
-    }
-    if (!candidates.length) return;
-    candidates.sort((a, b) => b.score - a.score);
-    const pick = candidates[0];
-    this.commitMove(pick.fr, pick.fc, pick.mv, "q");
-  },
-
-  render() {
-    const el = document.getElementById("view-chess");
-    const kPos = this.findKing(this.board, this.turn);
-    const inCheck = this.status === "playing" && kPos && this.isAttacked(this.board, kPos[0], kPos[1], this.turn === "w" ? "b" : "w");
-    const legalMap = new Map(this.legal.map(m => [m.r + "," + m.c, m]));
-
-    let sqHtml = "";
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = this.board[r][c];
-      const isLight = (r + c) % 2 === 0;
-      const isSel = this.sel && this.sel[0] === r && this.sel[1] === c;
-      const isLast = this.lastMove && ((this.lastMove.fr===r&&this.lastMove.fc===c)||(this.lastMove.r===r&&this.lastMove.c===c));
-      const isChk = inCheck && kPos && kPos[0] === r && kPos[1] === c;
-      const mv = legalMap.get(r + "," + c);
-      const cls = ["sq", isLight ? "light" : "dark", "theme-" + this.theme, isSel ? "selected" : "", isLast ? "last-move" : "", isChk ? "in-check" : "", mv ? (p ? "legal-cap" : "legal-dot") : ""].filter(Boolean).join(" ");
-      sqHtml += `<div class="${cls}" onclick="Chess.clickSq(${r},${c})">${this.pieceSVG(p)}</div>`;
-    }
-
-    const bannerText = this.status === "checkmate"
-      ? "Şah Mat! " + (this.turn === "w" ? "Siyah (Oyuncu 2 / AI)" : "Beyaz (Oyuncu 1)") + " kazandı!"
-      : this.status === "stalemate" ? "Pat! Oyun berabere bitti."
-      : (this.turn === "w" ? "Sıra: Beyaz (Oyuncu 1)" : (this.mode === "ai" ? "Sıra: Siyah (Yapay Zeka)" : "Sıra: Siyah (Oyuncu 2)")) + (inCheck ? " — ŞAH!" : "");
-
-    const logHtml = this.history.map((h, i) => `<div class="move-chip">${i + 1}. ${h}</div>`).join("");
-
-    el.innerHTML = `
-      <div class="game-shell">
-        <div class="status-bar">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <select onchange="Chess.setTheme(this.value)" title="Taş Teması">
-              <option value="classic"${this.theme==="classic"?" selected":""}>Tema: Klasik</option>
-              <option value="ottoman"${this.theme==="ottoman"?" selected":""}>Tema: Osmanlı Askeri</option>
-              <option value="wizard"${this.theme==="wizard"?" selected":""}>Tema: Sihirbaz Akademisi</option>
-              <option value="pastel"${this.theme==="pastel"?" selected":""}>Tema: Pastel Rozet</option>
-            </select>
-            <select onchange="Chess.setMode(this.value)" title="Oyun Modu">
-              <option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option>
-              <option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option>
-            </select>
-          </div>
-          <span class="pill">Hamle: ${this.history.length}</span>
-        </div>
-        <div class="msg-banner ${this.status==="checkmate"?"win":inCheck?"warn":""}">${bannerText}</div>
-        <div class="chess-layout">
-          <div class="panel"><div class="chess-board">${sqHtml}</div></div>
-          <aside class="panel">
-            <h4 style="margin-bottom:6px;">Hamle Kaydı</h4>
-            <p style="font-size:0.78rem;color:var(--text-light);">Aktif Tema: <strong>${this.theme==="ottoman"?"Osmanlı Askeri":this.theme==="wizard"?"Sihirbaz Akademisi":this.theme==="pastel"?"Pastel Rozet":"Klasik"}</strong></p>
-            <div class="move-log">${logHtml || '<span style="color:var(--text-light);">Henüz hamle yok.</span>'}</div>
-          </aside>
-        </div>
-      </div>`;
-  }
-};
-
-document.addEventListener("keydown", function(e) {
-  if (App.current === "motif") {
-    if (e.key.toLowerCase() === "r") Motif.rotate();
-    if (e.key.toLowerCase() === "f") Motif.flip();
-  }
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-  App.goHome();
-});
-</script>
-</body>
-</html>
-```
+    return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${grad}</defs>${baseShadow}<g stroke-linejoin="round">${shapes[t]}</g>

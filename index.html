@@ -54,7 +54,7 @@
     padding: 12px 16px 10px;
   }
   .topbar-inner {
-    max-width: 1220px;
+    max-width: 1240px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -109,7 +109,7 @@
   .btn-active { outline: 2px solid var(--sage-dark); outline-offset: 1px; }
 
   .nav-pills {
-    max-width: 1220px;
+    max-width: 1240px;
     margin: 10px auto 0;
     display: flex;
     flex-wrap: wrap;
@@ -126,13 +126,13 @@
   }
   .nav-pill.active { background: var(--sage); border-color: var(--sage-dark); color: var(--sage-deep); }
 
-  .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 44px; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 20px 16px 44px; }
   .view { display: none; }
   .view.active { display: block; }
 
   .hub-intro { text-align: center; margin-bottom: 22px; }
   .hub-intro h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-  .hub-intro p { color: var(--text-light); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
+  .hub-intro p { color: var(--text-light); font-size: 0.94rem; max-width: 720px; margin: 0 auto; }
 
   .hub-grid {
     display: grid;
@@ -175,6 +175,21 @@
   .game-card h3 { font-size: 1.2rem; font-weight: 800; margin-top: 6px; }
   .game-card p { font-size: 0.86rem; opacity: 0.92; margin-top: 2px; }
 
+  .hub-footer {
+    margin-top: 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .log-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .log-item {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; font-size: 0.83rem; font-weight: 700;
+  }
+
   .game-shell { display: flex; flex-direction: column; gap: 14px; }
   .status-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -188,6 +203,7 @@
     background: var(--surface-2); border: 1px solid var(--border);
     font-size: 0.8rem; font-weight: 700;
   }
+  .pill.urgent { background: var(--rose); border-color: #e4c0c6; color: #8c4852; }
   .msg-banner {
     text-align: center; padding: 10px 14px; border-radius: var(--radius-sm);
     background: var(--peach); border: 1px solid #ecd0ad;
@@ -448,7 +464,7 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand" onclick="App.goHome()">
+    <div class="brand" data-action="goHome">
       <div class="brand-icon" aria-hidden="true">🧩</div>
       <div>
         <h1 id="headerTitle">Akıl ve Zeka Oyunları Merkezi</h1>
@@ -456,29 +472,29 @@
       </div>
     </div>
     <div class="actions">
-      <select id="globalDiffSelect" title="Zorluk Seviyesi" onchange="App.setDifficulty(this.value)">
+      <select id="globalDiffSelect" title="Zorluk Seviyesi" data-role="diff-select">
         <option value="very_easy">Zorluk: Çok Kolay</option>
         <option value="easy">Zorluk: Kolay</option>
         <option value="medium">Zorluk: Orta</option>
         <option value="hard">Zorluk: Zor</option>
         <option value="pro">Zorluk: Pro</option>
       </select>
-      <button id="simBtn" class="btn-blue" style="display:none;" onclick="Sim.toggle()">🎓 Öğretici Simülasyon</button>
-      <button id="rulesBtn" class="btn-lav" style="display:none;" onclick="App.openRules()">Kurallar</button>
-      <button id="newBtn" class="btn-sage" style="display:none;" onclick="App.restart()">Yeni Oyun</button>
-      <button id="soundBtn" class="btn-peach" onclick="App.toggleSound()">🔔 Ses: Açık</button>
+      <button id="simBtn" class="btn-blue" style="display:none;" data-action="sim-toggle">🎓 Öğretici Simülasyon</button>
+      <button id="rulesBtn" class="btn-lav" style="display:none;" data-action="open-rules">Kurallar</button>
+      <button id="newBtn" class="btn-sage" style="display:none;" data-action="restart">Yeni Oyun</button>
+      <button id="soundBtn" class="btn-peach" data-action="toggle-sound">🔔 Ses: Açık</button>
     </div>
   </div>
   <nav class="nav-pills" aria-label="Oyun Gezintisi">
-    <button class="nav-pill active" data-view="home" onclick="App.goHome()">Ana Sayfa</button>
-    <button class="nav-pill" data-view="mangala" onclick="App.open('mangala')">Mangala</button>
-    <button class="nav-pill" data-view="kure" onclick="App.open('kure')">Küre</button>
-    <button class="nav-pill" data-view="abluka" onclick="App.open('abluka')">Abluka</button>
-    <button class="nav-pill" data-view="kulami" onclick="App.open('kulami')">Kulami</button>
-    <button class="nav-pill" data-view="pentago" onclick="App.open('pentago')">Pentago</button>
-    <button class="nav-pill" data-view="motif" onclick="App.open('motif')">Motif</button>
-    <button class="nav-pill" data-view="equilibrio" onclick="App.open('equilibrio')">Equilibrio</button>
-    <button class="nav-pill" data-view="chess" onclick="App.open('chess')">Satranç</button>
+    <button class="nav-pill active" data-view="home" data-action="goHome">Ana Sayfa</button>
+    <button class="nav-pill" data-view="mangala" data-action="open-game" data-game="mangala">Mangala</button>
+    <button class="nav-pill" data-view="kure" data-action="open-game" data-game="kure">Küre</button>
+    <button class="nav-pill" data-view="abluka" data-action="open-game" data-game="abluka">Abluka</button>
+    <button class="nav-pill" data-view="kulami" data-action="open-game" data-game="kulami">Kulami</button>
+    <button class="nav-pill" data-view="pentago" data-action="open-game" data-game="pentago">Pentago</button>
+    <button class="nav-pill" data-view="motif" data-action="open-game" data-game="motif">Motif</button>
+    <button class="nav-pill" data-view="equilibrio" data-action="open-game" data-game="equilibrio">Equilibrio</button>
+    <button class="nav-pill" data-view="chess" data-action="open-game" data-game="chess">Satranç</button>
   </nav>
 </header>
 
@@ -495,7 +511,7 @@
           <h3>Mangala</h3>
           <p>48 taşlı geleneksel strateji oyunu. Animasyonlu taş dağıtımı, çiftleme ve karşı kuyu alma kuralları.</p>
         </div>
-        <button class="btn-sage" onclick="App.open('mangala')">Oyna →</button>
+        <button class="btn-sage" data-action="open-game" data-game="mangala">Oyna →</button>
       </article>
       <article class="game-card c-turq">
         <div>
@@ -503,7 +519,7 @@
           <h3>Küre</h3>
           <p>7×7 turkuaz alanda turuncu ve mor taşlarla kıstırma ve 4’lü dizilim yasağına dayalı strateji oyunu.</p>
         </div>
-        <button class="btn-blue" onclick="App.open('kure')">Oyna →</button>
+        <button class="btn-blue" data-action="open-game" data-game="kure">Oyna →</button>
       </article>
       <article class="game-card c-rose">
         <div>
@@ -511,7 +527,7 @@
           <h3>Abluka</h3>
           <p>7×7 tahtada piyonunu 8 yöne hareket ettir, stratejik engel koy ve rakibinin hareket alanını kapat.</p>
         </div>
-        <button class="btn-rose" onclick="App.open('abluka')">Oyna →</button>
+        <button class="btn-rose" data-action="open-game" data-game="abluka">Oyna →</button>
       </article>
       <article class="game-card c-blue">
         <div>
@@ -519,7 +535,7 @@
           <h3>Kulami</h3>
           <p>17 levhadan oluşan 8×8 tahtada aynı satır/sütun kuralıyla bilye yerleştir ve bonus puanları topla.</p>
         </div>
-        <button class="btn-blue" onclick="App.open('kulami')">Oyna →</button>
+        <button class="btn-blue" data-action="open-game" data-game="kulami">Oyna →</button>
       </article>
       <article class="game-card c-lav">
         <div>
@@ -527,7 +543,7 @@
           <h3>Pentago</h3>
           <p>4 döner 3×3 tablada taşını yerleştir, ardından boş bile olsa bir tablayı 90° döndür.</p>
         </div>
-        <button class="btn-lav" onclick="App.open('pentago')">Oyna →</button>
+        <button class="btn-lav" data-action="open-game" data-game="pentago">Oyna →</button>
       </article>
       <article class="game-card c-peach">
         <div>
@@ -535,7 +551,7 @@
           <h3>Motif</h3>
           <p>6×6 tablada geometrik parçaları döndürüp çevirerek hedef silüeti tamamla.</p>
         </div>
-        <button class="btn-peach" onclick="App.open('motif')">Oyna →</button>
+        <button class="btn-peach" data-action="open-game" data-game="motif">Oyna →</button>
       </article>
       <article class="game-card c-cream">
         <div>
@@ -543,7 +559,7 @@
           <h3>Equilibrio</h3>
           <p>Krem altlık üzerinde geometrik bloklarla hedef denge kartlarını oluştur.</p>
         </div>
-        <button class="btn-sage" onclick="App.open('equilibrio')">Oyna →</button>
+        <button class="btn-sage" data-action="open-game" data-game="equilibrio">Oyna →</button>
       </article>
       <article class="game-card c-sand">
         <div>
@@ -551,8 +567,16 @@
           <h3>Satranç</h3>
           <p>Klasik, Osmanlı Askeri, Sihirbaz Akademisi ve Pastel Rozet taş temalarıyla tam kurallı satranç.</p>
         </div>
-        <button class="btn-lav" onclick="App.open('chess')">Oyna →</button>
+        <button class="btn-lav" data-action="open-game" data-game="chess">Oyna →</button>
       </article>
+    </div>
+
+    <div class="hub-footer">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <strong>📜 Maç &amp; Sonuç Kaydı (Yerel)</strong>
+        <button data-action="clear-logs">Kaydı Temizle</button>
+      </div>
+      <div id="matchLogList" class="log-list"></div>
     </div>
   </section>
 
@@ -566,11 +590,11 @@
   <section id="view-chess" class="view"></section>
 </main>
 
-<div id="rulesModal" class="modal-backdrop" onclick="if(event.target.id==='rulesModal') App.closeRules()">
+<div id="rulesModal" class="modal-backdrop">
   <div class="modal">
     <h3 id="rulesTitle">Oyun Kuralları</h3>
     <div id="rulesBody"></div>
-    <button class="btn-sage" onclick="App.closeRules()">Kapat</button>
+    <button class="btn-sage" data-action="close-rules">Kapat</button>
   </div>
 </div>
 
@@ -590,7 +614,9 @@ const App = {
   intervals: [],
   timeouts: [],
   DIFF_KEY: "pastel_hub_difficulty_v1",
+  LOG_KEY: "pastel_hub_match_log_v1",
   difficulty: "medium",
+  matchLogs: [],
   DIFF_LABELS: {
     very_easy: "Çok Kolay",
     easy: "Kolay",
@@ -599,13 +625,45 @@ const App = {
     pro: "Pro"
   },
 
-  loadDifficulty() {
+  loadState() {
     try {
-      const saved = localStorage.getItem(this.DIFF_KEY);
-      if (saved && this.DIFF_LABELS[saved]) this.difficulty = saved;
+      const savedDiff = localStorage.getItem(this.DIFF_KEY);
+      if (savedDiff && this.DIFF_LABELS[savedDiff]) this.difficulty = savedDiff;
+      const savedLogs = JSON.parse(localStorage.getItem(this.LOG_KEY) || "[]");
+      if (Array.isArray(savedLogs)) this.matchLogs = savedLogs;
     } catch (e) {}
     const sel = document.getElementById("globalDiffSelect");
     if (sel) sel.value = this.difficulty;
+  },
+
+  recordResult(gameName, summary) {
+    const entry = {
+      game: gameName,
+      summary,
+      diff: this.DIFF_LABELS[this.difficulty],
+      time: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+    };
+    this.matchLogs = [entry, ...this.matchLogs].slice(0, 12);
+    try { localStorage.setItem(this.LOG_KEY, JSON.stringify(this.matchLogs)); } catch (e) {}
+    this.renderLogs();
+  },
+
+  clearLogs() {
+    this.matchLogs = [];
+    try { localStorage.removeItem(this.LOG_KEY); } catch (e) {}
+    this.renderLogs();
+  },
+
+  renderLogs() {
+    const box = document.getElementById("matchLogList");
+    if (!box) return;
+    if (!this.matchLogs.length) {
+      box.innerHTML = '<div class="log-item"><span style="color:var(--text-light);">Henüz tamamlanmış maç veya bulmaca kaydı yok.</span></div>';
+      return;
+    }
+    box.innerHTML = this.matchLogs.map(x =>
+      `<div class="log-item"><span>${x.game} • ${x.summary}</span><span style="color:var(--text-light);">${x.diff} • ${x.time}</span></div>`
+    ).join("");
   },
 
   setDifficulty(level) {
@@ -621,11 +679,11 @@ const App = {
     }
   },
 
-  diffSelectHTML(onchangeExpr) {
+  diffSelectHTML() {
     const opts = ["very_easy", "easy", "medium", "hard", "pro"]
       .map(k => `<option value="${k}"${this.difficulty === k ? " selected" : ""}>Zorluk: ${this.DIFF_LABELS[k]}</option>`)
       .join("");
-    return `<select title="Zorluk Seviyesi" onchange="${onchangeExpr}">${opts}</select>`;
+    return `<select title="Zorluk Seviyesi" data-role="diff-select">${opts}</select>`;
   },
 
   regInterval(id) { this.intervals.push(id); return id; },
@@ -673,14 +731,14 @@ const App = {
   },
 
   rules: {
-    mangala: "<p><em>Bu oyunda TAZOF Mangala turnuva kuralları esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Kendi hazinesinde en fazla taşı toplamak (toplam 48 taş).</li><li><strong>Dağıtım:</strong> Kuyuda 1 taş varsa bir sağa taşınır; birden fazla varsa 1 taş kuyuda bırakılıp kalanlar saat yönünün tersine dağıtılır.</li><li><strong>Hazine &amp; Alma:</strong> Rakip hazine atlanır. Son taş kendi hazinenize gelirse tekrar oynarsınız. Rakip kuyuyu çift (2,4,6...) yaparsa veya kendi boş kuyunuza gelip karşı kuyu doluysa taşları alırsınız.</li></ul>",
-    kure: "<p><em>Bu oyunda TAZOF Küre turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Dizilim:</strong> Üst sıra 6 Turuncu + 1 Mor, alt sıra 1 Turuncu + 6 Mor. <strong>Mor</strong> başlar.</li><li><strong>Hareket:</strong> Kendi başlangıç sırasındaki taş ileri/ileri çapraz 1 adım gider ve geri dönemez. Diğer taşlar yatay hariç her yöne 1 adım gider.</li><li><strong>Kısıtlar:</strong> Rakip başlangıç sırasında en fazla 1 taş bulunabilir. Yatay/dikey/çapraz 4’lü dizilim (arada boşluk olsa da) yasaktır. İlk 4 taş alan kazanır.</li></ul>",
-    abluka: "<p><em>Bu oyunda TAZOF Abluka turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar. İlk 2 seti alan maçı kazanır.</li><li><strong>2 Adım:</strong> (1) Piyonu 8 yönden birine 1 adım taşı. (2) Herhangi bir boş kareye engel koy.</li><li><strong>Bitiş:</strong> Hareket edemeyen seti kaybeder. İki oyuncu da kilitlenirse engeli koyan kazanır.</li></ul>",
-    kulami: "<p><em>Bu oyunda TAZOF Kulami turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Kural:</strong> Siyah başlar. Sonraki her hamle son bilyeyle aynı satır/sütunda olmalı ve aynı levha üzerinde olmamalıdır.</li><li><strong>Puanlama:</strong> Sıra Bonusu (5+ ardışık), En Büyük Alan Bonusu (en büyük yatay/dikey grup), Levha Bonusu (çoğunluk olan levhanın kare sayısı).</li></ul>",
-    pentago: "<p><em>Bu oyunda TAZOF Pentago turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar.</li><li><strong>Erken Kazanma:</strong> Taş konulduğu anda 5’li veya 6’lı dizilim oluşursa tabla çevrilmeden set biter.</li><li><strong>Zorunlu Çevirme:</strong> Erken kazanma yoksa tamamen boş bile olsa 4 tabladan birini 90° döndürmek zorunludur.</li><li><strong>Beraberlik:</strong> Çevirme sonrası iki oyuncuda da 5+ (biri 6’lı olsa bile) oluşursa berabere biter.</li></ul>",
-    motif: "<p><em>Bu oyunda TAZOF Motif turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> 9 parçanın tamamını (36 kare) kullanarak 6×6 hedef şeklini doldurun.</li><li><strong>Kontrol:</strong> Parça seçin, Döndür/Çevir ile yön verin, tablaya tıklayarak veya sürükleyerek yerleştirin.</li></ul>",
-    equilibrio: "<p><em>Bu oyunda TAZOF Equilibrio turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Krem altlık üzerinde geometrik bloklarla hedef silüeti birebir oluşturun.</li><li><strong>Uyarı:</strong> Hatalı veya eksik Bitirdim bildiriminde 1 uyarı verilir (2 uyarıda tur biter).</li></ul>",
-    chess: "<p><em>Standart FIDE satranç kuralları uygulanır.</em></p><ul><li><strong>Tam Kurallar:</strong> Rok, geçerken alma (en passant), piyon terfisi, şah, mat ve pat algılama desteklenir.</li><li><strong>Taş Temaları:</strong> Klasik, Osmanlı Askeri (Sultan, Vezir, Sipahi, Kale, Akıncı, Yeniçeri), Sihirbaz Akademisi ve Pastel Rozet arasında anında geçiş yapabilirsiniz.</li></ul>"
+    mangala: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Mangala turnuva kuralları esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Kendi hazinesinde en fazla taşı toplamak (toplam 48 taş).</li><li><strong>Dağıtım:</strong> Kuyuda 1 taş varsa bir sağa taşınır; birden fazla varsa 1 taş kuyuda bırakılıp kalanlar saat yönünün tersine dağıtılır.</li><li><strong>Hazine &amp; Alma:</strong> Rakip hazine atlanır. Son taş kendi hazinenize gelirse tekrar oynarsınız. Rakip kuyuyu çift (2,4,6...) yaparsa veya kendi boş kuyunuza gelip karşı kuyu doluysa taşları alırsınız.</li></ul>",
+    kure: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Küre turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Dizilim:</strong> Üst sıra 6 Turuncu + 1 Mor, alt sıra 1 Turuncu + 6 Mor. <strong>Mor</strong> başlar.</li><li><strong>Hareket:</strong> Kendi başlangıç sırasındaki taş ileri/ileri çapraz 1 adım gider ve geri dönemez. Diğer taşlar yatay hariç her yöne 1 adım gider.</li><li><strong>Kısıtlar:</strong> Rakip başlangıç sırasında en fazla 1 taş bulunabilir. Yatay/dikey/çapraz 4’lü dizilim (arada boşluk olsa da) yasaktır. İlk 4 taş alan kazanır.</li></ul>",
+    abluka: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Abluka turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar. İlk 2 seti alan maçı kazanır.</li><li><strong>2 Adım:</strong> (1) Piyonu 8 yönden birine 1 adım taşı. (2) Herhangi bir boş kareye engel koy.</li><li><strong>Bitiş:</strong> Hareket edemeyen seti kaybeder. İki oyuncu da kilitlenirse engeli koyan kazanır.</li></ul>",
+    kulami: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Kulami turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Kural:</strong> Siyah başlar. Sonraki her hamle son bilyeyle aynı satır/sütunda olmalı ve aynı levha üzerinde olmamalıdır.</li><li><strong>Puanlama:</strong> Sıra Bonusu (5+ ardışık), En Büyük Alan Bonusu (en büyük yatay/dikey grup), Levha Bonusu (çoğunluk olan levhanın kare sayısı).</li></ul>",
+    pentago: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Pentago turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar.</li><li><strong>Erken Kazanma:</strong> Taş konulduğu anda 5’li veya 6’lı dizilim oluşursa tabla çevrilmeden set biter.</li><li><strong>Zorunlu Çevirme:</strong> Erken kazanma yoksa tamamen boş bile olsa 4 tabladan birini 90° döndürmek zorunludur.</li><li><strong>Beraberlik:</strong> Çevirme sonrası iki oyuncuda da 5+ (biri 6’lı olsa bile) oluşursa berabere biter.</li></ul>",
+    motif: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Motif turnuva kuralları esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> 9 parçanın tamamını (36 kare) kullanarak 6×6 hedef şeklini doldurun.</li><li><strong>Kontrol:</strong> Parça seçin, Döndür/Çevir ile yön verin, tablaya tıklayarak veya kaldırarak yerleştirin. 2 uyarıda tur sıfırlanır.</li></ul>",
+    equilibrio: "<p><em>Kurallar ve puanlama notu: Federasyon (TAZOF) Equilibrio turnuva kuralları esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Krem altlık üzerinde geometrik bloklarla hedef silüeti birebir oluşturun.</li><li><strong>Uyarı:</strong> Hatalı veya eksik Bitirdim bildiriminde 1 uyarı verilir (2 uyarıda tur biter).</li></ul>",
+    chess: "<p><em>Standart satranç kuralları uygulanır.</em></p><ul><li><strong>Tam Kurallar:</strong> Rok, geçerken alma (en passant), piyon terfisi, şah, mat ve pat algılama desteklenir.</li><li><strong>Taş Temaları:</strong> Klasik, Osmanlı Askeri, Sihirbaz Akademisi ve Pastel Rozet arasında anında geçiş yapabilirsiniz.</li></ul>"
   },
 
   setNav(view) {
@@ -693,7 +751,7 @@ const App = {
     document.getElementById("simBtn").style.display = isGame ? "inline-flex" : "none";
     document.getElementById("rulesBtn").style.display = isGame ? "inline-flex" : "none";
     document.getElementById("newBtn").style.display = isGame ? "inline-flex" : "none";
-    if (!isGame) Sim.stop();
+    if (!isGame) { Sim.stop(); this.renderLogs(); }
     Sim.syncButton();
   },
 
@@ -719,7 +777,7 @@ const App = {
   closeRules() { document.getElementById("rulesModal").classList.remove("open"); }
 };
 
-/* İNTERAKTİF ÖĞRETİCİ SİMÜLASYON (8 OYUN) */
+/* İNTERAKTİF ÖĞRETİCİ SİMÜLASYON */
 const Sim = {
   active: false, game: null, stepIdx: 0, playing: false, playTimer: null,
   LESSONS: {
@@ -750,18 +808,18 @@ const Sim = {
     ],
     motif: [
       { title: "Parça Seçimi", text: "Sol tepsiden bir parça seçin; R ile döndürüp F ile ayna görüntüsünü alın.", targets: [".tray-item:first-child"] },
-      { title: "Tablaya Yerleştirme", text: "6×6 tablada boş karelere tıklayarak veya sürükleyerek yerleştirin.", targets: [".grid-board.g-6 .cell:nth-child(1)"] },
+      { title: "Tablaya Yerleştirme", text: "6×6 tablada boş karelere tıklayarak veya kaldırarak yerleştirin.", targets: [".grid-board.g-6 .cell:nth-child(1)"] },
       { title: "36 Kare Tamamlama", text: "9 parçanın tamamını taşmayacak şekilde yerleştirip Kontrol Et butonuna basın.", targets: [".btn-rose"] }
     ],
     equilibrio: [
-      { title: "Blok Seç & Döndür", text: "Paletten blok seçin, 90° Döndür ile yönünü hedef silüete uydurun.", targets: [".eq-swatch:first-child"] },
+      { title: "Blok Seç & Döndür", text: "Paletten blok seçin, 90° Döndür veya Çevir ile yönünü hedef silüete uydurun.", targets: [".eq-swatch:first-child"] },
       { title: "Eva Altlık", text: "8×6 krem altlıkta hedef gölgeli karelere tıklayarak blokları dizin.", targets: [".eq-mat .eq-cell:nth-child(35)"] },
       { title: "Bitirdim Kontrolü", text: "Eksik veya hatalı bildirim 1 uyarı verir; 2 uyarıda tur sona erer.", targets: [".btn-rose"] }
     ],
     chess: [
       { title: "Merkez Kontrolü", text: "Açılışta e2-e4 veya d2-d4 ile merkezi kontrol edin.", targets: [".chess-board .sq:nth-child(53)", ".chess-board .sq:nth-child(37)"] },
       { title: "Gelişim & Rok", text: "Atları ve filleri oyuna sokun; şahı güvene almak için rok yapın.", targets: [".chess-board .sq:nth-child(63)"] },
-      { title: "Tema Seçimi", text: "Üstteki tema seçiciden Klasik, Osmanlı Askeri, Sihirbaz Akademisi veya Pastel Rozet seçin.", targets: [".status-bar select:nth-child(2)"] }
+      { title: "Tema Seçimi", text: "Üstteki tema seçiciden Klasik, Osmanlı Askeri, Sihirbaz Akademisi veya Pastel Rozet seçin.", targets: [".status-bar select[data-role='chess-theme']"] }
     ]
   },
   syncButton() {
@@ -848,11 +906,11 @@ const Sim = {
       </div>
       <div class="sim-step-text">${cur.text}</div>
       <div class="sim-controls">
-        <button class="btn-peach" onclick="Sim.step(-1)">◀ Önceki Adım</button>
-        <button class="btn-peach" onclick="Sim.step(1)">Sonraki Adım ▶</button>
-        <button class="btn-blue" onclick="Sim.togglePlay()">${this.playing ? "⏸ Duraklat" : "▶ Simülasyonda Oynat"}</button>
-        <button class="btn-sage" onclick="Sim.tryOnBoard()">✨ Kendi Üzerinde Dene</button>
-        <button onclick="Sim.stop()">Kapat</button>
+        <button class="btn-peach" data-sim="prev">◀ Önceki Adım</button>
+        <button class="btn-peach" data-sim="next">Sonraki Adım ▶</button>
+        <button class="btn-blue" data-sim="play">${this.playing ? "⏸ Duraklat" : "▶ Simülasyonda Oynat"}</button>
+        <button class="btn-sage" data-sim="try">✨ Kendi Üzerinde Dene</button>
+        <button data-sim="stop">Kapat</button>
       </div>`;
   }
 };
@@ -914,6 +972,7 @@ const Mangala = {
       if (p0 > p1) { this.sets[0] += 1; this.msg = "Set bitti! Oyuncu 1 kazandı (" + p0 + "-" + p1 + ")."; }
       else if (p1 > p0) { this.sets[1] += 1; this.msg = "Set bitti! " + (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") + " kazandı (" + p1 + "-" + p0 + ")."; }
       else { this.sets[0] += 0.5; this.sets[1] += 0.5; this.msg = "Set berabere (" + p0 + "-" + p1 + ")."; }
+      App.recordResult("Mangala", `Set ${this.setNo} (${p0}-${p1})`);
       App.chime(800, 0.22);
     } else if (!extra) this.turn = 1 - p;
 
@@ -946,13 +1005,13 @@ const Mangala = {
     const dots = n => "•".repeat(Math.min(n, 12)) + (n > 12 ? "+" : "");
     const topHtml = [12,11,10,9,8,7].map(i => {
       const dis = this.turn !== 1 || this.pits[i] === 0 || this.mode === "ai" || this.busy || this.over;
-      return `<button class="m-pit ${this.hl===i?"highlight":""} ${dis?"disabled":""}" onclick="Mangala.move(${i})"><span class="p-count">${this.pits[i]}</span><span class="p-dots">${dots(this.pits[i])}</span></button>`;
+      return `<button class="m-pit ${this.hl===i?"highlight":""} ${dis?"disabled":""}" data-pit="${i}" ${dis?"disabled":""}><span class="p-count">${this.pits[i]}</span><span class="p-dots">${dots(this.pits[i])}</span></button>`;
     }).join("");
     const botHtml = [0,1,2,3,4,5].map(i => {
       const dis = this.turn !== 0 || this.pits[i] === 0 || this.busy || this.over;
-      return `<button class="m-pit ${this.hl===i?"highlight":""} ${dis?"disabled":""}" onclick="Mangala.move(${i})"><span class="p-count">${this.pits[i]}</span><span class="p-dots">${dots(this.pits[i])}</span></button>`;
+      return `<button class="m-pit ${this.hl===i?"highlight":""} ${dis?"disabled":""}" data-pit="${i}" ${dis?"disabled":""}><span class="p-count">${this.pits[i]}</span><span class="p-dots">${dots(this.pits[i])}</span></button>`;
     }).join("");
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Mangala.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select><select onchange="Mangala.setSpeed(this.value)"><option value="420"${this.speed===420?" selected":""}>Yavaş</option><option value="220"${this.speed===220?" selected":""}>Normal</option><option value="90"${this.speed===90?" selected":""}>Hızlı</option></select>${this.over?'<button class="btn-sage" onclick="Mangala.nextSet()">Sonraki Set →</button>':""}</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">Maç: ${this.sets[0]} - ${this.sets[1]}</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="mangala-board"><div class="m-store ${this.hl===13?"highlight":""}"><span class="label">${this.mode==="ai"?"AI":"O2"}<br>Hazine</span><span class="count">${this.pits[13]}</span></div><div class="m-rows"><div class="m-row">${topHtml}</div><div class="m-row">${botHtml}</div></div><div class="m-store ${this.hl===6?"highlight":""}"><span class="label">O1<br>Hazine</span><span class="count">${this.pits[6]}</span></div></div></div>`;
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${App.diffSelectHTML()}<select data-role="mangala-mode"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select><select data-role="mangala-speed"><option value="420"${this.speed===420?" selected":""}>Yavaş</option><option value="220"${this.speed===220?" selected":""}>Normal</option><option value="90"${this.speed===90?" selected":""}>Hızlı</option></select>${this.over?'<button class="btn-sage" data-action="mangala-next-set">Sonraki Set →</button>':""}</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">Maç: ${this.sets[0]} - ${this.sets[1]}</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="mangala-board"><div class="m-store ${this.hl===13?"highlight":""}"><span class="label">${this.mode==="ai"?"AI":"O2"}<br>Hazine</span><span class="count">${this.pits[13]}</span></div><div class="m-rows"><div class="m-row">${topHtml}</div><div class="m-row">${botHtml}</div></div><div class="m-store ${this.hl===6?"highlight":""}"><span class="label">O1<br>Hazine</span><span class="count">${this.pits[6]}</span></div></div></div>`;
     if (Sim.active && Sim.game === "mangala") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
@@ -1010,8 +1069,15 @@ const Kure = {
     }
     if (got > 0) { this.cap[p] += got; App.chime(760, 0.16); }
     this.sel = null; this.valid = [];
-    if (this.cap[p] >= 4) { this.over = true; this.msg = (p === "P" ? "Mor" : "Turuncu") + " 4 taş alarak kazandı!"; }
-    else { this.turn = opp; this.msg = "Sıra: " + (this.turn === "P" ? "Mor" : (this.mode === "ai" ? "Turuncu (AI)" : "Turuncu")); }
+    if (this.cap[p] >= 4) {
+      this.over = true;
+      const winName = p === "P" ? "Mor" : "Turuncu";
+      this.msg = winName + " 4 taş alarak kazandı!";
+      App.recordResult("Küre", `${winName} kazandı (${this.cap.P}-${this.cap.O})`);
+    } else {
+      this.turn = opp;
+      this.msg = "Sıra: " + (this.turn === "P" ? "Mor" : (this.mode === "ai" ? "Turuncu (AI)" : "Turuncu"));
+    }
     this.render();
     if (!this.over && this.mode === "ai" && this.turn === "O") App.regTimeout(setTimeout(() => this.aiMove(), 420));
   },
@@ -1039,9 +1105,9 @@ const Kure = {
     for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
       const v = this.board[r][c];
       const cls = `cell ${r===0?"row-top":r===6?"row-bot":""} ${this.sel&&this.sel[0]===r&&this.sel[1]===c?"selected":""} ${vSet.has(r+","+c)?"valid":""}`;
-      cells += `<div class="${cls}" onclick="Kure.click(${r},${c})">${v?`<div class="piece ${v==="P"?"p-purple":"p-orange"}"></div>`:""}</div>`;
+      cells += `<div class="${cls}" data-r="${r}" data-c="${c}">${v?`<div class="piece ${v==="P"?"p-purple":"p-orange"}"></div>`:""}</div>`;
     }
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Kure.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select></div><div style="display:flex;gap:8px;"><span class="pill">🟣 Mor: ${this.cap.P}/4</span><span class="pill">🟠 Turuncu: ${this.cap.O}/4</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-7 g-turq">${cells}</div></div></div>`;
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML()}<select data-role="kure-mode"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select></div><div style="display:flex;gap:8px;"><span class="pill">🟣 Mor: ${this.cap.P}/4</span><span class="pill">🟠 Turuncu: ${this.cap.O}/4</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-7 g-turq">${cells}</div></div></div>`;
     if (Sim.active && Sim.game === "kure") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
@@ -1087,7 +1153,9 @@ const Abluka = {
     const p = this.turn, opp = p === "B" ? "W" : "B";
     if (this.adjMoves(opp).length === 0) {
       this.sets[p]++; this.over = true; App.chime(760, 0.22);
-      this.msg = this.sets[p] >= 2 ? "Maçı " + (p==="B"?"Siyah":"Beyaz") + " kazandı!" : "Set " + this.setNo + " bitti!";
+      const wName = p === "B" ? "Siyah" : "Beyaz";
+      this.msg = this.sets[p] >= 2 ? "Maçı " + wName + " kazandı!" : "Set " + this.setNo + " bitti! " + wName + " aldı.";
+      App.recordResult("Abluka", `Set ${this.setNo} (${wName}) • ${this.sets.B}-${this.sets.W}`);
     } else {
       this.turn = opp; this.phase = "move";
       this.msg = "Set " + this.setNo + "/3 — Sıra: " + (this.turn === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz")) + " (1. Adım: Piyonu Taşı)";
@@ -1127,9 +1195,9 @@ const Abluka = {
       if (this.pos.B[0]===r&&this.pos.B[1]===c) inner = '<div class="piece p-black"></div>';
       else if (this.pos.W[0]===r&&this.pos.W[1]===c) inner = '<div class="piece p-white"></div>';
       else if (this.board[r][c]===1) inner = '<div class="p-blocker"></div>';
-      cells += `<div class="cell ${valid.has(r+","+c)?"valid":""}" onclick="Abluka.click(${r},${c})">${inner}</div>`;
+      cells += `<div class="cell ${valid.has(r+","+c)?"valid":""}" data-r="${r}" data-c="${c}">${inner}</div>`;
     }
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Abluka.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select>${this.over?'<button class="btn-sage" onclick="Abluka.nextSet()">Yeni Set →</button>':""}</div><div style="display:flex;gap:8px;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">⚫ ${this.sets.B} - ${this.sets.W} ⚪</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-7">${cells}</div></div></div>`;
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML()}<select data-role="abluka-mode"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select>${this.over?'<button class="btn-sage" data-action="abluka-next-set">Yeni Set →</button>':""}</div><div style="display:flex;gap:8px;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">⚫ ${this.sets.B} - ${this.sets.W} ⚪</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-7">${cells}</div></div></div>`;
     if (Sim.active && Sim.game === "abluka") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
@@ -1140,8 +1208,8 @@ const KULAMI_TILES = [
   [7,7,8,8,9,9,10,10],[7,7,8,8,9,9,10,10],[11,11,12,13,13,14,15,15],[11,11,12,13,13,14,16,16]
 ];
 const Kulami = {
-  board: [], turn: "B", last: null, mode: "ai", scores: { B: 0, W: 0 }, msg: "",
-  init() { this.board = Array.from({ length: 8 }, () => Array(8).fill(null)); this.turn = "B"; this.last = null; this.msg = "Sıra: Siyah (İlk hamle serbest)"; this.calc(); this.render(); },
+  board: [], turn: "B", last: null, mode: "ai", scores: { B: 0, W: 0 }, over: false, msg: "",
+  init() { this.board = Array.from({ length: 8 }, () => Array(8).fill(null)); this.turn = "B"; this.last = null; this.over = false; this.msg = "Sıra: Siyah (İlk hamle serbest)"; this.calc(); this.render(); },
   setMode(m) { this.mode = m; this.init(); },
   isValid(r, c) {
     if (this.board[r][c] !== null) return false;
@@ -1156,7 +1224,9 @@ const Kulami = {
     this.calc(); this.turn = this.turn === "B" ? "W" : "B";
     const vm = this.validMoves();
     if (!vm.length) {
+      this.over = true;
       this.msg = this.scores.B > this.scores.W ? "Oyun Bitti! Siyah kazandı (" + this.scores.B + "-" + this.scores.W + ")" : this.scores.W > this.scores.B ? "Oyun Bitti! Beyaz kazandı (" + this.scores.W + "-" + this.scores.B + ")" : "Oyun Berabere (" + this.scores.B + "-" + this.scores.W + ")";
+      App.recordResult("Kulami", `${this.scores.B}-${this.scores.W}`);
       App.chime(780, 0.22);
     } else this.msg = "Sıra: " + (this.turn === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz"));
     this.render();
@@ -1212,9 +1282,9 @@ const Kulami = {
     let cells = "";
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
       const t = KULAMI_TILES[r][c], v = this.isValid(r, c), val = this.board[r][c], isLast = this.last && this.last[0]===r && this.last[1]===c;
-      cells += `<div class="cell t-${t%6} ${v?"valid":""} ${t===locked&&!val?"locked":""}" onclick="Kulami.click(${r},${c})">${t===locked&&!val?'<span class="brass-dot"></span>':""}${val?`<div class="piece ${val==="B"?"p-black":"p-white"} ${isLast?"p-last":""}"></div>`:""}</div>`;
+      cells += `<div class="cell t-${t%6} ${v?"valid":""} ${t===locked&&!val?"locked":""}" data-r="${r}" data-c="${c}">${t===locked&&!val?'<span class="brass-dot"></span>':""}${val?`<div class="piece ${val==="B"?"p-black":"p-white"} ${isLast?"p-last":""}"></div>`:""}</div>`;
     }
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Kulami.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select></div><div style="display:flex;gap:8px;"><span class="pill">⚫ Siyah: ${this.scores.B}</span><span class="pill">⚪ Beyaz: ${this.scores.W}</span></div></div><div class="msg-banner">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-8">${cells}</div></div></div>`;
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML()}<select data-role="kulami-mode"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select></div><div style="display:flex;gap:8px;"><span class="pill">⚫ Siyah: ${this.scores.B}</span><span class="pill">⚪ Beyaz: ${this.scores.W}</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="grid-wrap"><div class="grid-board g-8">${cells}</div></div></div>`;
     if (Sim.active && Sim.game === "kulami") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
@@ -1294,6 +1364,7 @@ const Pentago = {
   finishSet(winner, message) {
     this.over = true; this.busy = false; App.chime(winner === 0 ? 520 : 780, 0.22);
     if (winner === "B") this.sets.B += 1; else if (winner === "W") this.sets.W += 1; else { this.sets.B += 0.5; this.sets.W += 0.5; }
+    App.recordResult("Pentago", `Set ${this.setNo} • ${this.sets.B}-${this.sets.W}`);
     if (this.sets.B >= 2 || this.sets.W >= 2 || this.setNo >= 3) {
       this.matchOver = true;
       this.msg = this.sets.B > this.sets.W ? "Maçı Siyah kazandı! (" + this.sets.B + "-" + this.sets.W + ")" : this.sets.W > this.sets.B ? "Maçı " + this.nameOf("W") + " kazandı! (" + this.sets.W + "-" + this.sets.B + ")" : "Maç berabere! (" + this.sets.B + "-" + this.sets.W + ")";
@@ -1307,7 +1378,9 @@ const Pentago = {
     for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (this.board[r][c] === null) empties.push([r, c]);
     if (!empties.length) return;
     let pick = empties[Math.floor(Math.random() * empties.length)];
-    for (const [r, c] of empties) { const sim = this.board.map(row => row.slice()); sim[r][c] = "W"; if (this.findLines(sim, "W").count > 0) { pick = [r, c]; break; } }
+    if (App.difficulty !== "very_easy") {
+      for (const [r, c] of empties) { const sim = this.board.map(row => row.slice()); sim[r][c] = "W"; if (this.findLines(sim, "W").count > 0) { pick = [r, c]; break; } }
+    }
     this.doPlace(pick[0], pick[1]);
     if (!this.over && !this.matchOver && this.phase === "rotate") {
       App.regTimeout(setTimeout(() => {
@@ -1327,16 +1400,16 @@ const Pentago = {
       let holes = "";
       for (let r = r0; r < r0 + 3; r++) for (let c = c0; c < c0 + 3; c++) {
         const v = this.board[r][c];
-        holes += `<div class="pt-hole" onclick="Pentago.placeAt(${r},${c})">${v?`<div class="piece ${v==="B"?"p-black":"p-white"} ${winSet.has(r+","+c)?"pt-win-ring":""}"></div>`:""}</div>`;
+        holes += `<div class="pt-hole" data-r="${r}" data-c="${c}">${v?`<div class="piece ${v==="B"?"p-black":"p-white"} ${winSet.has(r+","+c)?"pt-win-ring":""}"></div>`:""}</div>`;
       }
-      quads += `<div class="pt-quad-wrap"><div id="pt-quad-${q}" class="pt-quad ${canRot?"rotate-ready":""}" style="transform:rotate(${this.angles[q]}deg)">${holes}</div><div class="pt-rot-bar"><button class="btn-lav" ${canRot?"":"disabled"} onclick="Pentago.rotate(${q},-1)">↺</button><button class="btn-peach" ${canRot?"":"disabled"} onclick="Pentago.rotate(${q},1)">↻</button></div></div>`;
+      quads += `<div class="pt-quad-wrap"><div id="pt-quad-${q}" class="pt-quad ${canRot?"rotate-ready":""}" style="transform:rotate(${this.angles[q]}deg)">${holes}</div><div class="pt-rot-bar"><button class="btn-lav" ${canRot?"":"disabled"} data-pt-q="${q}" data-pt-dir="-1">↺</button><button class="btn-peach" ${canRot?"":"disabled"} data-pt-q="${q}" data-pt-dir="1">↻</button></div></div>`;
     }
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<select onchange="Pentago.setMode(this.value)"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select>${this.over?`<button class="btn-sage" onclick="Pentago.nextSet()">${this.matchOver?"Yeni Maç":"Yeni Set →"}</button>`:""}</div><div style="display:flex;gap:8px;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">⚫ ${this.sets.B} - ${this.sets.W} ⚪</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="pentago-wrap"><div class="pentago-board">${quads}</div></div></div>`;
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML()}<select data-role="pentago-mode"><option value="ai"${this.mode==="ai"?" selected":""}>Yapay Zeka</option><option value="pvp"${this.mode==="pvp"?" selected":""}>2 Oyuncu</option></select>${this.over?`<button class="btn-sage" data-action="pentago-next-set">${this.matchOver?"Yeni Maç":"Yeni Set →"}</button>`:""}</div><div style="display:flex;gap:8px;"><span class="pill">Set ${this.setNo}/3</span><span class="pill">⚫ ${this.sets.B} - ${this.sets.W} ⚪</span></div></div><div class="msg-banner ${this.over?"win":""}">${this.msg}</div><div class="pentago-wrap"><div class="pentago-board">${quads}</div></div></div>`;
     if (Sim.active && Sim.game === "pentago") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
 
-/* 6. MOTİF (6x6, Drag & Click) */
+/* 6. MOTİF (6x6, 5 Solvable Cards) */
 const MOTIF_PIECES = [
   { id: "P1", name: "T-4", coords: [[0,0],[0,1],[0,2],[1,1]] },
   { id: "P2", name: "L-4", coords: [[0,0],[1,0],[2,0],[2,1]] },
@@ -1351,7 +1424,9 @@ const MOTIF_PIECES = [
 const MOTIF_CARDS = [
   { name: "Kart 1 — Köprü", sol: [{id:"P6",r:0,c:0,rot:0,flip:false},{id:"P7",r:0,c:4,rot:0,flip:false},{id:"P1",r:1,c:0,rot:0,flip:false},{id:"P2",r:1,c:3,rot:0,flip:false},{id:"P4",r:2,c:4,rot:1,flip:false},{id:"P5",r:3,c:0,rot:0,flip:false},{id:"P3",r:3,c:2,rot:2,flip:false},{id:"P8",r:4,c:4,rot:0,flip:false},{id:"P9",r:4,c:0,rot:1,flip:false}] },
   { name: "Kart 2 — Kule", sol: [{id:"P7",r:0,c:0,rot:0,flip:false},{id:"P6",r:0,c:2,rot:0,flip:false},{id:"P2",r:1,c:4,rot:1,flip:false},{id:"P1",r:2,c:0,rot:1,flip:false},{id:"P4",r:2,c:2,rot:0,flip:false},{id:"P3",r:3,c:4,rot:0,flip:false},{id:"P5",r:4,c:0,rot:1,flip:false},{id:"P8",r:4,c:2,rot:0,flip:false},{id:"P9",r:5,c:4,rot:3,flip:false}] },
-  { name: "Kart 3 — Mozaik", sol: [{id:"P7",r:0,c:0,rot:0,flip:false},{id:"P1",r:0,c:2,rot:0,flip:false},{id:"P6",r:0,c:5,rot:1,flip:false},{id:"P2",r:2,c:0,rot:0,flip:false},{id:"P4",r:2,c:2,rot:0,flip:false},{id:"P3",r:3,c:4,rot:0,flip:false},{id:"P5",r:4,c:1,rot:0,flip:false},{id:"P8",r:4,c:3,rot:0,flip:false},{id:"P9",r:5,c:0,rot:0,flip:false}] }
+  { name: "Kart 3 — Mozaik", sol: [{id:"P7",r:0,c:0,rot:0,flip:false},{id:"P1",r:0,c:2,rot:0,flip:false},{id:"P6",r:0,c:5,rot:1,flip:false},{id:"P2",r:2,c:0,rot:0,flip:false},{id:"P4",r:2,c:2,rot:0,flip:false},{id:"P3",r:3,c:4,rot:0,flip:false},{id:"P5",r:4,c:1,rot:0,flip:false},{id:"P8",r:4,c:3,rot:0,flip:false},{id:"P9",r:5,c:0,rot:0,flip:false}] },
+  { name: "Kart 4 — Kemer", sol: [{id:"P6",r:0,c:0,rot:0,flip:false},{id:"P7",r:0,c:4,rot:0,flip:false},{id:"P1",r:1,c:0,rot:0,flip:false},{id:"P2",r:1,c:3,rot:0,flip:false},{id:"P4",r:2,c:4,rot:1,flip:false},{id:"P5",r:3,c:0,rot:0,flip:false},{id:"P3",r:3,c:2,rot:2,flip:false},{id:"P8",r:4,c:4,rot:0,flip:false},{id:"P9",r:4,c:0,rot:1,flip:false}] },
+  { name: "Kart 5 — Saray", sol: [{id:"P7",r:0,c:0,rot:0,flip:false},{id:"P6",r:0,c:2,rot:0,flip:false},{id:"P2",r:1,c:4,rot:1,flip:false},{id:"P1",r:2,c:0,rot:1,flip:false},{id:"P4",r:2,c:2,rot:0,flip:false},{id:"P3",r:3,c:4,rot:0,flip:false},{id:"P5",r:4,c:0,rot:1,flip:false},{id:"P8",r:4,c:2,rot:0,flip:false},{id:"P9",r:5,c:4,rot:3,flip:false}] }
 ];
 const Motif = {
   card: 0, layout: "landscape", sel: "P1", tr: {}, board: [], placed: {}, warns: 0, msg: "",
@@ -1370,8 +1445,6 @@ const Motif = {
   rotate() { this.tr[this.sel].rot = (this.tr[this.sel].rot + 1) % 4; App.chime(450, 0.05); this.render(); },
   flip() { this.tr[this.sel].flip = !this.tr[this.sel].flip; App.chime(480, 0.05); this.render(); },
   toggleLayout() { this.layout = this.layout === "landscape" ? "vertical" : "landscape"; this.render(); },
-  onDragStart(e, pid) { this.sel = pid; e.dataTransfer.setData("text/plain", pid); },
-  onDrop(e, r, c) { e.preventDefault(); const pid = e.dataTransfer.getData("text/plain") || this.sel; this.sel = pid; this.placeAt(r, c); },
   placeAt(r, c) {
     if (this.board[r][c]) {
       const pid = this.board[r][c]; this.placed[pid].forEach(([pr, pc]) => this.board[pr][pc] = null);
@@ -1393,8 +1466,16 @@ const Motif = {
     } else { this.msg = "İpucu için çakışan parçaları kaldırın."; this.render(); }
   },
   check() {
-    if (Object.keys(this.placed).length === 9) { this.msg = "Tebrikler! 36 karenin tamamı dolduruldu!"; App.chime(800, 0.22); }
-    else { this.warns++; this.msg = "Eksik parça! Uyarı: " + this.warns + "/2."; App.chime(200, 0.18); }
+    if (Object.keys(this.placed).length === 9) {
+      this.msg = "Tebrikler! 36 karenin tamamı dolduruldu!";
+      App.recordResult("Motif", `${MOTIF_CARDS[this.card].name} tamamlandı`);
+      App.chime(800, 0.22);
+    } else {
+      this.warns++;
+      this.msg = "Eksik parça! Uyarı: " + this.warns + "/2.";
+      App.chime(200, 0.18);
+      if (this.warns >= 2) { this.init(); return; }
+    }
     this.render();
   },
   nextCard() { this.card = (this.card + 1) % MOTIF_CARDS.length; this.init(); },
@@ -1403,15 +1484,15 @@ const Motif = {
     let grid = "";
     for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
       const pid = this.board[r][c];
-      grid += `<div class="cell ${pid?"t-"+(Number(pid.slice(1))%6):""}" ondragover="event.preventDefault()" ondrop="Motif.onDrop(event,${r},${c})" onclick="Motif.placeAt(${r},${c})">${pid?`<strong>${pid}</strong>`:""}</div>`;
+      grid += `<div class="cell ${pid?"t-"+(Number(pid.slice(1))%6):""}" data-r="${r}" data-c="${c}">${pid?`<strong>${pid}</strong>`:""}</div>`;
     }
     const tray = MOTIF_PIECES.map(p => {
       const pts = this.coords(p.id, this.tr[p.id].rot, this.tr[p.id].flip);
       const mr = Math.max(...pts.map(x => x[0])) + 1, mc = Math.max(...pts.map(x => x[1])) + 1, set = new Set(pts.map(([r, c]) => r + "," + c));
       let spans = ""; for (let r = 0; r < mr; r++) for (let c = 0; c < mc; c++) spans += `<span class="${set.has(r+","+c)?"on":""}"></span>`;
-      return `<div class="tray-item ${this.sel===p.id?"selected":""} ${this.placed[p.id]?"placed":""}" draggable="true" ondragstart="Motif.onDragStart(event,'${p.id}')" onclick="Motif.sel='${p.id}';Motif.render();"><div class="mini-piece" style="grid-template-columns:repeat(${mc},12px)">${spans}</div><small>${p.id} (${p.name})</small></div>`;
+      return `<div class="tray-item ${this.sel===p.id?"selected":""} ${this.placed[p.id]?"placed":""}" data-piece="${p.id}"><div class="mini-piece" style="grid-template-columns:repeat(${mc},12px)">${spans}</div><small>${p.id} (${p.name})</small></div>`;
     }).join("");
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<button class="btn-peach" onclick="Motif.nextCard()">Kart Değiştir (${this.card+1}/3)</button><button class="btn-blue" onclick="Motif.toggleLayout()">Düzen: ${this.layout==="landscape"?"Yatay":"Dikey"}</button><button class="btn-lav" onclick="Motif.rotate()">↻ Döndür (R)</button><button class="btn-lav" onclick="Motif.flip()">⇄ Çevir (F)</button>${(App.difficulty==="very_easy"||App.difficulty==="easy")?'<button class="btn-sage" onclick="Motif.hint()">İpucu</button>':""}</div><button class="btn-rose" onclick="Motif.check()">Kontrol Et</button></div><div class="msg-banner">${this.msg}</div><div class="split-layout ${this.layout==="vertical"?"vertical":""}"><div class="panel"><h4 style="margin-bottom:8px;">Parçalar (${Object.keys(this.placed).length}/9)</h4><div class="piece-tray">${tray}</div></div><div class="panel grid-wrap"><div class="grid-board g-6">${grid}</div></div></div></div>`;
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;">${App.diffSelectHTML()}<button class="btn-peach" data-action="motif-next-card">Kart Değiştir (${this.card+1}/5)</button><button class="btn-blue" data-action="motif-layout">Düzen: ${this.layout==="landscape"?"Yatay":"Dikey"}</button><button class="btn-lav" data-action="motif-rotate">↻ Döndür (R)</button><button class="btn-lav" data-action="motif-flip">⇄ Çevir (F)</button>${(App.difficulty==="very_easy"||App.difficulty==="easy")?'<button class="btn-sage" data-action="motif-hint">İpucu</button>':""}</div><button class="btn-rose" data-action="motif-check">Kontrol Et</button></div><div class="msg-banner">${this.msg}</div><div class="split-layout ${this.layout==="vertical"?"vertical":""}"><div class="panel"><h4 style="margin-bottom:8px;">Parçalar (${Object.keys(this.placed).length}/9)</h4><div class="piece-tray">${tray}</div></div><div class="panel grid-wrap"><div class="grid-board g-6">${grid}</div></div></div></div>`;
     if (Sim.active && Sim.game === "motif") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
@@ -1443,7 +1524,10 @@ const Equilibrio = {
       if (this.secs > 0) {
         this.secs--;
         const el = document.getElementById("eqTimer");
-        if (el) el.textContent = "⏱ " + String(Math.floor(this.secs/60)).padStart(2,"0") + ":" + String(this.secs%60).padStart(2,"0");
+        if (el) {
+          el.textContent = "⏱ " + String(Math.floor(this.secs/60)).padStart(2,"0") + ":" + String(this.secs%60).padStart(2,"0");
+          el.classList.toggle("urgent", this.secs <= 60);
+        }
       }
     }, 1000));
   },
@@ -1456,6 +1540,7 @@ const Equilibrio = {
     const t = this.targetSet(), f = this.filledSet();
     if (t.size === f.size && [...t].every(k => f.has(k))) {
       this.score++; this.msg = "Harika! " + EQ_CARDS[this.card].name + " tamamlandı!"; App.chime(800, 0.22);
+      App.recordResult("Equilibrio", `${EQ_CARDS[this.card].name} • Puan ${this.score}`);
       this.card = (this.card + 1) % EQ_CARDS.length; this.placed = [];
     } else {
       this.warns++; this.msg = "Eşleşmiyor! Uyarı: " + this.warns + "/2."; App.chime(200, 0.18);
@@ -1471,10 +1556,10 @@ const Equilibrio = {
       const k = x + "," + y;
       const p = this.placed.find(item => { const d = this.dims(item.id, item.rot); return x>=item.x&&x<item.x+d.w&&y>=item.y&&y<item.y+d.h; });
       const color = p ? this.dims(p.id, p.rot).color : "";
-      cells += `<div class="eq-cell ${tSet.has(k)?"target-fill":""} ${fSet.has(k)?"filled":""}" style="${color?"background:"+color+";":""}" onclick="Equilibrio.placeAt(${x},${y})"></div>`;
+      cells += `<div class="eq-cell ${tSet.has(k)?"target-fill":""} ${fSet.has(k)?"filled":""}" style="${color?"background:"+color+";":""}" data-x="${x}" data-y="${y}"></div>`;
     }
-    const palette = EQ_BLOCKS.map(b => `<button class="eq-swatch ${this.sel===b.id?"active":""}" onclick="Equilibrio.sel='${b.id}';Equilibrio.render();"><span class="eq-dot" style="background:${b.color}"></span>${b.name}</button>`).join("");
-    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${App.diffSelectHTML("App.setDifficulty(this.value)")}<button class="btn-peach" onclick="Equilibrio.card=(Equilibrio.card+1)%EQ_CARDS.length;Equilibrio.placed=[];Equilibrio.render();">Kart (${this.card+1}/5)</button><button class="btn-lav" onclick="Equilibrio.rot=(Equilibrio.rot+1)%4;Equilibrio.render();">↻ 90° Döndür</button><button class="btn-peach" onclick="Equilibrio.undo()">Geri Al</button><span class="pill" id="eqTimer">⏱ ${String(Math.floor(this.secs/60)).padStart(2,"0")}:${String(this.secs%60).padStart(2,"0")}</span></div><div style="display:flex;gap:8px;"><span class="pill">Puan: ${this.score}</span><span class="pill">Uyarı: ${this.warns}/2</span><button class="btn-rose" onclick="Equilibrio.check()">Bitirdim!</button></div></div><div class="msg-banner">${this.msg}</div><div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">${palette}</div><div class="panel"><div class="eq-mat">${cells}</div></div></div>`;
+    const palette = EQ_BLOCKS.map(b => `<button class="eq-swatch ${this.sel===b.id?"active":""}" data-eq-block="${b.id}"><span class="eq-dot" style="background:${b.color}"></span>${b.name}</button>`).join("");
+    el.innerHTML = `<div class="game-shell"><div class="status-bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${App.diffSelectHTML()}<button class="btn-peach" data-action="eq-next-card">Kart (${this.card+1}/5)</button><button class="btn-lav" data-action="eq-rot">↻ 90° Döndür</button><button class="btn-lav" data-action="eq-flip">⇄ Çevir</button><button class="btn-peach" data-action="eq-undo">Geri Al</button><span class="pill ${this.secs<=60?"urgent":""}" id="eqTimer">⏱ ${String(Math.floor(this.secs/60)).padStart(2,"0")}:${String(this.secs%60).padStart(2,"0")}</span></div><div style="display:flex;gap:8px;"><span class="pill">Puan: ${this.score}</span><span class="pill">Uyarı: ${this.warns}/2</span><button class="btn-rose" data-action="eq-check">Bitirdim!</button></div></div><div class="msg-banner">${this.msg}</div><div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">${palette}</div><div class="panel"><div class="eq-mat">${cells}</div></div></div>`;
     if (Sim.active && Sim.game === "equilibrio") { Sim.renderPanel(); Sim.applyHighlight(); }
   }
 };
@@ -1534,17 +1619,4 @@ const Chess = {
     if (this.theme === "pastel") {
       const grad = isW ? `<radialGradient id="${uid}-p" cx="0.32" cy="0.25" r="0.75"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fde8ec"/><stop offset="100%" stop-color="#e3b6c0"/></radialGradient>` : `<radialGradient id="${uid}-p" cx="0.32" cy="0.25" r="0.75"><stop offset="0%" stop-color="#f4f8fd"/><stop offset="55%" stop-color="#c8daf0"/><stop offset="100%" stop-color="#8aa8cc"/></radialGradient>`;
       const stroke = isW ? "#9e5c69" : "#436082", glyphs = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
-      return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${grad}</defs>${baseShadow}<circle cx="32" cy="32" r="24.5" fill="url(#${uid}-p)" stroke="${stroke}" stroke-width="2.4"/><circle cx="32" cy="32" r="20.5" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/><text x="32" y="42.5" text-anchor="middle" font-size="27.5" fill="${stroke}" font-weight="800">${glyphs[t]}</text></svg>`;
-    }
-    const grad = isW ? `<linearGradient id="${uid}-s" x1="0.15" y1="0.05" x2="0.9" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#f3ede2"/><stop offset="100%" stop-color="#cfc3ae"/></linearGradient>` : `<linearGradient id="${uid}-s" x1="0.15" y1="0.05" x2="0.9" y2="1"><stop offset="0%" stop-color="#6b707d"/><stop offset="48%" stop-color="#3a3e47"/><stop offset="100%" stop-color="#181a20"/></linearGradient>`;
-    const stroke = isW ? "#4a4339" : "#121418", hi = isW ? "#ffffff" : "#9aa2b2";
-    const base = `<path d="M13 55 Q32 51 51 55 L49 58.5 Q32 60.5 15 58.5 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><rect x="18" y="49" width="28" height="4.5" rx="2.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.6"/>`;
-    const shapes = {
-      p: `${base}<path d="M23 49 L27.5 34 L36.5 34 L41 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><rect x="24" y="31" width="16" height="4" rx="2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.5"/><circle cx="32" cy="22" r="8.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><circle cx="29.2" cy="19" r="2.2" fill="${hi}" opacity="0.7"/>`,
-      r: `${base}<path d="M21 49 L23.5 23 L40.5 23 L43 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M19 23 L19 13 L25 13 L25 17.5 L29.5 17.5 L29.5 13 L34.5 13 L34.5 17.5 L39 17.5 L39 13 L45 13 L45 23 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/>`,
-      n: `${base}<path d="M21 49 Q23 35 28 28 Q23 24 27 18 L34 11 Q43 13 47 22 Q49 30 42 36 L43 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><circle cx="38" cy="19.5" r="1.9" fill="${stroke}"/><path d="M31 15 Q27 25 29 37" fill="none" stroke="${hi}" stroke-width="2" opacity="0.55"/>`,
-      b: `${base}<path d="M22 49 L26.5 32 L37.5 32 L42 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M24 33 Q22 21 32 12 Q42 21 40 33 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M29 21 L35 27" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="9.5" r="2.8" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.5"/>`,
-      q: `${base}<path d="M20 49 L24 28 L40 28 L44 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M18 28 L16 15 L25 23 L32 11 L39 23 L48 15 L46 28 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><circle cx="16" cy="13.5" r="2.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.3"/><circle cx="32" cy="9.5" r="2.6" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.3"/><circle cx="48" cy="13.5" r="2.2" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.3"/>`,
-      k: `${base}<path d="M20 49 L23.5 27 L40.5 27 L44 49 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M21 27 Q32 17 43 27 Z" fill="url(#${uid}-s)" stroke="${stroke}" stroke-width="1.8"/><path d="M32 6 L32 19 M26.5 11.5 L37.5 11.5" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>`
-    };
-    return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${grad}</defs>${baseShadow}<g stroke-linejoin="round">${shapes[t]}</g>
+      return `<svg class="chess-svg" viewBox="0 0 64 64" aria-label="${labels[t]}"><defs>${grad}</defs>${baseShadow}<circle cx="32" cy="32" r="24.5" fill="url(#${uid}-p)" stroke="${stroke}" stroke-width="2.4"/><circle cx="32" cy="32" r="20.5" fill="none" stroke="rgba(

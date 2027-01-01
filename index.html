@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akıl ve Zeka Oyunları Merkezi</title>
+<style>
+  :root {
+    --bg: #faf6f0;
+    --surface: #f0ebe3;
+    --surface-2: #ffffff;
+    --sage: #e4efe4;
+    --sage-dark: #6d8f7b;
+    --sage-deep: #486454;
+    --rose: #f6e4e7;
+    --rose-dark: #c47e89;
+    --blue: #e4ecf6;
+    --blue-dark: #6e8db3;
+    --lavender: #efe6f6;
+    --lavender-dark: #9370b0;
+    --peach: #fcf0e1;
+    --peach-dark: #d1965c;
+    --turq: #dff0ef;
+    --turq-dark: #5e9b97;
+    --text: #4d4c52;
+    --text-light: #7c7a82;
+    --border: #dfd6c9;
+    --shadow: 0 8px 24px rgba(77, 76, 82, 0.08);
+    --shadow-sm: 0 3px 10px rgba(77, 76, 82, 0.06);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 246, 240, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 10px;
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--sage), var(--blue));
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand h1 {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button, select {
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #fffdf9;
+  }
+  button:active:not(:disabled) { transform: translateY(0); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  .btn-sage { background: var(--sage); border-color: #c2d6c2; color: var(--sage-deep); }
+  .btn-rose { background: var(--rose); border-color: #e4c0c6; color: #8c4852; }
+  .btn-blue { background: var(--blue); border-color: #c0d0e6; color: #405c82; }
+  .btn-lav { background: var(--lavender); border-color: #d5c3e6; color: #61437d; }
+  .btn-peach { background: var(--peach); border-color: #ecd0ad; color: #8a5828; }
+  .btn-active { outline: 2px solid var(--sage-dark); outline-offset: 1px; }
+
+  .nav-pills {
+    max-width: 1180px;
+    margin: 10px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .nav-pill {
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .nav-pill.active {
+    background: var(--sage);
+    border-color: var(--sage-dark);
+    color: var(--sage-deep);
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 44px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .hub-intro {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .hub-intro h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+  .hub-intro p { color: var(--text-light); font-size: 0.94rem; max-width: 640px; margin: 0 auto; }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    border-radius: var(--radius);
+    padding: 18px;
+    border: 1px solid rgba(77, 76, 82, 0.08);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .game-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(77, 76, 82, 0.12); }
+  .c-sage { background: var(--sage); }
+  .c-turq { background: var(--turq); }
+  .c-rose { background: var(--rose); }
+  .c-blue { background: var(--blue); }
+  .c-lav { background: var(--lavender); }
+  .c-peach { background: var(--peach); }
+  .c-cream { background: var(--surface); }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-emoji {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+    display: grid; place-items: center; font-size: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-badge {
+    font-size: 0.72rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+  }
+  .game-card h3 { font-size: 1.2rem; font-weight: 800; margin-top: 6px; }
+  .game-card p { font-size: 0.86rem; opacity: 0.9; margin-top: 2px; }
+
+  .game-shell { display: flex; flex-direction: column; gap: 14px; }
+  .status-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 0.88rem; font-weight: 700;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .msg-banner {
+    text-align: center; padding: 10px 14px; border-radius: var(--radius-sm);
+    background: var(--peach); border: 1px solid #ecd0ad;
+    font-weight: 700; font-size: 0.9rem; color: #7c4f24;
+  }
+  .msg-banner.win { background: var(--sage); border-color: #b7d1b7; color: var(--sage-deep); }
+  .msg-banner.warn { background: var(--rose); border-color: #e4c0c6; color: #8c4852; }
+
+  .panel {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  }
+
+  /* MANGALA */
+  .mangala-board {
+    background: linear-gradient(145deg, #efe4d4, #e3d3bc);
+    border: 2px solid #d4bfa2; border-radius: 26px; padding: 16px;
+    display: grid; grid-template-columns: 92px 1fr 92px; gap: 12px;
+    box-shadow: inset 0 4px 12px rgba(77, 76, 82, 0.08), var(--shadow);
+  }
+  @media (max-width: 680px) {
+    .mangala-board { grid-template-columns: 60px 1fr 60px; padding: 10px; gap: 6px; }
+  }
+  .m-store {
+    border-radius: 22px; background: rgba(255, 255, 255, 0.6);
+    border: 2px solid #d4bfa2; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px; padding: 8px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .m-store.highlight { background: var(--sage); border-color: var(--sage-dark); transform: scale(1.03); }
+  .m-store .count { font-size: 1.75rem; font-weight: 900; }
+  .m-store .label { font-size: 0.72rem; font-weight: 700; color: var(--text-light); text-align: center; }
+  .m-rows { display: flex; flex-direction: column; gap: 12px; }
+  .m-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .m-pit {
+    aspect-ratio: 1 / 1; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72); border: 2px solid #d4bfa2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.15s, background 0.2s, border-color 0.2s; padding: 4px;
+  }
+  .m-pit:hover:not(.disabled) { transform: scale(1.06); background: var(--peach); border-color: var(--peach-dark); }
+  .m-pit.disabled { cursor: default; opacity: 0.85; }
+  .m-pit.highlight { background: var(--sage); border-color: var(--sage-dark); transform: scale(1.08); }
+  .m-pit .p-count { font-size: 1.15rem; font-weight: 900; }
+  .m-pit .p-dots { font-size: 0.6rem; line-height: 1; color: var(--sage-deep); text-align: center; max-width: 90%; word-break: break-all; }
+
+  /* GRID BOARDS */
+  .grid-wrap { display: flex; justify-content: center; }
+  .grid-board {
+    display: grid; gap: 5px; background: var(--surface); padding: 10px;
+    border-radius: 18px; border: 2px solid var(--border); box-shadow: var(--shadow);
+    width: 100%; max-width: 490px; aspect-ratio: 1 / 1;
+  }
+  .g-turq { background: var(--turq); border-color: #b7dad8; }
+  .g-6 { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); }
+  .g-7 { grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(7, 1fr); }
+  .g-8 { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }
+
+  .cell {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    display: grid; place-items: center; cursor: pointer; position: relative;
+    transition: background 0.14s, transform 0.12s;
+  }
+  .cell.selected { outline: 3px solid var(--sage-dark); outline-offset: -2px; background: var(--sage); }
+  .cell.valid { background: #e8f5e9; border-color: #81c784; box-shadow: inset 0 0 0 2px rgba(109, 143, 123, 0.35); }
+  .cell.locked { background: #f2e4e6; opacity: 0.72; cursor: not-allowed; }
+  .cell.row-top { background: #fdf0e1; }
+  .cell.row-bot { background: #efe6f6; }
+
+  .piece {
+    width: 74%; height: 74%; border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), inset 0 -3px 6px rgba(0, 0, 0, 0.14), inset 0 3px 5px rgba(255, 255, 255, 0.55);
+  }
+  .p-orange { background: radial-gradient(circle at 32% 28%, #ffe0b2, #f2a65a 65%, #cc7a31); }
+  .p-purple { background: radial-gradient(circle at 32% 28%, #e1d0f2, #9b72bf 65%, #6e4891); }
+  .p-black { background: radial-gradient(circle at 32% 28%, #8f949e, #4a4d55 65%, #2f3138); }
+  .p-white { background: radial-gradient(circle at 32% 28%, #ffffff, #f2efe9 70%, #d8d3c9); border: 1px solid #d2ccc0; }
+  .p-blocker {
+    width: 78%; height: 78%; border-radius: 9px;
+    background: linear-gradient(135deg, #f29ca3, #d97780);
+    box-shadow: 0 2px 6px rgba(217, 119, 128, 0.35);
+  }
+  .p-last { outline: 3px solid #f2b76b; outline-offset: 2px; }
+  .brass-dot {
+    position: absolute; top: 3px; right: 3px; width: 10px; height: 10px;
+    border-radius: 50%; background: linear-gradient(135deg, #f7d98c, #c49235);
+    border: 1px solid #8a6420;
+  }
+
+  .t-0 { background: #e8f0e8; }
+  .t-1 { background: #e6ecf5; }
+  .t-2 { background: #f5e6e8; }
+  .t-3 { background: #f0e8f5; }
+  .t-4 { background: #fdf3e7; }
+  .t-5 { background: #e6f2f0; }
+
+  /* PENTAGO */
+  .pentago-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .pentago-board {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    background: #efe6dc; border: 2px solid #d9c6b6; border-radius: 22px;
+    padding: 14px; width: 100%; max-width: 490px; box-shadow: var(--shadow);
+  }
+  .pt-quad-wrap { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .pt-quad {
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: 6px; width: 100%; aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, #c77d82, #a85e64);
+    border: 2px solid #964f55; border-radius: 16px; padding: 8px;
+    box-shadow: inset 0 3px 10px rgba(70, 25, 30, 0.28), var(--shadow-sm);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pt-quad.rotate-ready { outline: 3px solid var(--sage-dark); outline-offset: 2px; }
+  .pt-hole {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8f474d, #703339 75%);
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .pt-hole:hover { transform: scale(1.05); }
+  .pt-rot-bar { display: flex; gap: 6px; justify-content: center; width: 100%; }
+  .pt-rot-bar button { padding: 5px 14px; font-size: 0.8rem; border-radius: 10px; }
+  .pt-win-ring { outline: 3px solid #fde047; outline-offset: 1px; box-shadow: 0 0 12px rgba(253, 224, 71, 0.85); }
+
+  /* MOTIF & EQUILIBRIO */
+  .split-layout {
+    display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start;
+  }
+  .split-layout.vertical { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; width: 100%; }
+  @media (max-width: 820px) { .split-layout { grid-template-columns: 1fr; } }
+
+  .piece-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .tray-item {
+    background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+    padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+  }
+  .tray-item.selected { border-color: var(--sage-dark); background: var(--sage); }
+  .tray-item.placed { opacity: 0.45; border-style: dashed; }
+  .mini-piece { display: grid; gap: 2px; }
+  .mini-piece span { width: 12px; height: 12px; border-radius: 3px; }
+  .mini-piece span.on { background: var(--lavender-dark); }
+
+  .eq-mat {
+    display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, 1fr);
+    gap: 4px; background: #fdfaf5; border: 2px solid #e0d4c0;
+    border-radius: 16px; padding: 10px; width: 100%; max-width: 560px; aspect-ratio: 8 / 6; margin: 0 auto;
+  }
+  .eq-cell {
+    background: #f5efe4; border: 1px dashed #dfd4c2; border-radius: 6px; cursor: pointer;
+  }
+  .eq-cell.target-fill { background: rgba(109, 143, 123, 0.24); border-color: rgba(109, 143, 123, 0.55); }
+  .eq-cell.filled { border-style: solid; border-color: rgba(77, 76, 82, 0.22); }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(77, 76, 82, 0.4);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 22px; max-width: 580px; width: 100%; max-height: 85vh;
+    overflow-y: auto; padding: 22px; box-shadow: 0 20px 50px rgba(77, 76, 82, 0.22);
+  }
+  .modal h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--sage-deep); }
+  .modal ul { padding-left: 18px; margin: 10px 0 14px; }
+  .modal li, .modal p { font-size: 0.88rem; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="App.goHome()">
+      <div class="brand-icon" aria-hidden="true">🧩</div>
+      <div>
+        <h1 id="headerTitle">Akıl ve Zeka Oyunları Merkezi</h1>
+        <p id="headerSub">Pastel temalı, çevrimdışı 7 strateji oyunu</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="rulesBtn" class="btn-lav" style="display:none;" onclick="App.openRules()">Kurallar</button>
+      <button id="newBtn" class="btn-sage" style="display:none;" onclick="App.restart()">Yeni Oyun</button>
+      <button id="soundBtn" class="btn-peach" onclick="App.toggleSound()">🔔 Ses: Açık</button>
+    </div>
+  </div>
+  <nav class="nav-pills" aria-label="Oyun Gezintisi">
+    <button class="nav-pill active" data-view="home" onclick="App.goHome()">Ana Sayfa</button>
+    <button class="nav-pill" data-view="mangala" onclick="App.open('mangala')">Mangala</button>
+    <button class="nav-pill" data-view="kure" onclick="App.open('kure')">Küre</button>
+    <button class="nav-pill" data-view="abluka" onclick="App.open('abluka')">Abluka</button>
+    <button class="nav-pill" data-view="kulami" onclick="App.open('kulami')">Kulami</button>
+    <button class="nav-pill" data-view="pentago" onclick="App.open('pentago')">Pentago</button>
+    <button class="nav-pill" data-view="motif" onclick="App.open('motif')">Motif</button>
+    <button class="nav-pill" data-view="equilibrio" onclick="App.open('equilibrio')">Equilibrio</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="view-home" class="view active">
+    <div class="hub-intro">
+      <h2>Hangi oyunu oynamak istersiniz?</h2>
+      <p>Tek dosya, tamamen çevrimdışı ve yumuşak pastel tonlarda hazırlanmış 7 strateji ve zeka oyunu.</p>
+    </div>
+    <div class="hub-grid">
+      <article class="game-card c-sage">
+        <div>
+          <div class="card-top"><div class="card-emoji">🥣</div><span class="card-badge">2 Oyuncu / AI • 3 Set</span></div>
+          <h3>Mangala</h3>
+          <p>48 taşlı geleneksel strateji oyunu. Animasyonlu taş dağıtımı, çiftleme ve karşı kuyu alma kuralları.</p>
+        </div>
+        <button class="btn-sage" onclick="App.open('mangala')">Oyna →</button>
+      </article>
+      <article class="game-card c-turq">
+        <div>
+          <div class="card-top"><div class="card-emoji">🔮</div><span class="card-badge">2 Oyuncu / AI</span></div>
+          <h3>Küre</h3>
+          <p>7×7 turkuaz alanda turuncu ve mor taşlarla kıstırma ve 4’lü dizilim yasağına dayalı strateji oyunu.</p>
+        </div>
+        <button class="btn-blue" onclick="App.open('kure')">Oyna →</button>
+      </article>
+      <article class="game-card c-rose">
+        <div>
+          <div class="card-top"><div class="card-emoji">🧱</div><span class="card-badge">2 Oyuncu / AI • 3 Set</span></div>
+          <h3>Abluka</h3>
+          <p>7×7 tahtada piyonunu 8 yöne hareket ettir, stratejik engel koy ve rakibinin hareket alanını kapat.</p>
+        </div>
+        <button class="btn-rose" onclick="App.open('abluka')">Oyna →</button>
+      </article>
+      <article class="game-card c-blue">
+        <div>
+          <div class="card-top"><div class="card-emoji">🔷</div><span class="card-badge">2 Oyuncu / AI</span></div>
+          <h3>Kulami</h3>
+          <p>17 levhadan oluşan 8×8 tahtada aynı satır/sütun kuralıyla bilye yerleştir ve bonus puanları topla.</p>
+        </div>
+        <button class="btn-blue" onclick="App.open('kulami')">Oyna →</button>
+      </article>
+      <article class="game-card c-lav">
+        <div>
+          <div class="card-top"><div class="card-emoji">⭕</div><span class="card-badge">2 Oyuncu / AI • 3 Set</span></div>
+          <h3>Pentago</h3>
+          <p>4 döner 3×3 tablada taşını yerleştir, ardından boş bile olsa bir tablayı 90° döndür.</p>
+        </div>
+        <button class="btn-lav" onclick="App.open('pentago')">Oyna →</button>
+      </article>
+      <article class="game-card c-peach">
+        <div>
+          <div class="card-top"><div class="card-emoji">🧩</div><span class="card-badge">1 Oyuncu • Bulmaca</span></div>
+          <h3>Motif</h3>
+          <p>6×6 tablada geometrik parçaları döndürüp çevirerek hedef silüeti tamamla.</p>
+        </div>
+        <button class="btn-peach" onclick="App.open('motif')">Oyna →</button>
+      </article>
+      <article class="game-card c-cream">
+        <div>
+          <div class="card-top"><div class="card-emoji">⚖️</div><span class="card-badge">1 Oyuncu • Süreli</span></div>
+          <h3>Equilibrio</h3>
+          <p>Krem altlık üzerinde geometrik bloklarla hedef denge kartlarını oluştur.</p>
+        </div>
+        <button class="btn-sage" onclick="App.open('equilibrio')">Oyna →</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="view-mangala" class="view"></section>
+  <section id="view-kure" class="view"></section>
+  <section id="view-abluka" class="view"></section>
+  <section id="view-kulami" class="view"></section>
+  <section id="view-pentago" class="view"></section>
+  <section id="view-motif" class="view"></section>
+  <section id="view-equilibrio" class="view"></section>
+</main>
+
+<div id="rulesModal" class="modal-backdrop" onclick="if(event.target.id==='rulesModal') App.closeRules()">
+  <div class="modal">
+    <h3 id="rulesTitle">Oyun Kuralları</h3>
+    <div id="rulesBody"></div>
+    <button class="btn-sage" onclick="App.closeRules()">Kapat</button>
+  </div>
+</div>
+
+<script>
+const App = {
+  current: "home",
+  sound: true,
+  audioCtx: null,
+  intervals: [],
+  timeouts: [],
+
+  regInterval(id) { this.intervals.push(id); return id; },
+  regTimeout(id) { this.timeouts.push(id); return id; },
+  clearTimers() {
+    this.intervals.forEach(clearInterval);
+    this.timeouts.forEach(clearTimeout);
+    this.intervals = [];
+    this.timeouts = [];
+  },
+
+  chime(freq, dur, type) {
+    if (!this.sound) return;
+    try {
+      this.audioCtx = this.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = this.audioCtx.createOscillator();
+      const gain = this.audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq || 520, this.audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, this.audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + (dur || 0.1));
+      osc.connect(gain);
+      gain.connect(this.audioCtx.destination);
+      osc.start();
+      osc.stop(this.audioCtx.currentTime + (dur || 0.1));
+    } catch (e) {}
+  },
+
+  toggleSound() {
+    this.sound = !this.sound;
+    document.getElementById("soundBtn").textContent = this.sound ? "🔔 Ses: Açık" : "🔕 Ses: Kapalı";
+    if (this.sound) this.chime(580, 0.09);
+  },
+
+  titles: {
+    home: ["Akıl ve Zeka Oyunları Merkezi", "Pastel temalı, çevrimdışı 7 strateji oyunu"],
+    mangala: ["Mangala", "48 taşlı geleneksel strateji oyunu"],
+    kure: ["Küre", "7×7 kıstırma ve 4’lü dizilim yasağı"],
+    abluka: ["Abluka", "3 setlik piyon ve engel stratejisi"],
+    kulami: ["Kulami", "17 levhalı 8×8 alan kontrol oyunu"],
+    pentago: ["Pentago", "4 döner tablalı 3 setlik strateji oyunu"],
+    motif: ["Motif", "6×6 geometrik parça dizilim bulmacası"],
+    equilibrio: ["Equilibrio", "Geometrik denge ve dizilim bulmacası"]
+  },
+
+  rules: {
+    mangala: "<p><em>Bu oyunda TAZOF Mangala turnuva kuralları esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Kendi hazinesinde en fazla taşı toplamak (toplam 48 taş).</li><li><strong>Dağıtım:</strong> Kuyuda 1 taş varsa bir sağa taşınır; birden fazla varsa 1 taş kuyuda bırakılıp kalanlar saat yönünün tersine dağıtılır.</li><li><strong>Hazine &amp; Alma:</strong> Rakip hazine atlanır. Son taş kendi hazinenize gelirse tekrar oynarsınız. Rakip kuyuyu çift (2,4,6...) yaparsa veya kendi boş kuyunuza gelip karşı kuyu doluysa taşları alırsınız.</li></ul>",
+    kure: "<p><em>Bu oyunda TAZOF Küre turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Dizilim:</strong> Üst sıra 6 Turuncu + 1 Mor, alt sıra 1 Turuncu + 6 Mor. <strong>Mor</strong> başlar.</li><li><strong>Hareket:</strong> Kendi başlangıç sırasındaki taş ileri/ileri çapraz 1 adım gider ve geri dönemez. Diğer taşlar yatay hariç her yöne 1 adım gider.</li><li><strong>Kısıtlar:</strong> Rakip başlangıç sırasında en fazla 1 taş bulunabilir. Yatay/dikey/çapraz 4’lü dizilim (arada boşluk olsa da) yasaktır. İlk 4 taş alan kazanır.</li></ul>",
+    abluka: "<p><em>Bu oyunda TAZOF Abluka turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar. İlk 2 seti alan maçı kazanır.</li><li><strong>2 Adım:</strong> (1) Piyonu 8 yönden birine 1 adım taşı. (2) Herhangi bir boş kareye engel koy.</li><li><strong>Bitiş:</strong> Hareket edemeyen seti kaybeder. İki oyuncu da kilitlenirse engeli koyan kazanır.</li></ul>",
+    kulami: "<p><em>Bu oyunda TAZOF Kulami turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>Kural:</strong> Siyah başlar. Sonraki her hamle son bilyeyle aynı satır/sütunda olmalı ve aynı levha üzerinde olmamalıdır.</li><li><strong>Puanlama:</strong> Sıra Bonusu (5+ ardışık), En Büyük Alan Bonusu (en büyük yatay/dikey grup), Levha Bonusu (çoğunluk olan levhanın kare sayısı).</li></ul>",
+    pentago: "<p><em>Bu oyunda TAZOF Pentago turnuva kuralları (03.10.2026) esas alınmıştır.</em></p><ul><li><strong>3 Set:</strong> Set 1 Siyah, Set 2 Beyaz, Set 3 Siyah başlar.</li><li><strong>Erken Kazanma:</strong> Taş konulduğu anda 5’li veya 6’lı dizilim oluşursa tabla çevrilmeden set biter.</li><li><strong>Zorunlu Çevirme:</strong> Erken kazanma yoksa tamamen boş bile olsa 4 tabladan birini 90° döndürmek zorunludur.</li><li><strong>Beraberlik:</strong> Çevirme sonrası iki oyuncuda da 5+ (biri 6’lı olsa bile) oluşursa berabere biter.</li></ul>",
+    motif: "<p><em>Bu oyunda TAZOF Motif turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> 9 parçanın tamamını (36 kare) kullanarak 6×6 hedef şeklini doldurun.</li><li><strong>Kontrol:</strong> Parça seçin, Döndür/Çevir ile yön verin, tablaya tıklayarak yerleştirin.</li></ul>",
+    equilibrio: "<p><em>Bu oyunda TAZOF Equilibrio turnuva kuralları (08.09.2025) esas alınmıştır.</em></p><ul><li><strong>Amaç:</strong> Krem altlık üzerinde geometrik bloklarla hedef silüeti birebir oluşturun.</li><li><strong>Uyarı:</strong> Hatalı veya eksik Bitirdim bildiriminde 1 uyarı verilir (2 uyarıda tur biter).</li></ul>"
+  },
+
+  setNav(view) {
+    document.querySelectorAll(".nav-pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+    document.querySelectorAll(".view").forEach(v => {
+      v.classList.toggle("active", v.id === "view-" + view);
+    });
+    const t = this.titles[view] || this.titles.home;
+    document.getElementById("headerTitle").textContent = t[0];
+    document.getElementById("headerSub").textContent = t[1];
+    document.getElementById("rulesBtn").style.display = view === "home" ? "none" : "inline-flex";
+    document.getElementById("newBtn").style.display = view === "home" ? "none" : "inline-flex";
+  },
+
+  goHome() {
+    this.clearTimers();
+    this.current = "home";
+    this.setNav("home");
+    this.chime(440, 0.07);
+  },
+
+  open(name) {
+    this.clearTimers();
+    this.current = name;
+    this.setNav(name);
+    this.chime(520, 0.08);
+    this.restart();
+  },
+
+  restart() {
+    this.clearTimers();
+    if (this.current === "mangala") Mangala.init();
+    if (this.current === "kure") Kure.init();
+    if (this.current === "abluka") Abluka.init();
+    if (this.current === "kulami") Kulami.init();
+    if (this.current === "pentago") Pentago.init();
+    if (this.current === "motif") Motif.init();
+    if (this.current === "equilibrio") Equilibrio.init();
+  },
+
+  openRules() {
+    if (this.current === "home") return;
+    document.getElementById("rulesTitle").textContent = this.titles[this.current][0] + " — Kurallar";
+    document.getElementById("rulesBody").innerHTML = this.rules[this.current] || "";
+    document.getElementById("rulesModal").classList.add("open");
+  },
+  closeRules() {
+    document.getElementById("rulesModal").classList.remove("open");
+  }
+};
+
+/* 1. MANGALA */
+const Mangala = {
+  pits: [], turn: 0, mode: "ai", speed: 220, busy: false, over: false, hl: -1, sets: [0, 0], setNo: 1, msg: "",
+  init(keep) {
+    this.pits = [4,4,4,4,4,4, 0, 4,4,4,4,4,4, 0];
+    this.turn = 0; this.busy = false; this.over = false; this.hl = -1;
+    if (!keep) { this.sets = [0, 0]; this.setNo = 1; }
+    this.msg = "Set " + this.setNo + "/3 — Sıra: Oyuncu 1 (Alt Sıra)";
+    this.render();
+  },
+  setMode(m) { this.mode = m; this.init(false); },
+  setSpeed(s) { this.speed = Number(s); },
+  async move(idx) {
+    if (this.busy || this.over) return;
+    if (this.turn === 0 && (idx < 0 || idx > 5)) return;
+    if (this.turn === 1 && (idx < 7 || idx > 12)) return;
+    const stones = this.pits[idx];
+    if (stones === 0) return;
+
+    this.busy = true;
+    const p = this.turn;
+    const ownStore = p === 0 ? 6 : 13;
+    const oppStore = p === 0 ? 13 : 6;
+    let cur = idx;
+    const sleep = ms => new Promise(r => App.regTimeout(setTimeout(r, ms)));
+
+    if (stones === 1) {
+      this.pits[idx] = 0;
+      cur = (idx + 1) % 14;
+      if (cur === oppStore) cur = (cur + 1) % 14;
+      this.pits[cur]++;
+      this.hl = cur;
+      App.chime(520, 0.05);
+      this.render();
+      await sleep(this.speed);
+    } else {
+      this.pits[idx] = 1;
+      let hand = stones - 1;
+      this.hl = idx;
+      App.chime(440, 0.05);
+      this.render();
+      await sleep(this.speed);
+      while (hand > 0) {
+        cur = (cur + 1) % 14;
+        if (cur === oppStore) continue;
+        this.pits[cur]++;
+        hand--;
+        this.hl = cur;
+        App.chime(480 + (stones - hand) * 14, 0.04);
+        this.render();
+        await sleep(this.speed);
+      }
+    }
+
+    let extra = false;
+    if (cur === ownStore) {
+      extra = true;
+      this.msg = "Oyuncu " + (p + 1) + " hazineye ulaştı: Tekrar oynar!";
+      App.chime(660, 0.14);
+    } else if ((p === 0 && cur >= 7 && cur <= 12) || (p === 1 && cur >= 0 && cur <= 5)) {
+      if (this.pits[cur] % 2 === 0) {
+        const cap = this.pits[cur];
+        this.pits[cur] = 0; this.pits[ownStore] += cap;
+        this.msg = "Çiftleme! " + cap + " taş alındı.";
+        App.chime(720, 0.15);
+      } else {
+        this.msg = "Sıra: " + (p === 0 ? (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") : "Oyuncu 1");
+      }
+    } else if ((p === 0 && cur >= 0 && cur <= 5) || (p === 1 && cur >= 7 && cur <= 12)) {
+      const opp = 12 - cur;
+      if (this.pits[cur] === 1 && this.pits[opp] > 0) {
+        const cap = this.pits[cur] + this.pits[opp];
+        this.pits[cur] = 0; this.pits[opp] = 0; this.pits[ownStore] += cap;
+        this.msg = "Boş kuyu alışı! " + cap + " taş kazanıldı.";
+        App.chime(740, 0.16);
+      } else {
+        this.msg = "Sıra: " + (p === 0 ? (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") : "Oyuncu 1");
+      }
+    }
+
+    const s0 = this.pits.slice(0, 6).reduce((a, b) => a + b, 0);
+    const s1 = this.pits.slice(7, 13).reduce((a, b) => a + b, 0);
+    if (s0 === 0 || s1 === 0) {
+      if (s0 === 0) { this.pits[6] += s1; for (let i = 7; i <= 12; i++) this.pits[i] = 0; }
+      else { this.pits[13] += s0; for (let i = 0; i <= 5; i++) this.pits[i] = 0; }
+      this.over = true;
+      const p0 = this.pits[6], p1 = this.pits[13];
+      if (p0 > p1) { this.sets[0] += 1; this.msg = "Set bitti! Oyuncu 1 kazandı (" + p0 + "-" + p1 + ")."; }
+      else if (p1 > p0) { this.sets[1] += 1; this.msg = "Set bitti! " + (this.mode === "ai" ? "Yapay Zeka" : "Oyuncu 2") + " kazandı (" + p1 + "-" + p0 + ")."; }
+      else { this.sets[0] += 0.5; this.sets[1] += 0.5; this.msg = "Set berabere (" + p0 + "-" + p1 + ")."; }
+      App.chime(800, 0.22);
+    } else if (!extra) {
+      this.turn = 1 - p;
+    }
+
+    this.hl = -1;
+    this.busy = false;
+    this.render();
+    if (!this.over && this.mode === "ai" && this.turn === 1) {
+      App.regTimeout(setTimeout(() => this.aiMove(), 420));
+    }
+  },
+  aiMove() {
+    if (this.over || this.busy || this.turn !== 1) return;
+    const legal = [];
+    for (let i = 7; i <= 12; i++) if (this.pits[i] > 0) legal.push(i);
+    if (!legal.length) return;
+    const pick = legal[Math.floor(Math.random() * legal.length)];
+    this.move(pick);
+  },
+  nextSet() { this.setNo = this.setNo >= 3 ? 1 : this.setNo + 1; this.init(this.setNo !== 1); },
+  render() {
+    const el = document.getElementById("view-mangala");
+    const dots = n => "•".repeat(Math.min(n, 12)) + (n > 12 ? "+" : "");
+    let topHtml = "";
+    [12,11,10,9,8,7].forEach(i => {
+      const dis = this.turn !== 1 || this.pits[i] === 0 || this.mode === "ai" || this.busy || this.over;
+      topHtml += '<button class="m-pit ' + (this.hl === i ? "highlight" : "") + " " + (dis ? "disabled" : "") + '" onclick="Mangala.move(' + i + ')">' +
+        '<span class="p-count">' + this.pits[i] + '</span><span class="p-dots">' + dots(this.pits[i]) + "</span></button>";
+    });
+    let botHtml = "";
+    [0,1,2,3,4,5].forEach(i => {
+      const dis = this.turn !== 0 || this.pits[i] === 0 || this.busy || this.over;
+      botHtml += '<button class="m-pit ' + (this.hl === i ? "highlight" : "") + " " + (dis ? "disabled" : "") + '" onclick="Mangala.move(' + i + ')">' +
+        '<span class="p-count">' + this.pits[i] + '</span><span class="p-dots">' + dots(this.pits[i]) + "</span></button>";
+    });
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+          '<select onchange="Mangala.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' +
+          '<select onchange="Mangala.setSpeed(this.value)"><option value="420"' + (this.speed===420?" selected":"") + '>Yavaş</option><option value="220"' + (this.speed===220?" selected":"") + '>Normal</option><option value="90"' + (this.speed===90?" selected":"") + '>Hızlı</option></select>' +
+          (this.over ? '<button class="btn-sage" onclick="Mangala.nextSet()">Sonraki Set →</button>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<span class="pill">Set ' + this.setNo + '/3</span>' +
+          '<span class="pill">Maç: ' + this.sets[0] + ' - ' + this.sets[1] + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="msg-banner ' + (this.over ? "win" : "") + '">' + this.msg + '</div>' +
+      '<div class="mangala-board">' +
+        '<div class="m-store ' + (this.hl===13?"highlight":"") + '"><span class="label">' + (this.mode==="ai"?"AI":"O2") + '<br>Hazine</span><span class="count">' + this.pits[13] + '</span></div>' +
+        '<div class="m-rows"><div class="m-row">' + topHtml + '</div><div class="m-row">' + botHtml + '</div></div>' +
+        '<div class="m-store ' + (this.hl===6?"highlight":"") + '"><span class="label">O1<br>Hazine</span><span class="count">' + this.pits[6] + '</span></div>' +
+      '</div></div>';
+  }
+};
+
+/* 2. KÜRE (7x7) */
+const Kure = {
+  board: [], moved: [], turn: "P", mode: "ai", sel: null, valid: [], cap: { P: 0, O: 0 }, over: false, msg: "",
+  init() {
+    this.board = Array.from({ length: 7 }, () => Array(7).fill(null));
+    this.moved = Array.from({ length: 7 }, () => Array(7).fill(false));
+    this.board[0] = ["O","O","O","O","O","O","P"];
+    this.board[6] = ["O","P","P","P","P","P","P"];
+    this.turn = "P"; this.sel = null; this.valid = []; this.cap = { P: 0, O: 0 }; this.over = false;
+    this.msg = "Sıra: Mor (Mor taşlar başlar)";
+    this.render();
+  },
+  setMode(m) { this.mode = m; this.init(); },
+  hasFour(grid, p) {
+    const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      for (const [dr, dc] of dirs) {
+        let cnt = 0;
+        for (let k = 0; k < 7; k++) {
+          const nr = r + dr*k, nc = c + dc*k;
+          if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) break;
+          if (grid[nr][nc] === p) cnt++;
+        }
+        if (cnt >= 4) return true;
+      }
+    }
+    return false;
+  },
+  getMoves(r, c, p) {
+    const sr = p === "P" ? 6 : 0;
+    const or = p === "P" ? 0 : 6;
+    const fwd = p === "P" ? -1 : 1;
+    const dirs = (r === sr && !this.moved[r][c])
+      ? [[fwd,0],[fwd,-1],[fwd,1]]
+      : [[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+    const oppCnt = this.board[or].filter(x => x === p).length;
+    const res = [];
+    for (const [dr, dc] of dirs) {
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) continue;
+      if (this.board[nr][nc] !== null) continue;
+      if (nr === sr && r !== sr) continue;
+      if (nr === or && r !== or && oppCnt >= 1) continue;
+      const sim = this.board.map(row => row.slice());
+      sim[r][c] = null; sim[nr][nc] = p;
+      if (this.hasFour(sim, p)) continue;
+      res.push([nr, nc]);
+    }
+    return res;
+  },
+  click(r, c) {
+    if (this.over || (this.mode === "ai" && this.turn === "O")) return;
+    if (this.board[r][c] === this.turn) {
+      this.sel = [r, c];
+      this.valid = this.getMoves(r, c, this.turn);
+      App.chime(440, 0.05);
+      this.render();
+      return;
+    }
+    if (this.sel && this.valid.some(([vr, vc]) => vr === r && vc === c)) {
+      this.exec(this.sel[0], this.sel[1], r, c);
+    }
+  },
+  exec(r, c, nr, nc) {
+    const p = this.turn, opp = p === "P" ? "O" : "P";
+    this.board[nr][nc] = p; this.board[r][c] = null;
+    this.moved[nr][nc] = true; this.moved[r][c] = false;
+    App.chime(540, 0.08);
+    const dirs = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+    let got = 0;
+    for (const [dr, dc] of dirs) {
+      const line = [];
+      let cr = nr + dr, cc = nc + dc;
+      while (cr >= 0 && cr < 7 && cc >= 0 && cc < 7 && this.board[cr][cc] === opp) {
+        line.push([cr, cc]); cr += dr; cc += dc;
+      }
+      if (line.length > 0 && cr >= 0 && cr < 7 && cc >= 0 && cc < 7 && this.board[cr][cc] === p) {
+        line.forEach(([tr, tc]) => { this.board[tr][tc] = null; this.moved[tr][tc] = false; });
+        got += line.length;
+      }
+    }
+    if (got > 0) { this.cap[p] += got; App.chime(760, 0.16); }
+    this.sel = null; this.valid = [];
+    if (this.cap[p] >= 4) {
+      this.over = true;
+      this.msg = (p === "P" ? "Mor" : "Turuncu") + " 4 taş alarak kazandı!";
+    } else {
+      this.turn = opp;
+      this.msg = "Sıra: " + (this.turn === "P" ? "Mor" : (this.mode === "ai" ? "Turuncu (AI)" : "Turuncu")) + (got ? " (" + got + " taş alındı!)" : "");
+    }
+    this.render();
+    if (!this.over && this.mode === "ai" && this.turn === "O") {
+      App.regTimeout(setTimeout(() => this.aiMove(), 420));
+    }
+  },
+  aiMove() {
+    if (this.over || this.turn !== "O") return;
+    const moves = [];
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      if (this.board[r][c] === "O") this.getMoves(r, c, "O").forEach(([nr, nc]) => moves.push([r, c, nr, nc]));
+    }
+    if (!moves.length) { this.turn = "P"; this.render(); return; }
+    const pick = moves[Math.floor(Math.random() * moves.length)];
+    this.exec(pick[0], pick[1], pick[2], pick[3]);
+  },
+  render() {
+    const el = document.getElementById("view-kure");
+    const vSet = new Set(this.valid.map(([r, c]) => r + "," + c));
+    let cells = "";
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      const v = this.board[r][c];
+      const cls = "cell " + (r===0?"row-top":r===6?"row-bot":"") + " " + (this.sel && this.sel[0]===r && this.sel[1]===c ? "selected" : "") + " " + (vSet.has(r+","+c) ? "valid" : "");
+      cells += '<div class="' + cls + '" onclick="Kure.click(' + r + ',' + c + ')">' + (v ? '<div class="piece ' + (v==="P"?"p-purple":"p-orange") + '"></div>' : "") + "</div>";
+    }
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<select onchange="Kure.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' +
+        '<div style="display:flex;gap:8px;"><span class="pill">🟣 Mor: ' + this.cap.P + '/4</span><span class="pill">🟠 Turuncu: ' + this.cap.O + '/4</span></div>' +
+      '</div>' +
+      '<div class="msg-banner ' + (this.over?"win":"") + '">' + this.msg + '</div>' +
+      '<div class="grid-wrap"><div class="grid-board g-7 g-turq">' + cells + '</div></div></div>';
+  }
+};
+
+/* 3. ABLUKA (7x7, 3 set) */
+const Abluka = {
+  board: [], pos: {}, turn: "B", phase: "move", mode: "ai", sets: { B: 0, W: 0 }, setNo: 1, over: false, msg: "",
+  init(keep) {
+    this.board = Array.from({ length: 7 }, () => Array(7).fill(0));
+    this.pos = { B: [6, 3], W: [0, 3] };
+    if (!keep) { this.sets = { B: 0, W: 0 }; this.setNo = 1; }
+    this.turn = this.setNo === 2 ? "W" : "B";
+    this.phase = "move"; this.over = false;
+    this.msg = "Set " + this.setNo + "/3 — Sıra: " + (this.turn === "B" ? "Siyah" : "Beyaz") + " (1. Adım: Piyonu Taşı)";
+    this.render();
+    if (this.mode === "ai" && this.turn === "W") App.regTimeout(setTimeout(() => this.aiTurn(), 400));
+  },
+  setMode(m) { this.mode = m; this.init(false); },
+  adjMoves(p) {
+    const [r, c] = this.pos[p];
+    const opp = this.pos[p === "B" ? "W" : "B"];
+    const res = [];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) continue;
+      if (this.board[nr][nc] === 1) continue;
+      if (opp[0] === nr && opp[1] === nc) continue;
+      res.push([nr, nc]);
+    }
+    return res;
+  },
+  click(r, c) {
+    if (this.over || (this.mode === "ai" && this.turn === "W")) return;
+    if (this.phase === "move") {
+      if (this.adjMoves(this.turn).some(([lr, lc]) => lr === r && lc === c)) {
+        this.pos[this.turn] = [r, c];
+        this.phase = "block";
+        App.chime(500, 0.06);
+        this.msg = (this.turn === "B" ? "Siyah" : "Beyaz") + " (2. Adım: Engel Yerleştir)";
+        this.render();
+      }
+    } else if (this.board[r][c] === 0 && !(this.pos.B[0]===r && this.pos.B[1]===c) && !(this.pos.W[0]===r && this.pos.W[1]===c)) {
+      this.placeBlock(r, c);
+    }
+  },
+  placeBlock(r, c) {
+    this.board[r][c] = 1;
+    App.chime(360, 0.08);
+    const p = this.turn, opp = p === "B" ? "W" : "B";
+    if (this.adjMoves(opp).length === 0) {
+      this.sets[p]++;
+      this.over = true;
+      App.chime(760, 0.22);
+      this.msg = this.sets[p] >= 2
+        ? "Maçı " + (p === "B" ? "Siyah" : "Beyaz") + " kazandı! (" + this.sets.B + "-" + this.sets.W + ")"
+        : "Set " + this.setNo + " bitti! " + (p === "B" ? "Siyah" : "Beyaz") + " kazandı.";
+    } else {
+      this.turn = opp; this.phase = "move";
+      this.msg = "Set " + this.setNo + "/3 — Sıra: " + (this.turn === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz")) + " (1. Adım: Piyonu Taşı)";
+    }
+    this.render();
+    if (!this.over && this.mode === "ai" && this.turn === "W") App.regTimeout(setTimeout(() => this.aiTurn(), 400));
+  },
+  aiTurn() {
+    if (this.over || this.turn !== "W") return;
+    const mv = this.adjMoves("W");
+    if (!mv.length) { this.sets.B++; this.over = true; this.msg = "Beyaz hareket edemedi; Siyah kazandı!"; this.render(); return; }
+    const [nr, nc] = mv[Math.floor(Math.random() * mv.length)];
+    this.pos.W = [nr, nc];
+    const [br, bc] = this.pos.B;
+    const near = [];
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      if (this.board[r][c] === 0 && !(r===this.pos.B[0]&&c===this.pos.B[1]) && !(r===this.pos.W[0]&&c===this.pos.W[1])) {
+        if (Math.abs(r - br) <= 1 && Math.abs(c - bc) <= 1) near.push([r, c]);
+      }
+    }
+    if (near.length) {
+      const [er, ec] = near[Math.floor(Math.random() * near.length)];
+      this.placeBlock(er, ec);
+    } else {
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+        if (this.board[r][c] === 0 && !(r===this.pos.B[0]&&c===this.pos.B[1]) && !(r===this.pos.W[0]&&c===this.pos.W[1])) return this.placeBlock(r, c);
+      }
+    }
+  },
+  nextSet() {
+    if (this.sets.B >= 2 || this.sets.W >= 2) this.init(false);
+    else { this.setNo++; this.init(true); }
+  },
+  render() {
+    const el = document.getElementById("view-abluka");
+    const valid = (!this.over && this.phase === "move") ? new Set(this.adjMoves(this.turn).map(([r,c]) => r + "," + c)) : new Set();
+    let cells = "";
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      let inner = "";
+      if (this.pos.B[0]===r && this.pos.B[1]===c) inner = '<div class="piece p-black"></div>';
+      else if (this.pos.W[0]===r && this.pos.W[1]===c) inner = '<div class="piece p-white"></div>';
+      else if (this.board[r][c]===1) inner = '<div class="p-blocker"></div>';
+      cells += '<div class="cell ' + (valid.has(r+","+c)?"valid":"") + '" onclick="Abluka.click(' + r + ',' + c + ')">' + inner + "</div>";
+    }
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<select onchange="Abluka.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' +
+          (this.over ? '<button class="btn-sage" onclick="Abluka.nextSet()">Yeni Set →</button>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:8px;"><span class="pill">Set ' + this.setNo + '/3</span><span class="pill">⚫ ' + this.sets.B + ' - ' + this.sets.W + ' ⚪</span></div>' +
+      '</div>' +
+      '<div class="msg-banner ' + (this.over?"win":"") + '">' + this.msg + '</div>' +
+      '<div class="grid-wrap"><div class="grid-board g-7">' + cells + '</div></div></div>';
+  }
+};
+
+/* 4. KULAMI (8x8, 17 levha) */
+const KULAMI_TILES = [
+  [0,0,0,1,1,2,2,2],
+  [0,0,0,1,1,2,2,2],
+  [3,3,4,4,4,5,5,6],
+  [3,3,4,4,4,5,5,6],
+  [7,7,8,8,9,9,10,10],
+  [7,7,8,8,9,9,10,10],
+  [11,11,12,13,13,14,15,15],
+  [11,11,12,13,13,14,16,16]
+];
+const Kulami = {
+  board: [], turn: "B", last: null, mode: "ai", scores: { B: 0, W: 0 }, msg: "",
+  init() {
+    this.board = Array.from({ length: 8 }, () => Array(8).fill(null));
+    this.turn = "B"; this.last = null; this.msg = "Sıra: Siyah (İlk hamle serbest)";
+    this.calc(); this.render();
+  },
+  setMode(m) { this.mode = m; this.init(); },
+  isValid(r, c) {
+    if (this.board[r][c] !== null) return false;
+    if (!this.last) return true;
+    const [lr, lc] = this.last;
+    if (KULAMI_TILES[r][c] === KULAMI_TILES[lr][lc]) return false;
+    return r === lr || c === lc;
+  },
+  validMoves() {
+    const res = [];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (this.isValid(r, c)) res.push([r, c]);
+    return res;
+  },
+  click(r, c) {
+    if (this.mode === "ai" && this.turn === "W") return;
+    if (!this.isValid(r, c)) return;
+    this.place(r, c);
+  },
+  place(r, c) {
+    this.board[r][c] = this.turn;
+    this.last = [r, c];
+    App.chime(this.turn === "B" ? 460 : 560, 0.07);
+    this.calc();
+    this.turn = this.turn === "B" ? "W" : "B";
+    const vm = this.validMoves();
+    if (!vm.length) {
+      this.msg = this.scores.B > this.scores.W ? "Oyun Bitti! Siyah kazandı (" + this.scores.B + "-" + this.scores.W + ")"
+        : this.scores.W > this.scores.B ? "Oyun Bitti! Beyaz kazandı (" + this.scores.W + "-" + this.scores.B + ")"
+        : "Oyun Berabere (" + this.scores.B + "-" + this.scores.W + ")";
+      App.chime(780, 0.22);
+    } else {
+      this.msg = "Sıra: " + (this.turn === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz"));
+    }
+    this.render();
+    if (vm.length && this.mode === "ai" && this.turn === "W") {
+      App.regTimeout(setTimeout(() => {
+        const pick = vm[Math.floor(Math.random() * vm.length)];
+        this.place(pick[0], pick[1]);
+      }, 360));
+    }
+  },
+  calc() {
+    const tiles = {};
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const t = KULAMI_TILES[r][c];
+      if (!tiles[t]) tiles[t] = { size: 0, B: 0, W: 0 };
+      tiles[t].size++;
+      if (this.board[r][c] === "B") tiles[t].B++;
+      if (this.board[r][c] === "W") tiles[t].W++;
+    }
+    let B = 0, W = 0;
+    Object.values(tiles).forEach(t => { if (t.B > t.W) B += t.size; else if (t.W > t.B) W += t.size; });
+    const maxArea = p => {
+      const seen = Array.from({ length: 8 }, () => Array(8).fill(false));
+      let best = 0;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        if (this.board[r][c] !== p || seen[r][c]) continue;
+        let cnt = 0; const q = [[r, c]]; seen[r][c] = true;
+        while (q.length) {
+          const [cr, cc] = q.pop(); cnt++;
+          for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+            const nr = cr+dr, nc = cc+dc;
+            if (nr>=0 && nr<8 && nc>=0 && nc<8 && !seen[nr][nc] && this.board[nr][nc]===p) {
+              seen[nr][nc] = true; q.push([nr, nc]);
+            }
+          }
+        }
+        if (cnt > best) best = cnt;
+      }
+      return best;
+    };
+    const lineBonus = p => {
+      const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+      let pts = 0;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        if (this.board[r][c] !== p) continue;
+        for (const [dr, dc] of dirs) {
+          const pr = r-dr, pc = c-dc;
+          if (pr>=0 && pr<8 && pc>=0 && pc<8 && this.board[pr][pc]===p) continue;
+          let len = 0, nr = r, nc = c;
+          while (nr>=0 && nr<8 && nc>=0 && nc<8 && this.board[nr][nc]===p) { len++; nr+=dr; nc+=dc; }
+          if (len >= 5) pts += len;
+        }
+      }
+      return pts;
+    };
+    this.scores = { B: B + maxArea("B") + lineBonus("B"), W: W + maxArea("W") + lineBonus("W") };
+  },
+  render() {
+    const el = document.getElementById("view-kulami");
+    const locked = this.last ? KULAMI_TILES[this.last[0]][this.last[1]] : -1;
+    let cells = "";
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const t = KULAMI_TILES[r][c];
+      const v = this.isValid(r, c);
+      const val = this.board[r][c];
+      const isLast = this.last && this.last[0]===r && this.last[1]===c;
+      cells += '<div class="cell t-' + (t%6) + " " + (v?"valid":"") + " " + (t===locked && !val ? "locked" : "") + '" onclick="Kulami.click(' + r + ',' + c + ')">' +
+        (t===locked && !val ? '<span class="brass-dot"></span>' : '') +
+        (val ? '<div class="piece ' + (val==="B"?"p-black":"p-white") + " " + (isLast?"p-last":"") + '"></div>' : '') + '</div>';
+    }
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<select onchange="Kulami.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' +
+        '<div style="display:flex;gap:8px;"><span class="pill">⚫ Siyah: ' + this.scores.B + '</span><span class="pill">⚪ Beyaz: ' + this.scores.W + '</span></div>' +
+      '</div>' +
+      '<div class="msg-banner">' + this.msg + '</div>' +
+      '<div class="grid-wrap"><div class="grid-board g-8">' + cells + '</div></div></div>';
+  }
+};
+
+/* 5. PENTAGO (4x3x3, güncel 03.10.2026 kuralları) */
+const Pentago = {
+  board: [], turn: "B", phase: "place", mode: "ai", setNo: 1, sets: { B: 0, W: 0 },
+  winCells: [], angles: [0,0,0,0], over: false, matchOver: false, busy: false, msg: "",
+  init(keep) {
+    this.board = Array.from({ length: 6 }, () => Array(6).fill(null));
+    this.angles = [0,0,0,0]; this.winCells = []; this.busy = false; this.over = false;
+    if (!keep) { this.sets = { B: 0, W: 0 }; this.setNo = 1; this.matchOver = false; }
+    this.turn = this.setNo === 2 ? "W" : "B";
+    this.phase = "place";
+    this.msg = "Set " + this.setNo + "/3 — Sıra: " + this.nameOf(this.turn) + " (1. Adım: Taş Yerleştir)";
+    this.render();
+    if (this.mode === "ai" && this.turn === "W") App.regTimeout(setTimeout(() => this.aiTurn(), 400));
+  },
+  nameOf(p) { return p === "B" ? "Siyah" : (this.mode === "ai" ? "Beyaz (AI)" : "Beyaz"); },
+  setMode(m) { this.mode = m; this.init(false); },
+  findLines(grid, p) {
+    const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+    const cells = new Set();
+    let count = 0;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+      if (grid[r][c] !== p) continue;
+      for (const [dr, dc] of dirs) {
+        const pr = r-dr, pc = c-dc;
+        if (pr>=0 && pr<6 && pc>=0 && pc<6 && grid[pr][pc]===p) continue;
+        const line = [[r, c]];
+        let nr = r+dr, nc = c+dc;
+        while (nr>=0 && nr<6 && nc>=0 && nc<6 && grid[nr][nc]===p) { line.push([nr, nc]); nr+=dr; nc+=dc; }
+        if (line.length >= 5) { count++; line.forEach(([lr, lc]) => cells.add(lr + "," + lc)); }
+      }
+    }
+    return { count, cells: [...cells] };
+  },
+  rotateGrid(grid, q, dir) {
+    const next = grid.map(row => row.slice());
+    const r0 = Math.floor(q / 2) * 3, c0 = (q % 2) * 3;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      if (dir === 1) next[r0 + c][c0 + 2 - r] = grid[r0 + r][c0 + c];
+      else next[r0 + 2 - c][c0 + r] = grid[r0 + r][c0 + c];
+    }
+    return next;
+  },
+  placeAt(r, c) {
+    if (this.busy || this.over || this.matchOver || this.phase !== "place") return;
+    if (this.mode === "ai" && this.turn === "W") return;
+    if (this.board[r][c] !== null) return;
+    this.doPlace(r, c);
+  },
+  doPlace(r, c) {
+    const p = this.turn;
+    this.board[r][c] = p;
+    App.chime(p === "B" ? 460 : 540, 0.07);
+    const lines = this.findLines(this.board, p);
+    if (lines.count > 0) {
+      this.winCells = lines.cells;
+      this.finishSet(p, this.nameOf(p) + " taşı koyduğu anda 5+ dizilim yaptı! Tabla çevrilmeden kazandı.");
+      return;
+    }
+    if (this.board.every(row => row.every(v => v !== null))) {
+      this.finishSet(0, "Tüm 36 yuva doldu: Beraberlik!");
+      return;
+    }
+    this.phase = "rotate";
+    this.msg = "Set " + this.setNo + "/3 — " + this.nameOf(p) + " (2. Adım: Boş bile olsa bir tablayı 90° çevirin)";
+    this.render();
+  },
+  rotate(q, dir) {
+    if (this.busy || this.over || this.matchOver || this.phase !== "rotate") return;
+    if (this.mode === "ai" && this.turn === "W") return;
+    this.doRotate(q, dir);
+  },
+  doRotate(q, dir) {
+    const p = this.turn, opp = p === "B" ? "W" : "B";
+    this.busy = true;
+    this.angles[q] += dir * 90;
+    App.chime(360, 0.09, "triangle");
+    const qEl = document.getElementById("pt-quad-" + q);
+    if (qEl) qEl.style.transform = "rotate(" + this.angles[q] + "deg)";
+    App.regTimeout(setTimeout(() => {
+      this.board = this.rotateGrid(this.board, q, dir);
+      this.angles[q] = 0;
+      const bL = this.findLines(this.board, "B");
+      const wL = this.findLines(this.board, "W");
+      this.busy = false;
+      if (bL.count > 0 && wL.count > 0) {
+        this.winCells = [...bL.cells, ...wL.cells];
+        this.finishSet(0, "İki tarafta da 5+ dizilim (6’lı dahil) oluştu: Set BERABERE!");
+      } else if (bL.count > 0) {
+        this.winCells = bL.cells;
+        this.finishSet("B", "Siyah 5+ dizilimle seti kazandı!");
+      } else if (wL.count > 0) {
+        this.winCells = wL.cells;
+        this.finishSet("W", this.nameOf("W") + " 5+ dizilimle seti kazandı!");
+      } else if (this.board.every(row => row.every(v => v !== null))) {
+        this.finishSet(0, "Tüm 36 yuva doldu ve 5+ dizilim yok: Set BERABERE!");
+      } else {
+        this.turn = opp; this.phase = "place";
+        this.msg = "Set " + this.setNo + "/3 — Sıra: " + this.nameOf(this.turn) + " (1. Adım: Taş Yerleştir)";
+        this.render();
+        if (this.mode === "ai" && this.turn === "W") App.regTimeout(setTimeout(() => this.aiTurn(), 380));
+      }
+    }, 340));
+  },
+  finishSet(winner, message) {
+    this.over = true; this.busy = false;
+    App.chime(winner === 0 ? 520 : 780, 0.22);
+    if (winner === "B") this.sets.B += 1;
+    else if (winner === "W") this.sets.W += 1;
+    else { this.sets.B += 0.5; this.sets.W += 0.5; }
+    if (this.sets.B >= 2 || this.sets.W >= 2 || this.setNo >= 3) {
+      this.matchOver = true;
+      this.msg = this.sets.B > this.sets.W ? "Maçı Siyah kazandı! (" + this.sets.B + "-" + this.sets.W + ")"
+        : this.sets.W > this.sets.B ? "Maçı " + this.nameOf("W") + " kazandı! (" + this.sets.W + "-" + this.sets.B + ")"
+        : "Maç berabere bitti! (" + this.sets.B + "-" + this.sets.W + ")";
+    } else {
+      this.msg = message + " Sonraki set için 'Yeni Set →' butonuna basın.";
+    }
+    this.render();
+  },
+  nextSet() {
+    if (this.matchOver) this.init(false);
+    else { this.setNo++; this.init(true); }
+  },
+  aiTurn() {
+    if (this.over || this.matchOver || this.turn !== "W" || this.busy) return;
+    const empties = [];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (this.board[r][c] === null) empties.push([r, c]);
+    if (!empties.length) return;
+    let pick = empties[Math.floor(Math.random() * empties.length)];
+    for (const [r, c] of empties) {
+      const sim = this.board.map(row => row.slice()); sim[r][c] = "W";
+      if (this.findLines(sim, "W").count > 0) { pick = [r, c]; break; }
+    }
+    this.doPlace(pick[0], pick[1]);
+    if (!this.over && !this.matchOver && this.phase === "rotate") {
+      App.regTimeout(setTimeout(() => {
+        let bestQ = Math.floor(Math.random() * 4), bestDir = Math.random() < 0.5 ? 1 : -1;
+        for (let q = 0; q < 4; q++) for (const d of [1, -1]) {
+          const sim = this.rotateGrid(this.board, q, d);
+          if (this.findLines(sim, "W").count > 0 && this.findLines(sim, "B").count === 0) { bestQ = q; bestDir = d; }
+        }
+        this.doRotate(bestQ, bestDir);
+      }, 420));
+    }
+  },
+  render() {
+    const el = document.getElementById("view-pentago");
+    const winSet = new Set(this.winCells);
+    const canRot = !this.over && !this.matchOver && !this.busy && this.phase === "rotate" && !(this.mode === "ai" && this.turn === "W");
+    let quads = "";
+    for (let q = 0; q < 4; q++) {
+      const r0 = Math.floor(q / 2) * 3, c0 = (q % 2) * 3;
+      let holes = "";
+      for (let r = r0; r < r0 + 3; r++) for (let c = c0; c < c0 + 3; c++) {
+        const v = this.board[r][c];
+        holes += '<div class="pt-hole" onclick="Pentago.placeAt(' + r + ',' + c + ')">' +
+          (v ? '<div class="piece ' + (v==="B"?"p-black":"p-white") + " " + (winSet.has(r+","+c)?"pt-win-ring":"") + '"></div>' : '') + '</div>';
+      }
+      quads += '<div class="pt-quad-wrap">' +
+        '<div id="pt-quad-' + q + '" class="pt-quad ' + (canRot?"rotate-ready":"") + '" style="transform:rotate(' + this.angles[q] + 'deg)">' + holes + '</div>' +
+        '<div class="pt-rot-bar">' +
+          '<button class="btn-lav" ' + (canRot?"":"disabled") + ' onclick="Pentago.rotate(' + q + ',-1)">↺</button>' +
+          '<button class="btn-peach" ' + (canRot?"":"disabled") + ' onclick="Pentago.rotate(' + q + ',1)">↻</button>' +
+        '</div></div>';
+    }
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<select onchange="Pentago.setMode(this.value)"><option value="ai"' + (this.mode==="ai"?" selected":"") + '>Yapay Zeka</option><option value="pvp"' + (this.mode==="pvp"?" selected":"") + '>2 Oyuncu</option></select>' +
+          (this.over ? '<button class="btn-sage" onclick="Pentago.nextSet()">' + (this.matchOver?"Yeni Maç":"Yeni Set →") + '</button>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:8px;"><span class="pill">Set ' + this.setNo + '/3</span><span class="pill">⚫ ' + this.sets.B + ' - ' + this.sets.W + ' ⚪</span></div>' +
+      '</div>' +
+      '<div class="msg-banner ' + (this.over?"win":"") + '">' + this.msg + '</div>' +
+      '<div class="pentago-wrap"><div class="pentago-board">' + quads + '</div></div></div>';
+  }
+};
+
+/* 6. MOTİF (6x6, 3 kart) */
+const MOTIF_PIECES = [
+  { id: "P1", name: "T-4", coords: [[0,0],[0,1],[0,2],[1,1]] },
+  { id: "P2", name: "L-4", coords: [[0,0],[1,0],[2,0],[2,1]] },
+  { id: "P3", name: "J-4", coords: [[0,1],[1,1],[2,1],[2,0]] },
+  { id: "P4", name: "Z-4", coords: [[0,0],[0,1],[1,1],[1,2]] },
+  { id: "P5", name: "S-4", coords: [[0,1],[0,2],[1,0],[1,1]] },
+  { id: "P6", name: "I-4", coords: [[0,0],[0,1],[0,2],[0,3]] },
+  { id: "P7", name: "O-4", coords: [[0,0],[0,1],[1,0],[1,1]] },
+  { id: "P8", name: "N-4", coords: [[0,0],[1,0],[1,1],[2,1]] },
+  { id: "P9", name: "Y-4", coords: [[0,1],[1,0],[1,1],[2,1]] }
+];
+const MOTIF_CARDS = [
+  { name: "Kart 1 — Köprü", sol: [{id:"P6",r:0,c:0,rot:0,flip:false},{id:"P7",r:0,c:4,rot:0,flip:false},{id:"P1",r:1,c:0,rot:0,flip:false},{id:"P2",r:1,c:3,rot:0,flip:false},{id:"P4",r:2,c:4,rot:1,flip:false},{id:"P5",r:3,c:0,rot:0,flip:false},{id:"P3",r:3,c:2,rot:2,flip:false},{id:"P8",r:4,c:4,rot:0,flip:false},{id:"P9",r:4,c:0,rot:1,flip:false}] },
+  { name: "Kart 2 — Kule", sol: [{id:"P7",r:0,c:0,rot:0,flip:false},{id:"P6",r:0,c:2,rot:0,flip:false},{id:"P2",r:1,c:4,rot:1,flip:false},{id:"P1",r:2,c:0,rot:1,flip:false},{id:"P4",r:2,c:2,rot:0,flip:false},{id:"P3",r:3,c:4,rot:0,flip:false},{id:"P5",r:4,c:0,rot:1,flip:false},{id:"P8",r:4,c:2,rot:0,flip:false},{id:"P9",r:5,c:4,rot:3,flip:false}] },
+  { name: "Kart 3 — Mozaik", sol: [{id:"P7",r:0,c:0,rot:0,flip:false},{id:"P1",r:0,c:2,rot:0,flip:false},{id:"P6",r:0,c:5,rot:1,flip:false},{id:"P2",r:2,c:0,rot:0,flip:false},{id:"P4",r:2,c:2,rot:0,flip:false},{id:"P3",r:3,c:4,rot:0,flip:false},{id:"P5",r:4,c:1,rot:0,flip:false},{id:"P8",r:4,c:3,rot:0,flip:false},{id:"P9",r:5,c:0,rot:0,flip:false}] }
+];
+const Motif = {
+  card: 0, layout: "landscape", sel: "P1", tr: {}, board: [], placed: {}, warns: 0, msg: "",
+  init() {
+    this.board = Array.from({ length: 6 }, () => Array(6).fill(null));
+    this.placed = {}; this.sel = "P1"; this.warns = 0;
+    MOTIF_PIECES.forEach(p => this.tr[p.id] = { rot: 0, flip: false });
+    this.msg = MOTIF_CARDS[this.card].name + " — 9 parçayı yerleştirip Kontrol Et butonuna basın.";
+    this.render();
+  },
+  coords(id, rot, flip) {
+    let pts = MOTIF_PIECES.find(p => p.id === id).coords.map(([r, c]) => [flip ? -c : c, r]);
+    for (let i = 0; i < rot; i++) pts = pts.map(([r, c]) => [c, -r]);
+    const mr = Math.min(...pts.map(p => p[0])), mc = Math.min(...pts.map(p => p[1]));
+    return pts.map(([r, c]) => [r - mr, c - mc]);
+  },
+  rotate() { this.tr[this.sel].rot = (this.tr[this.sel].rot + 1) % 4; App.chime(450, 0.05); this.render(); },
+  flip() { this.tr[this.sel].flip = !this.tr[this.sel].flip; App.chime(480, 0.05); this.render(); },
+  toggleLayout() { this.layout = this.layout === "landscape" ? "vertical" : "landscape"; this.render(); },
+  placeAt(r, c) {
+    if (this.board[r][c]) {
+      const pid = this.board[r][c];
+      this.placed[pid].forEach(([pr, pc]) => this.board[pr][pc] = null);
+      delete this.placed[pid]; this.sel = pid; App.chime(340, 0.06); this.render(); return;
+    }
+    if (this.placed[this.sel]) return;
+    const { rot, flip } = this.tr[this.sel];
+    const abs = this.coords(this.sel, rot, flip).map(([dr, dc]) => [r + dr, c + dc]);
+    if (abs.every(([nr, nc]) => nr>=0 && nr<6 && nc>=0 && nc<6 && !this.board[nr][nc])) {
+      abs.forEach(([nr, nc]) => this.board[nr][nc] = this.sel);
+      this.placed[this.sel] = abs; App.chime(560, 0.08); this.render();
+    } else {
+      this.msg = "Buraya yerleşmiyor! Döndürmeyi veya çevirmeyi deneyin.";
+      App.chime(220, 0.1); this.render();
+    }
+  },
+  hint() {
+    const miss = MOTIF_CARDS[this.card].sol.find(x => !this.placed[x.id]);
+    if (!miss) return;
+    const abs = this.coords(miss.id, miss.rot, miss.flip).map(([dr, dc]) => [miss.r + dr, miss.c + dc]);
+    if (abs.every(([r, c]) => r>=0 && r<6 && c>=0 && c<6 && !this.board[r][c])) {
+      abs.forEach(([r, c]) => this.board[r][c] = miss.id);
+      this.placed[miss.id] = abs; App.chime(620, 0.1); this.render();
+    } else {
+      this.msg = "İpucu için çakışan parçaları kaldırın."; this.render();
+    }
+  },
+  check() {
+    if (Object.keys(this.placed).length === 9) {
+      this.msg = "Tebrikler! 36 karenin tamamı dolduruldu!";
+      App.chime(800, 0.22);
+    } else {
+      this.warns++;
+      this.msg = "Eksik parça! Uyarı: " + this.warns + "/2 (" + Object.keys(this.placed).length + "/9 parça).";
+      App.chime(200, 0.18);
+    }
+    this.render();
+  },
+  nextCard() { this.card = (this.card + 1) % MOTIF_CARDS.length; this.init(); },
+  render() {
+    const el = document.getElementById("view-motif");
+    let grid = "";
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+      const pid = this.board[r][c];
+      grid += '<div class="cell ' + (pid ? "t-" + (Number(pid.slice(1)) % 6) : "") + '" onclick="Motif.placeAt(' + r + ',' + c + ')">' + (pid ? "<strong>" + pid + "</strong>" : "") + "</div>";
+    }
+    let tray = "";
+    MOTIF_PIECES.forEach(p => {
+      const pts = this.coords(p.id, this.tr[p.id].rot, this.tr[p.id].flip);
+      const mr = Math.max(...pts.map(x => x[0])) + 1, mc = Math.max(...pts.map(x => x[1])) + 1;
+      const set = new Set(pts.map(([r, c]) => r + "," + c));
+      let spans = "";
+      for (let r = 0; r < mr; r++) for (let c = 0; c < mc; c++) spans += '<span class="' + (set.has(r+","+c)?"on":"") + '"></span>';
+      tray += '<div class="tray-item ' + (this.sel===p.id?"selected":"") + " " + (this.placed[p.id]?"placed":"") + '" onclick="Motif.sel=\'' + p.id + '\';Motif.render();">' +
+        '<div class="mini-piece" style="grid-template-columns:repeat(' + mc + ',12px)">' + spans + '</div><small>' + p.id + ' (' + p.name + ')</small></div>';
+    });
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button class="btn-peach" onclick="Motif.nextCard()">Kart Değiştir (' + (this.card+1) + '/3)</button>' +
+          '<button class="btn-blue" onclick="Motif.toggleLayout()">Düzen: ' + (this.layout==="landscape"?"Yatay":"Dikey") + '</button>' +
+          '<button class="btn-lav" onclick="Motif.rotate()">↻ Döndür (R)</button>' +
+          '<button class="btn-lav" onclick="Motif.flip()">⇄ Çevir (F)</button>' +
+          '<button class="btn-sage" onclick="Motif.hint()">İpucu</button>' +
+        '</div>' +
+        '<button class="btn-rose" onclick="Motif.check()">Kontrol Et</button>' +
+      '</div>' +
+      '<div class="msg-banner">' + this.msg + '</div>' +
+      '<div class="split-layout ' + (this.layout==="vertical"?"vertical":"") + '">' +
+        '<div class="panel"><h4 style="margin-bottom:8px;">Parçalar (' + Object.keys(this.placed).length + '/9)</h4><div class="piece-tray">' + tray + '</div></div>' +
+        '<div class="panel grid-wrap"><div class="grid-board g-6">' + grid + '</div></div>' +
+      '</div></div>';
+  }
+};
+
+/* 7. EQUILIBRIO (8x6 mat, 3 kart) */
+const EQ_BLOCKS = [
+  { id: "B1", name: "Dikdörtgen", w: 4, h: 1, color: "#7a94b8" },
+  { id: "B2", name: "Sütun", w: 1, h: 3, color: "#c99f77" },
+  { id: "B3", name: "Büyük Kare", w: 2, h: 2, color: "#9c7db5" },
+  { id: "B4", name: "Küçük Kare", w: 1, h: 1, color: "#c98a93" },
+  { id: "B5", name: "Kemer", w: 2, h: 1, color: "#7d9d8c" }
+];
+const EQ_CARDS = [
+  { name: "Kart 1 — İkiz Kule", req: [{id:"B2",x:1,y:3,rot:0},{id:"B2",x:6,y:3,rot:0},{id:"B1",x:2,y:5,rot:0},{id:"B5",x:3,y:4,rot:0}] },
+  { name: "Kart 2 — Kemer Kapı", req: [{id:"B3",x:1,y:4,rot:0},{id:"B3",x:5,y:4,rot:0},{id:"B1",x:2,y:3,rot:0},{id:"B4",x:2,y:2,rot:0},{id:"B4",x:5,y:2,rot:0}] },
+  { name: "Kart 3 — Köprü", req: [{id:"B2",x:2,y:3,rot:0},{id:"B2",x:5,y:3,rot:0},{id:"B1",x:2,y:2,rot:0},{id:"B5",x:3,y:5,rot:0}] }
+];
+const Equilibrio = {
+  card: 0, sel: "B1", rot: 0, placed: [], warns: 0, score: 0, secs: 180, msg: "",
+  init() {
+    this.placed = []; this.warns = 0; this.secs = 180;
+    this.msg = EQ_CARDS[this.card].name + " — Blokları hedef alana yerleştirin.";
+    this.render();
+    App.regInterval(setInterval(() => {
+      if (App.current !== "equilibrio") return;
+      if (this.secs > 0) {
+        this.secs--;
+        const el = document.getElementById("eqTimer");
+        if (el) el.textContent = "⏱ " + String(Math.floor(this.secs/60)).padStart(2,"0") + ":" + String(this.secs%60).padStart(2,"0");
+      }
+    }, 1000));
+  },
+  dims(id, rot) {
+    const b = EQ_BLOCKS.find(x => x.id === id);
+    return rot % 2 === 1 ? { w: b.h, h: b.w, color: b.color } : { w: b.w, h: b.h, color: b.color };
+  },
+  placeAt(x, y) {
+    const d = this.dims(this.sel, this.rot);
+    this.placed.push({ id: this.sel, x: Math.max(0, Math.min(8 - d.w, x)), y: Math.max(0, Math.min(6 - d.h, y)), rot: this.rot });
+    App.chime(520, 0.06); this.render();
+  },
+  undo() { this.placed.pop(); App.chime(340, 0.05); this.render(); },
+  targetSet() {
+    const s = new Set();
+    EQ_CARDS[this.card].req.forEach(r => {
+      const d = this.dims(r.id, r.rot);
+      for (let i = 0; i < d.w; i++) for (let j = 0; j < d.h; j++) s.add((r.x+i) + "," + (r.y+j));
+    });
+    return s;
+  },
+  filledSet() {
+    const s = new Set();
+    this.placed.forEach(p => {
+      const d = this.dims(p.id, p.rot);
+      for (let i = 0; i < d.w; i++) for (let j = 0; j < d.h; j++) s.add((p.x+i) + "," + (p.y+j));
+    });
+    return s;
+  },
+  check() {
+    const t = this.targetSet(), f = this.filledSet();
+    const ok = t.size === f.size && [...t].every(k => f.has(k));
+    if (ok) {
+      this.score++;
+      this.msg = "Harika! " + EQ_CARDS[this.card].name + " tamamlandı!";
+      App.chime(800, 0.22);
+      this.card = (this.card + 1) % EQ_CARDS.length;
+      this.placed = [];
+    } else {
+      this.warns++;
+      this.msg = "Eşleşmiyor! Uyarı: " + this.warns + "/2.";
+      App.chime(200, 0.18);
+      if (this.warns >= 2) { this.msg = "2. uyarı alındı! Yeni kart başlatıldı."; this.warns = 0; this.placed = []; }
+    }
+    this.render();
+  },
+  render() {
+    const el = document.getElementById("view-equilibrio");
+    const tSet = this.targetSet(), fSet = this.filledSet();
+    let cells = "";
+    for (let y = 0; y < 6; y++) for (let x = 0; x < 8; x++) {
+      const k = x + "," + y;
+      const p = this.placed.find(item => {
+        const d = this.dims(item.id, item.rot);
+        return x >= item.x && x < item.x + d.w && y >= item.y && y < item.y + d.h;
+      });
+      const color = p ? this.dims(p.id, p.rot).color : "";
+      cells += '<div class="eq-cell ' + (tSet.has(k)?"target-fill":"") + " " + (fSet.has(k)?"filled":"") + '" style="' + (color?"background:"+color+";":"") + '" onclick="Equilibrio.placeAt(' + x + ',' + y + ')"></div>';
+    }
+    let palette = "";
+    EQ_BLOCKS.forEach(b => {
+      palette += '<button class="' + (this.sel===b.id?"btn-active":"") + '" style="border-left:6px solid ' + b.color + ';" onclick="Equilibrio.sel=\'' + b.id + '\';Equilibrio.render();">' + b.name + ' (' + b.w + '×' + b.h + ')</button>';
+    });
+    el.innerHTML = '<div class="game-shell">' +
+      '<div class="status-bar">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+          '<button class="btn-lav" onclick="Equilibrio.rot=(Equilibrio.rot+1)%4;Equilibrio.render();">↻ 90° Döndür</button>' +
+          '<button class="btn-peach" onclick="Equilibrio.undo()">Geri Al</button>' +
+          '<span class="pill" id="eqTimer">⏱ ' + String(Math.floor(this.secs/60)).padStart(2,"0") + ':' + String(this.secs%60).padStart(2,"0") + '</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;"><span class="pill">Puan: ' + this.score + '</span><span class="pill">Uyarı: ' + this.warns + '/2</span><button class="btn-rose" onclick="Equilibrio.check()">Bitirdim!</button></div>' +
+      '</div>' +
+      '<div class="msg-banner">' + this.msg + '</div>' +
+      '<div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">' + palette + '</div>' +
+      '<div class="panel"><div class="eq-mat">' + cells + '</div></div></div>';
+  }
+};
+
+document.addEventListener("keydown", function(e) {
+  if (App.current === "motif") {
+    if (e.key.toLowerCase() === "r") Motif.rotate();
+    if (e.key.toLowerCase() === "f") Motif.flip();
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+  App.goHome();
+});
+</script>
+</body>
+</html>
